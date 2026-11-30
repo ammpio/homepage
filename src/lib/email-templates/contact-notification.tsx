@@ -7,9 +7,11 @@ interface Props {
   email?: string
   company?: string
   message?: string
+  country?: string | null
+  timezone?: string | null
 }
 
-const ContactNotification = ({ name, email, company, message }: Props) => (
+const ContactNotification = ({ name, email, company, message, country, timezone }: Props) => (
   <Html lang="en" dir="ltr">
     <Head />
     <Preview>New website message from {name || 'a visitor'}</Preview>
@@ -22,6 +24,8 @@ const ContactNotification = ({ name, email, company, message }: Props) => (
         <Text style={value}>{email || '—'}</Text>
         <Text style={label}>Company</Text>
         <Text style={value}>{company || '—'}</Text>
+        <Text style={label}>Country (detected)</Text>
+        <Text style={value}>{country || 'Unknown'}{timezone ? ` · time zone ${timezone}` : ''}</Text>
         <Hr style={hr} />
         <Text style={label}>Message</Text>
         <Text style={{ ...value, whiteSpace: 'pre-wrap' }}>{message || '—'}</Text>
@@ -37,7 +41,7 @@ export const template = {
   subject: (d: Record<string, any>) => `New website message from ${d['name'] || 'a visitor'}`,
   displayName: 'Contact form → sales',
   to: 'sales@ammp.io',
-  previewData: { name: 'Jane Doe', email: 'jane@example.com', company: 'Solar Co', message: 'We run 120 sites and want to learn about Ray.' },
+  previewData: { name: 'Jane Doe', email: 'jane@example.com', company: 'Solar Co', message: 'We run 120 sites and want to learn about Ray.', country: 'South Africa', timezone: 'Africa/Johannesburg' },
 } satisfies TemplateEntry
 
 const main = { backgroundColor: '#ffffff', fontFamily: 'Inter, Arial, sans-serif' }

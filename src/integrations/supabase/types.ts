@@ -17,36 +17,42 @@ export type Database = {
       contact_submissions: {
         Row: {
           company: string | null
+          country: string | null
           created_at: string
           email: string
           id: string
           message: string
           name: string
           source_page: string | null
+          timezone: string | null
           utm_campaign: string | null
           utm_medium: string | null
           utm_source: string | null
         }
         Insert: {
           company?: string | null
+          country?: string | null
           created_at?: string
           email: string
           id?: string
           message: string
           name: string
           source_page?: string | null
+          timezone?: string | null
           utm_campaign?: string | null
           utm_medium?: string | null
           utm_source?: string | null
         }
         Update: {
           company?: string | null
+          country?: string | null
           created_at?: string
           email?: string
           id?: string
           message?: string
           name?: string
           source_page?: string | null
+          timezone?: string | null
           utm_campaign?: string | null
           utm_medium?: string | null
           utm_source?: string | null

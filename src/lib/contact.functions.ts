@@ -1,5 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { getRequestHeader } from "@tanstack/react-start/server";
+import { countryFromHeaders } from "./geo";
 
 const schema = z.object({
   name: z.string().trim().min(1).max(200),
@@ -11,6 +13,7 @@ const schema = z.object({
   utm_medium: z.string().trim().max(200).optional(),
   utm_campaign: z.string().trim().max(200).optional(),
   source_page: z.string().trim().max(200).optional(),
+  timezone: z.string().trim().max(100).optional(),
 });
 
 export const submitContact = createServerFn({ method: "POST" })
@@ -30,6 +33,9 @@ export const submitContact = createServerFn({ method: "POST" })
       console.error("turnstile verification failed", verdict);
       return { ok: false as const };
     }
+    // Country is detected silently from the visitor's IP (hosting geo headers); never asked on the form.
+    const country = countryFromHeaders((name) => getRequestHeader(name));
+    const timezone = data.timezone || null;
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: row, error } = await supabaseAdmin
       .from("contact_submissions")
@@ -42,6 +48,8 @@ export const submitContact = createServerFn({ method: "POST" })
         utm_medium: data.utm_medium || null,
         utm_campaign: data.utm_campaign || null,
         source_page: data.source_page || null,
+        country,
+        timezone,
       })
       .select("id")
       .single();
@@ -52,7 +60,7 @@ export const submitContact = createServerFn({ method: "POST" })
     try {
       const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");
       await sendTemplateEmail("contact-notification", "sales@ammp.io", {
-        templateData: { name: data.name, email: data.email, company: data.company, message: data.message },
+        templateData: { name: data.name, email: data.email, company: data.company, message: data.message, country, timezone },
         idempotencyKey: `contact-notification-${row.id}`,
         replyTo: data.email,
       });

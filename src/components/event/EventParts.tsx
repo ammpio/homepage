@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { ArrowDown, ArrowRight, Check, Mail, type LucideIcon } from "lucide-react";
 import { submitContact } from "@/lib/contact.functions";
+import { browserTimezone } from "@/lib/geo";
 
 const TURNSTILE_SITE_KEY = "0x4AAAAAAFQPfF249vmbtO0n";
 const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign"] as const;
@@ -81,7 +82,7 @@ export function EventContactForm({ sourcePage, withDeviceTypes = false }: { sour
     setState("sending");
     const message = withDeviceTypes && form.devices ? `Device types: ${form.devices}\n\n${form.message}` : form.message;
     try {
-      const res = await submit({ data: { name: form.name, email: form.email, company: form.company, message, turnstileToken: token, ...utm, source_page: sourcePage } });
+      const res = await submit({ data: { name: form.name, email: form.email, company: form.company, message, turnstileToken: token, ...utm, source_page: sourcePage, timezone: browserTimezone() } });
       setState(res.ok ? "done" : "failed");
     } catch { setState("failed"); }
     if (widgetId.current !== null && window.turnstile) { window.turnstile.reset(widgetId.current); setToken(""); }

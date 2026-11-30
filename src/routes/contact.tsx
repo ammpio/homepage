@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { submitContact } from "@/lib/contact.functions";
+import { browserTimezone } from "@/lib/geo";
 import { ArrowRight, Check, Linkedin, Mail } from "lucide-react";
 import { Band, PageHero } from "@/components/site/sections";
 import { BookMeetingCard } from "@/components/site/BookMeeting";
@@ -63,7 +64,7 @@ function Page() {
     setSending(true);
     setFailed(false);
     try {
-      const res = await submit({ data: { ...form, turnstileToken } });
+      const res = await submit({ data: { ...form, turnstileToken, timezone: browserTimezone() } });
       if (res.ok) setSubmitted(true);
       else setFailed(true);
     } catch {
