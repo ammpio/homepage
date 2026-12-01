@@ -5,6 +5,10 @@ export const SITE = "https://www.ammp.io";
 export const SUMMARY =
   "AMMP is a vendor-agnostic platform for monitoring and managing solar, battery, hybrid, wind and genset portfolios, with Ray, an AI coworker, working on top of your data.";
 
+/** Module and audience wording, shared by SoftwareApplication JSON-LD and the "What is AMMP?" explainer on /about and /faq. */
+export const MODULES =
+  "AMMP has two modules, AMMP AI and AMMP OS Platform, which customers can buy separately or together. The MCP server and Data API are add-ons to either module. Built for asset managers, O&M teams and reporting teams.";
+
 export const FEATURE_LIST = [
   "AMMP AI module: Ray, an AI coworker grounded in portfolio data",
   "Ray checks every site daily and ranks issues by operational and commercial impact",
@@ -27,7 +31,7 @@ export function softwareApplicationJsonLd() {
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web",
     description:
-      `${SUMMARY} AMMP has two modules, AMMP AI and AMMP OS Platform, which customers can buy separately or together. The MCP server and Data API are add-ons to either module. Built for asset managers, O&M teams and reporting teams.`,
+      `${SUMMARY} ${MODULES}`,
     featureList: FEATURE_LIST,
     publisher: { "@type": "Organization", name: "AMMP Technologies B.V.", url: SITE },
   };
@@ -51,6 +55,7 @@ export const PAGES: [string, string, string][] = [
   ["Hybrid sites", "/solutions/hybrid-sites", "Solar, battery, genset and mini-grid monitoring with AMMP Edge"],
   ["Backup power monitoring", "/solutions/backup-power-monitoring", "Solar and battery backup across branch networks in South Africa, alerts in Microsoft Teams and Slack"],
   ["South Africa", "/south-africa", "Load-shedding backup sites, 1,000+ South African tariffs, time-of-use battery checks"],
+  ["Kenya", "/kenya", "Commercial solar, battery and hybrid monitoring for Kenyan portfolios: grid outages, diesel backup, PPA billing"],
   ["Meteocontrol alternatives", "/compare/meteocontrol-alternatives", "Selection criteria and a neutral look at the options"],
   ["Power Factors alternatives in South Africa", "/compare/power-factors-alternatives-south-africa", "Neutral look at the options for South African solar and battery portfolios"],
   ["Power Factors alternatives", "/compare/power-factors-alternatives", "Alternatives, and how to add Ray alongside Power Factors"],

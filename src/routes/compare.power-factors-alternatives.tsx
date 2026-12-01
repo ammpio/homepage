@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Bot, Repeat } from "lucide-react";
-import { Band, PageHero, SectionHeading, FeatureGrid } from "@/components/site/sections";
+import { Band, PageHero, SectionHeading, FeatureGrid, Faq } from "@/components/site/sections";
+import { PF_US_FAQ } from "@/data/batch9";
 import { PageCta } from "@/components/site/SiteShell";
 import { AlternativesList } from "@/components/site/AlternativesList";
 import { AMMP, ALSOENERGY, BAZEFIELD, METEOCONTROL, QOS, SELECTION_CRITERIA, UNIVERS } from "@/data/alternatives";
@@ -12,6 +13,7 @@ export const Route = createFileRoute("/compare/power-factors-alternatives")({
     path: "/compare/power-factors-alternatives",
     title: "Power Factors alternatives, and adding AI alongside it",
     description: "Power Factors alternatives for renewable portfolios, and how to add AI alongside Power Factors: run Ray on top, or switch to AMMP OS Platform.",
+    faq: PF_US_FAQ,
   }),
   component: Page,
 });
@@ -45,6 +47,14 @@ function Page() {
       <Band tone="grey">
         <SectionHeading title="The options" />
         <AlternativesList items={[AMMP, METEOCONTROL, ALSOENERGY, QOS, BAZEFIELD, UNIVERS]} />
+      </Band>
+      <Band>
+        <div className="mx-auto max-w-3xl">
+          <SectionHeading title="For US distributed solar portfolios" />
+          <p className="mt-6 text-base leading-7 text-muted-foreground">US distributed solar portfolios often run many small sites with mixed inverter brands. The same two options apply: keep Power Factors and add AMMP AI (Ray) on top, or move monitoring and operations to AMMP OS Platform. AlsoEnergy PowerTrack offers monitoring and reporting for solar and storage portfolios with a widely deployed, standardized feature set.</p>
+          <Link to="/us" className="mt-6 inline-flex items-center gap-1 text-sm font-medium hover:underline">AMMP in the US <ArrowRight className="size-4" /></Link>
+          <Faq items={PF_US_FAQ} />
+        </div>
       </Band>
       <PageCta />
     </>

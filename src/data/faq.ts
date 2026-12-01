@@ -5,6 +5,18 @@ export const FAQ_WHAT_IS_AMMP: FaqItem = {
   q: "What is AMMP?",
   a: "AMMP is a vendor-agnostic platform for monitoring and managing solar, battery, hybrid, wind and genset portfolios. It has two modules that customers can buy separately or together. AMMP OS Platform covers monitoring, alerting, ticketing, reporting, commercials, integrations and customizations; these are capabilities of the platform, not separate products. AMMP AI is Ray, an AI coworker grounded in your portfolio data. AMMP AI (Ray) can run on AMMP OS or on top of an existing monitoring stack such as Meteocontrol or Power Factors.",
 };
+export const FAQ_WHAT_IS_AMMP_OS: FaqItem = {
+  q: "What is AMMP OS?",
+  a: "AMMP OS is a cloud-based monitoring, reporting, and analytics platform purpose-built for renewable energy portfolios: solar, storage, and hybrids. It unifies data from all your sites and equipment brands into a single operational hub.",
+};
+export const FAQ_WHO_USES: FaqItem = {
+  q: "Who uses AMMP?",
+  a: "AMMP is built for asset managers, O&M teams and reporting teams running solar, battery, hybrid, wind and genset portfolios, and for EPCs responsible for sites after handover.",
+};
+export const FAQ_WHERE: FaqItem = {
+  q: "Where is AMMP used?",
+  a: "AMMP monitors 10,000+ sites across 30+ countries.",
+};
 export const FAQ_WHAT_IS_RAY: FaqItem = {
   q: "What is Ray?",
   a: "Ray is AMMP's AI coworker, built for renewable energy portfolio operations. Ray analyzes data across your solar, storage, and hybrid assets, triages issues before your team logs on, answers operational questions with evidence, and drafts reports.",
@@ -29,6 +41,9 @@ export const MCP_FAQ: FaqItem[] = [
   { q: "How do we get access?", a: "Write to sales@ammp.io or book a walkthrough. The MCP server is an add-on to AMMP AI or AMMP OS Platform." },
 ];
 
+/** Short "What is AMMP?" FAQ on /about. */
+export const ABOUT_FAQ: FaqItem[] = [FAQ_WHAT_IS_AMMP_OS, FAQ_WHAT_IS_RAY, FAQ_WHO_USES, FAQ_DEVICES, FAQ_WHERE];
+
 export const HOME_FAQ: FaqItem[] = [FAQ_WHAT_IS_AMMP, FAQ_WHAT_IS_RAY, FAQ_DEVICES, FAQ_RAY_EVIDENCE, FAQ_PRICING];
 
 export const FAQ_GROUPS: { eyebrow: string; title: string; tone: "white" | "grey"; items: FaqItem[] }[] = [
@@ -36,7 +51,9 @@ export const FAQ_GROUPS: { eyebrow: string; title: string; tone: "white" | "grey
     eyebrow: "Product & Platform", title: "How AMMP OS works", tone: "white",
     items: [
       FAQ_WHAT_IS_AMMP,
-      { q: "What is AMMP OS?", a: "AMMP OS is a cloud-based monitoring, reporting, and analytics platform purpose-built for renewable energy portfolios: solar, storage, and hybrids. It unifies data from all your sites and equipment brands into a single operational hub." },
+      FAQ_WHAT_IS_AMMP_OS,
+      FAQ_WHO_USES,
+      FAQ_WHERE,
       { q: "What types of energy systems does AMMP support?", a: "AMMP supports solar PV, battery energy storage systems (BESS), hybrid systems, and mini-grids. Whether you operate rooftop solar, ground-mount installations, or off-grid systems, AMMP can monitor and manage them." },
       FAQ_DEVICES,
       { q: "Is AMMP cloud-based or on-premise?", a: "AMMP is a cloud-based SaaS platform. There's nothing to install or maintain on your side. You access everything through a web browser, and our team handles all infrastructure, updates, and security." },

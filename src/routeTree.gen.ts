@@ -21,6 +21,7 @@ import { Route as CustomizationRouteImport } from './routes/customization'
 import { Route as DemoRouteImport } from './routes/demo'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as IntegrationsRouteImport } from './routes/integrations'
+import { Route as KenyaRouteImport } from './routes/kenya'
 import { Route as LlmsFullDottxtRouteImport } from './routes/llms-full[.]txt'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as McpRouteImport } from './routes/mcp'
@@ -157,6 +158,11 @@ const FaqRoute = FaqRouteImport.update({
 const IntegrationsRoute = IntegrationsRouteImport.update({
   id: '/integrations',
   path: '/integrations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KenyaRoute = KenyaRouteImport.update({
+  id: '/kenya',
+  path: '/kenya',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LlmsFullDottxtRoute = LlmsFullDottxtRouteImport.update({
@@ -586,6 +592,7 @@ export interface FileRoutesByFullPath {
   '/demo': typeof DemoRoute
   '/faq': typeof FaqRoute
   '/integrations': typeof IntegrationsRoute
+  '/kenya': typeof KenyaRoute
   '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/mcp': typeof McpRoute
@@ -677,6 +684,7 @@ export interface FileRoutesByTo {
   '/demo': typeof DemoRoute
   '/faq': typeof FaqRoute
   '/integrations': typeof IntegrationsRoute
+  '/kenya': typeof KenyaRoute
   '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/mcp': typeof McpRoute
@@ -769,6 +777,7 @@ export interface FileRoutesById {
   '/demo': typeof DemoRoute
   '/faq': typeof FaqRoute
   '/integrations': typeof IntegrationsRoute
+  '/kenya': typeof KenyaRoute
   '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/mcp': typeof McpRoute
@@ -862,6 +871,7 @@ export interface FileRouteTypes {
     | '/demo'
     | '/faq'
     | '/integrations'
+    | '/kenya'
     | '/llms-full.txt'
     | '/llms.txt'
     | '/mcp'
@@ -953,6 +963,7 @@ export interface FileRouteTypes {
     | '/demo'
     | '/faq'
     | '/integrations'
+    | '/kenya'
     | '/llms-full.txt'
     | '/llms.txt'
     | '/mcp'
@@ -1044,6 +1055,7 @@ export interface FileRouteTypes {
     | '/demo'
     | '/faq'
     | '/integrations'
+    | '/kenya'
     | '/llms-full.txt'
     | '/llms.txt'
     | '/mcp'
@@ -1136,6 +1148,7 @@ export interface RootRouteChildren {
   DemoRoute: typeof DemoRoute
   FaqRoute: typeof FaqRoute
   IntegrationsRoute: typeof IntegrationsRoute
+  KenyaRoute: typeof KenyaRoute
   LlmsFullDottxtRoute: typeof LlmsFullDottxtRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
   McpRoute: typeof McpRoute
@@ -1299,6 +1312,13 @@ declare module '@tanstack/react-router' {
       path: '/integrations'
       fullPath: '/integrations'
       preLoaderRoute: typeof IntegrationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kenya': {
+      id: '/kenya'
+      path: '/kenya'
+      fullPath: '/kenya'
+      preLoaderRoute: typeof KenyaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/llms-full.txt': {
@@ -1856,6 +1876,7 @@ const rootRouteChildren: RootRouteChildren = {
   DemoRoute: DemoRoute,
   FaqRoute: FaqRoute,
   IntegrationsRoute: IntegrationsRoute,
+  KenyaRoute: KenyaRoute,
   LlmsFullDottxtRoute: LlmsFullDottxtRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
   McpRoute: McpRoute,

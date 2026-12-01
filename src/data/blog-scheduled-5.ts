@@ -82,6 +82,11 @@ export const africaBody: BlogBlock[] = [
     "Does it combine cloud APIs with an on-site datalogger, so each site uses whatever connection works there?",
     "Are communication failures raised as alerts, so a silent site isn't mistaken for a healthy one?",
   ] },
+  { type: "rich", parts: [
+    "Running commercial sites in Kenya? See ",
+    { a: "AMMP in Kenya", href: "/kenya" },
+    ".",
+  ] },
   { type: "heading", text: "Tariffs and savings" },
   { type: "list", items: [
     "Does the platform hold the grid and PPA tariffs for every country you work in, including time-of-use and demand charges?",

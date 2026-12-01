@@ -1,7 +1,8 @@
 import { LastUpdated } from "@/components/site/LastUpdated";
 import { PAGE_UPDATED } from "@/data/authors";
 import { createFileRoute } from "@tanstack/react-router";
-import { Band, PageHero, SectionHeading, Faq } from "@/components/site/sections";
+import { Band, PageHero, SectionHeading, Faq, Prose } from "@/components/site/sections";
+import { SUMMARY, MODULES } from "@/data/ammp-facts";
 import { PageCta } from "@/components/site/SiteShell";
 import { FAQ_GROUPS, faqPageJsonLd } from "@/data/faq";
 
@@ -33,6 +34,16 @@ function Page() {
         primary={{ label: "Contact us", to: "/contact" }}
         secondary={{ label: "Try demo", to: "/demo" }}
       />
+
+      <Band tone="grey">
+        <div className="mx-auto max-w-3xl">
+          <SectionHeading title="What is AMMP?" />
+          <Prose plain className="mt-6">
+            <p>{SUMMARY}</p>
+            <p>{MODULES}</p>
+          </Prose>
+        </div>
+      </Band>
 
       {FAQ_GROUPS.map((group) => (
         <Band key={group.eyebrow} tone={group.tone}>

@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Globe2, Handshake, Sparkles, Target, Compass, Wrench, UserCheck } from "lucide-react";
-import { Band, PageHero, SectionHeading, FeatureGrid, Prose } from "@/components/site/sections";
+import { Band, PageHero, SectionHeading, FeatureGrid, Prose, Faq } from "@/components/site/sections";
+import { SUMMARY, MODULES } from "@/data/ammp-facts";
+import { ABOUT_FAQ, faqPageJsonLd } from "@/data/faq";
 import { PageCta } from "@/components/site/SiteShell";
 import { RayIcon } from "@/components/site/RayIcon";
 
@@ -12,7 +14,7 @@ export const Route = createFileRoute("/about")({
     { property: "og:title", content: "About AMMP — an AI coworker for the energy transition" },
     { property: "og:description", content: "Meet the company building an AI coworker on top of a trusted operating layer for renewable energy portfolios." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
-  ]}), component: Page,
+  ], scripts: [{ type: "application/ld+json", children: JSON.stringify(faqPageJsonLd(ABOUT_FAQ)) }] }), component: Page,
 });
 
 function Page() {
@@ -89,6 +91,17 @@ function Page() {
             <RayIcon className="size-10 shrink-0 ring-2 ring-primary/20" />
             <p className="text-sm leading-6 text-muted-foreground">The next chapter: a trusted operating system with an AI coworker built on top of real portfolio context.</p>
           </div>
+        </div>
+      </Band>
+
+      <Band tone="white">
+        <div className="mx-auto max-w-3xl">
+          <SectionHeading title="What is AMMP?" />
+          <Prose plain className="mt-6">
+            <p>{SUMMARY}</p>
+            <p>{MODULES}</p>
+          </Prose>
+          <Faq items={ABOUT_FAQ} />
         </div>
       </Band>
 

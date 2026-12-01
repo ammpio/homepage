@@ -11,6 +11,8 @@ import { warehouseBody, rfpBody, p50Body, brazilBody, germanyBody, ukBody, cover
 import { WAREHOUSE_FAQ, RFP_FAQ, P50_FAQ, BRAZIL_FAQ, GERMANY_FAQ, UK_FAQ } from "./batch8";
 import { slaAuditBody, slaAuditFaq, covers6 } from "./blog-scheduled-6";
 import { teamsAlertsBody, teamsAlertsFaq, africaBody, africaFaq } from "./blog-scheduled-5";
+import { eaasBody, usApiBody, ukInstallersBody, saEpcBody, wheelingBody, batteriesBody, savingsBody, migrateBody, brazilEpcBody, covers11, BATTERY_STEPS, MIGRATE_STEPS } from "./blog-scheduled-11";
+import { EAAS_FAQ, US_API_FAQ, UK_INSTALLERS_FAQ, SA_EPC_FAQ, WHEELING_FAQ, BATTERY_FAQ, SAVINGS_FAQ, MIGRATE_FAQ, BRAZIL_EPC_FAQ } from "./batch9";
 import type { FaqItem } from "./faq";
 export type BlogCategory = "Customers" | "Product" | "Insights" | "Press" | "Awards";
 
@@ -53,7 +55,7 @@ export type BlogPost = {
   howTo?: { name: string; steps: string[] };
   /** People or works the post is about, emitted as Article "mentions" JSON-LD. */
   mentions?: { type: "Person" | "PodcastEpisode"; name: string; url: string; jobTitle?: string }[];
-  related?: { to: "/ray" | "/mcp" | "/product" | "/integrations" | "/case-studies" | "/solutions/investor-reporting" | "/solutions/om-sla-tracking" | "/south-africa" | "/solutions/hybrid-sites" | "/solutions/solar-monitoring" | "/solutions/ppa-billing"; title: string; text: string }[];
+  related?: { to: "/ray" | "/mcp" | "/product" | "/integrations" | "/case-studies" | "/solutions/investor-reporting" | "/solutions/om-sla-tracking" | "/south-africa" | "/solutions/hybrid-sites" | "/solutions/solar-monitoring" | "/solutions/ppa-billing" | "/kenya" | "/us" | "/brazil" | "/switch" | "/use-cases/om-providers" | "/use-cases/epcs" | "/solutions/backup-power-monitoring"; title: string; text: string }[];
 };
 
 /** Estimates read time from all text in a post at ~220 words per minute. */
@@ -110,6 +112,145 @@ const meetRayBody: BlogBlock[] = [
 ];
 
 export const blogPosts: BlogPost[] = [
+  {
+    slug: "solar-eaas-monitoring-billing-nigeria-kenya",
+    title: "Monitoring and billing for solar energy-as-a-service in Nigeria and Kenya: what to require from a platform",
+    excerpt: "What an EaaS provider in Nigeria or Kenya should require from a monitoring platform: billing-grade data, a monthly data freeze, every tariff structure, investor reporting and hybrid sites.",
+    category: "Insights",
+    date: "2026-12-01",
+    readTime: computeReadTime(eaasBody),
+    body: eaasBody,
+    faq: EAAS_FAQ,
+    cover: covers11.eaas,
+    related: [
+      { to: "/kenya", title: "AMMP in Kenya", text: "Commercial solar and battery monitoring in Kenya." },
+      { to: "/solutions/ppa-billing", title: "PPA billing", text: "Billing-grade savings and PPA invoices from meter, tariff and contract data." },
+      { to: "/solutions/hybrid-sites", title: "Hybrid sites", text: "Solar, battery, genset and mini-grid monitoring with AMMP Edge." },
+    ],
+  },
+  {
+    slug: "us-open-api-solar-battery-monitoring-platforms",
+    title: "Open-API solar and battery monitoring platforms for US asset managers who build their own analytics",
+    excerpt: "Six criteria for US asset managers who run their own analytics, and how the AMMP Data API, MCP server and Export Center meet them.",
+    category: "Insights",
+    date: "2026-12-01",
+    readTime: computeReadTime(usApiBody),
+    body: usApiBody,
+    faq: US_API_FAQ,
+    cover: covers11.usApi,
+    related: [
+      { to: "/mcp", title: "AMMP MCP server", text: "Connect your own AI assistant to live, permissioned portfolio data." },
+      { to: "/us", title: "AMMP in the US", text: "Solar and BESS monitoring tailored to your portfolio, with an AI coworker on top." },
+    ],
+  },
+  {
+    slug: "uk-solar-installer-monitoring-software",
+    title: "Best monitoring software for UK solar installers and EPCs managing many client sites",
+    excerpt: "What UK installers and EPCs should look for when they monitor many client sites: access per client, branded reports, alerts and a clean handover.",
+    category: "Insights",
+    date: "2026-12-01",
+    readTime: computeReadTime(ukInstallersBody),
+    body: ukInstallersBody,
+    faq: UK_INSTALLERS_FAQ,
+    cover: covers11.ukInstallers,
+    related: [
+      { to: "/use-cases/om-providers", title: "O&M providers", text: "How O&M providers use AMMP across client portfolios." },
+      { to: "/use-cases/epcs", title: "EPCs and installers", text: "Monitoring for EPCs responsible for sites after handover." },
+    ],
+  },
+  {
+    slug: "south-africa-epc-monitoring-after-handover",
+    title: "Monitoring software for South African EPCs managing client C&I installations after handover",
+    excerpt: "What South African EPCs need to monitor client sites after handover: load-shedding backup, every brand in one portal, 1,000+ tariffs and client reporting.",
+    category: "Insights",
+    date: "2026-12-01",
+    readTime: computeReadTime(saEpcBody),
+    body: saEpcBody,
+    faq: SA_EPC_FAQ,
+    cover: covers11.saEpc,
+    related: [
+      { to: "/south-africa", title: "AMMP in South Africa", text: "Load-shedding backup sites and 1,000+ South African tariffs." },
+      { to: "/solutions/backup-power-monitoring", title: "Backup power monitoring", text: "Solar and battery backup across branch networks." },
+    ],
+  },
+  {
+    slug: "south-africa-wheeling-solar-monitoring",
+    title: "Monitoring solar portfolios under wheeling and embedded generation agreements in South Africa",
+    excerpt: "What wheeling and embedded generation agreements mean for monitoring data in South Africa, and what to ask any platform.",
+    category: "Insights",
+    date: "2026-12-01",
+    readTime: computeReadTime(wheelingBody),
+    body: wheelingBody,
+    faq: WHEELING_FAQ,
+    cover: covers11.wheeling,
+    related: [
+      { to: "/south-africa", title: "AMMP in South Africa", text: "Load-shedding backup sites and 1,000+ South African tariffs." },
+      { to: "/solutions/ppa-billing", title: "PPA billing", text: "Billing-grade savings and PPA invoices from meter, tariff and contract data." },
+    ],
+  },
+  {
+    slug: "how-to-monitor-batteries-commercial-solar",
+    howTo: { name: "How to check batteries on commercial solar sites every day", steps: BATTERY_STEPS },
+    title: "How to monitor batteries on commercial solar sites: the metrics, alarms and checks that matter",
+    excerpt: "The battery metrics, alarms and daily checks that matter on commercial solar sites, and what to ask a monitoring platform.",
+    category: "Insights",
+    date: "2026-12-01",
+    readTime: computeReadTime(batteriesBody),
+    body: batteriesBody,
+    faq: BATTERY_FAQ,
+    cover: covers11.batteries,
+    related: [
+      { to: "/solutions/hybrid-sites", title: "Hybrid sites", text: "Solar, battery, genset and mini-grid monitoring with AMMP Edge." },
+      { to: "/solutions/backup-power-monitoring", title: "Backup power monitoring", text: "Solar and battery backup across branch networks." },
+    ],
+  },
+  {
+    slug: "calculate-solar-savings-ppa-customers",
+    title: "How to calculate solar savings for PPA customers: measured versus modelled, and what customers will accept",
+    excerpt: "Measured versus modelled solar savings for PPA customers, what customers accept, and how to handle missing data and batteries.",
+    category: "Insights",
+    date: "2026-12-01",
+    readTime: computeReadTime(savingsBody),
+    body: savingsBody,
+    faq: SAVINGS_FAQ,
+    cover: covers11.savings,
+    related: [
+      { to: "/solutions/ppa-billing", title: "PPA billing", text: "Billing-grade savings and PPA invoices from meter, tariff and contract data." },
+      { to: "/solutions/investor-reporting", title: "Investor reporting", text: "Scheduled reports with the same KPIs for every site." },
+    ],
+  },
+  {
+    slug: "migrate-solar-monitoring-platform-historical-data",
+    howTo: { name: "How to migrate to a new solar monitoring platform without losing historical data", steps: MIGRATE_STEPS },
+    title: "How to migrate from a legacy solar monitoring portal to a new platform without losing historical data",
+    excerpt: "A six-step, vendor-neutral runbook for moving to a new solar monitoring platform: inventory, export, backfill, alarm rules, parallel running and report cutover.",
+    category: "Insights",
+    date: "2026-12-01",
+    readTime: computeReadTime(migrateBody),
+    body: migrateBody,
+    faq: MIGRATE_FAQ,
+    cover: covers11.migrate,
+    related: [
+      { to: "/switch", title: "Switch to AMMP", text: "How switching works, and what onboarding covers." },
+      { to: "/integrations", title: "Integrations", text: "30+ integrations across inverter, battery and meter brands." },
+    ],
+  },
+  {
+    slug: "brazil-solar-epc-om-monitoring-platforms",
+    title: "Solar monitoring platforms for EPCs and O&M companies in Brazil: reports, SLAs and AI alarm prioritisation",
+    excerpt: "What EPCs and O&M companies in Brazil should require from a monitoring platform: every brand in one view, SLAs with evidence, alarms ranked by AI and reports per client.",
+    category: "Insights",
+    date: "2026-12-01",
+    readTime: computeReadTime(brazilEpcBody),
+    body: brazilEpcBody,
+    faq: BRAZIL_EPC_FAQ,
+    cover: covers11.brazilEpc,
+    related: [
+      { to: "/brazil", title: "AMMP in Brazil", text: "Monitoring for distributed generation portfolios in Brazil." },
+      { to: "/solutions/om-sla-tracking", title: "O&M SLA tracking", text: "Availability and response times against contract terms." },
+      { to: "/ray", title: "Meet Ray", text: "The AI coworker who works on top of your portfolio data." },
+    ],
+  },
   {
     slug: "single-player-ai-teams",
     title: "Single-player AI: why most teams still use AI alone, and what changes when they don't",

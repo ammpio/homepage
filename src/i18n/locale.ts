@@ -16,6 +16,11 @@ const ENGLISH_ONLY_PREFIX = ["/api/", "/lovable/", "/_serverFn", "/_server", "/_
 
 // Pages whose Spanish/Portuguese URL uses a translated slug (internal path is the English one).
 const SLUG_ALIASES: Record<string, Partial<Record<Exclude<Language, "en">, string>>> = {
+  "/kenya": { es: "/kenia", pt: "/quenia" },
+  "/blog/brazil-solar-epc-om-monitoring-platforms": {
+    es: "/blog/plataformas-monitoreo-solar-epc-om-brasil",
+    pt: "/blog/plataformas-monitoramento-solar-epc-om-brasil",
+  },
   "/blog/open-api-solar-monitoring-platforms-brazil": {
     es: "/blog/plataformas-monitoreo-solar-api-abierta-brasil",
     pt: "/blog/plataformas-monitoramento-solar-api-aberta-brasil",

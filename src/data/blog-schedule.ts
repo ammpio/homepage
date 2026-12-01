@@ -2,6 +2,15 @@
 // Lightweight copy for links in shared page sections, so they don't ship every post's full text.
 // Must match src/data/blog-posts.ts (blog-posts.test.ts fails when they drift): add a line for each new post.
 export const POST_SCHEDULE: Record<string, string | null> = {
+  "solar-eaas-monitoring-billing-nigeria-kenya": null,
+  "us-open-api-solar-battery-monitoring-platforms": null,
+  "uk-solar-installer-monitoring-software": null,
+  "south-africa-epc-monitoring-after-handover": null,
+  "south-africa-wheeling-solar-monitoring": null,
+  "how-to-monitor-batteries-commercial-solar": null,
+  "calculate-solar-savings-ppa-customers": null,
+  "migrate-solar-monitoring-platform-historical-data": null,
+  "brazil-solar-epc-om-monitoring-platforms": null,
   "solar-monitoring-data-warehouse-api": null,
   "solar-monitoring-software-rfp-checklist": null,
   "benchmark-solar-portfolio-p50-energy-yield-reports": null,

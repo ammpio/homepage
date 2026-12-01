@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, CalendarClock, Database, FileText, Paintbrush, Receipt } from "lucide-react";
-import { Band, PageHero, SectionHeading, FeatureGrid, Faq } from "@/components/site/sections";
+import { Band, PageHero, SectionHeading, FeatureGrid, Faq, StepList } from "@/components/site/sections";
 import { PageCta } from "@/components/site/SiteShell";
 import { LivePostLink } from "@/components/site/LivePostLink";
 import { pageHead } from "@/lib/page-head";
@@ -71,6 +71,16 @@ function Page() {
         </ul>
       </Band>
       <Band tone="grey">
+        <SectionHeading title="Automate solar asset management reporting" intro="Five steps, using features already in AMMP OS Platform and AMMP AI." center />
+        <StepList steps={[
+          { title: "Data in", text: "Data from every site and brand lands in one model, through 30+ integrations by cloud API or the AMMP Edge datalogger." },
+          { title: "KPIs", text: "Performance ratio (IEC 61724), availability and generation against budget, calculated the same way for every site." },
+          { title: "Report template", text: "Build the report once in the Reporting Studio, with charts, tables and your branding, and save it as a template." },
+          { title: "Scheduled delivery", text: "Reports go out on the schedule you set, without anyone rebuilding them each month." },
+          { title: "Review and approve", text: "Ray drafts the commentary in Word, PowerPoint or PDF with every number linked to its source; your team reviews the report before it goes out." },
+        ]} />
+      </Band>
+      <Band>
         <SectionHeading title="Questions about investor reporting" />
         <Faq items={FAQ} />
       </Band>

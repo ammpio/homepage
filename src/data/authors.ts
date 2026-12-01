@@ -7,6 +7,15 @@ export const AUTHORS: Record<"andreas" | "svet", Author> = {
 };
 
 const POST_AUTHOR: Record<string, keyof typeof AUTHORS> = {
+  "solar-eaas-monitoring-billing-nigeria-kenya": "andreas",
+  "us-open-api-solar-battery-monitoring-platforms": "andreas",
+  "uk-solar-installer-monitoring-software": "andreas",
+  "south-africa-epc-monitoring-after-handover": "andreas",
+  "south-africa-wheeling-solar-monitoring": "andreas",
+  "how-to-monitor-batteries-commercial-solar": "andreas",
+  "calculate-solar-savings-ppa-customers": "andreas",
+  "migrate-solar-monitoring-platform-historical-data": "andreas",
+  "brazil-solar-epc-om-monitoring-platforms": "andreas",
   "meet-ray": "svet",
   "introducing-ammp-os": "svet",
   "cyber-secure-infrastructure": "svet",
@@ -52,6 +61,7 @@ export function postAuthor(slug: string): Author | undefined {
 
 /** Real last-edit dates; posts never edited after publishing are absent. */
 export const POST_UPDATED: Record<string, string> = {
+  "solar-monitoring-africa-nigeria-kenya-south-africa": "2026-12-01",
   "benchmark-solar-portfolio-p50-energy-yield-reports": "2026-11-24",
   "rank-solar-alarms-by-revenue-risk": "2026-10-28",
   "solar-investor-reports-with-ai": "2026-10-28",
@@ -65,7 +75,7 @@ export const POST_UPDATED: Record<string, string> = {
   "monitoring-solution-selection-guide": "2026-10-22",
 };
 
-export const PAGE_UPDATED = { product: "2026-10-22", pricing: "2026-10-22", faq: "2026-10-22" } as const;
+export const PAGE_UPDATED = { product: "2026-10-22", pricing: "2026-10-22", faq: "2026-12-01" } as const;
 
 export function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });

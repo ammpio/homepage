@@ -74,6 +74,13 @@ describe("sitemap language versions", () => {
 });
 
 describe("translated slugs", () => {
+  it("maps /kenya and the Brazil EPC post to their localized slugs and back", () => {
+    expect(localizePath("/kenya", "es")).toBe("/es/kenia");
+    expect(localizePath("/kenya", "pt")).toBe("/pt/quenia");
+    expect(splitLocale("/pt/quenia")).toEqual({ lang: "pt", path: "/kenya" });
+    expect(localizePath("/blog/brazil-solar-epc-om-monitoring-platforms", "pt")).toBe("/pt/blog/plataformas-monitoramento-solar-epc-om-brasil");
+    expect(splitLocale("/es/blog/plataformas-monitoreo-solar-epc-om-brasil")).toEqual({ lang: "es", path: "/blog/brazil-solar-epc-om-monitoring-platforms" });
+  });
   it("maps the Brazil post to its Portuguese and Spanish slugs and back", () => {
     expect(localizePath("/blog/open-api-solar-monitoring-platforms-brazil", "pt")).toBe("/pt/blog/plataformas-monitoramento-solar-api-aberta-brasil");
     expect(localizePath("/blog/open-api-solar-monitoring-platforms-brazil", "es")).toBe("/es/blog/plataformas-monitoreo-solar-api-abierta-brasil");

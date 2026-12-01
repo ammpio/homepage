@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Bot, Cpu, Database, Gauge, Home, Leaf, Map, Paintbrush, Receipt, ShieldCheck, Ticket, Wrench } from "lucide-react";
-import { Band, PageHero, SectionHeading, FeatureGrid, QuoteBand } from "@/components/site/sections";
+import { Band, PageHero, SectionHeading, FeatureGrid, QuoteBand, Faq } from "@/components/site/sections";
+import { US_OM_FAQ } from "@/data/batch9";
+import { faqPageJsonLd } from "@/data/faq";
 import { PageCta } from "@/components/site/SiteShell";
 
 export const Route = createFileRoute("/us")({
@@ -11,7 +13,7 @@ export const Route = createFileRoute("/us")({
     { property: "og:title", content: "AMMP US — Tailored solar and BESS monitoring, plus AI coworker" },
     { property: "og:description", content: "Demos in US business hours, pricing in USD. Engineers, not ticket queues." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
-  ]}), component: Page,
+  ], scripts: [{ type: "application/ld+json", children: JSON.stringify(faqPageJsonLd(US_OM_FAQ)) }] }), component: Page,
 });
 
 function Page() {
@@ -68,6 +70,13 @@ function Page() {
             { icon: Database, title: "Your data stays yours", text: "Full REST API and bulk export in open formats, during the contract and on exit." },
           ]}
         />
+      </Band>
+
+      <Band tone="grey">
+        <SectionHeading title="Solar and battery portfolio monitoring for US O&M companies" intro="One view across inverter and battery brands, SLA tracking against contract terms, alerts where your team works, and Ray checking every site each morning." center />
+        <div className="mx-auto max-w-3xl">
+          <Faq items={US_OM_FAQ} />
+        </div>
       </Band>
 
       <PageCta />
