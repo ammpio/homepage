@@ -2,7 +2,7 @@ import { LastUpdated } from "@/components/site/LastUpdated";
 import { PAGE_UPDATED } from "@/data/authors";
 import { createFileRoute } from "@tanstack/react-router";
 import { Band, PageHero, SectionHeading, Faq, Prose } from "@/components/site/sections";
-import { SUMMARY, MODULES } from "@/data/ammp-facts";
+import { DEFINITION, MODULES } from "@/data/ammp-facts";
 import { PageCta } from "@/components/site/SiteShell";
 import { FAQ_GROUPS, faqPageJsonLd } from "@/data/faq";
 
@@ -39,7 +39,7 @@ function Page() {
         <div className="mx-auto max-w-3xl">
           <SectionHeading title="What is AMMP?" />
           <Prose plain className="mt-6">
-            <p>{SUMMARY}</p>
+            <p>{DEFINITION}</p>
             <p>{MODULES}</p>
           </Prose>
         </div>

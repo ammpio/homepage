@@ -1,6 +1,8 @@
 // Approved AMMP product facts, shared by llms.txt and SoftwareApplication JSON-LD.
 // Never add prices here (pricing is on request); keep numbers in sync with the site copy.
-export const SITE = "https://www.ammp.io";
+import { DEFINITION, SITE } from "./brand";
+
+export { DEFINITION, SITE, organizationJsonLd } from "./brand";
 
 export const SUMMARY =
   "AMMP is a vendor-agnostic platform for monitoring and managing solar, battery, hybrid, wind and genset portfolios, with Ray, an AI coworker, working on top of your data.";
@@ -83,7 +85,9 @@ export const PAGES: [string, string, string][] = [
 export function llmsTxt(hasDocumentation = false): string {
   return `# AMMP
 
-> ${SUMMARY}
+> ${DEFINITION}
+
+${SUMMARY}
 
 AMMP is made by AMMP Technologies B.V. (Amsterdam, Netherlands). It runs on 10,000+ sites in 30+ countries, with 30+ integrations.
 

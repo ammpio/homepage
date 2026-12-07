@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Globe2, Handshake, Sparkles, Target, Compass, Wrench, UserCheck } from "lucide-react";
 import { Band, PageHero, SectionHeading, FeatureGrid, Prose, Faq } from "@/components/site/sections";
-import { SUMMARY, MODULES } from "@/data/ammp-facts";
+import { DEFINITION, MODULES } from "@/data/ammp-facts";
 import { ABOUT_FAQ, faqPageJsonLd } from "@/data/faq";
 import { PageCta } from "@/components/site/SiteShell";
 import { RayIcon } from "@/components/site/RayIcon";
@@ -28,6 +28,17 @@ function Page() {
         primary={{ label: "Meet your coworker", to: "/contact" }}
         secondary={{ label: "See the platform", to: "/product" }}
       />
+
+      <Band tone="white">
+        <div className="mx-auto max-w-3xl">
+          <SectionHeading title="What is AMMP?" />
+          <Prose plain className="mt-6">
+            <p>{DEFINITION}</p>
+            <p>{MODULES}</p>
+          </Prose>
+          <Faq items={ABOUT_FAQ} />
+        </div>
+      </Band>
 
       <Band tone="grey">
         <div className="mx-auto max-w-3xl">
@@ -91,17 +102,6 @@ function Page() {
             <RayIcon className="size-10 shrink-0 ring-2 ring-primary/20" />
             <p className="text-sm leading-6 text-muted-foreground">The next chapter: a trusted operating system with an AI coworker built on top of real portfolio context.</p>
           </div>
-        </div>
-      </Band>
-
-      <Band tone="white">
-        <div className="mx-auto max-w-3xl">
-          <SectionHeading title="What is AMMP?" />
-          <Prose plain className="mt-6">
-            <p>{SUMMARY}</p>
-            <p>{MODULES}</p>
-          </Prose>
-          <Faq items={ABOUT_FAQ} />
         </div>
       </Band>
 

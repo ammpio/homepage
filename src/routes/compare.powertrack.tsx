@@ -1,15 +1,15 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { Layers, RefreshCw, BarChart3, Building } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, Layers, RefreshCw, BarChart3, Building } from "lucide-react";
 import { Band, PageHero, SectionHeading, FeatureGrid, CompareTable } from "@/components/site/sections";
 import { PageCta } from "@/components/site/SiteShell";
 
 export const Route = createFileRoute("/compare/powertrack")({
   staticData: { sitemap: true },
   head: () => ({ meta: [
-    { title: "AMMP vs PowerTrack — AMMP" },
-    { name: "description", content: "Looking for a PowerTrack alternative? Compare AlsoEnergy's PowerTrack with AMMP on customization, integrations, support and BESS depth." },
-    { property: "og:title", content: "AMMP vs PowerTrack — AMMP" },
-    { property: "og:description", content: "Looking for a PowerTrack alternative? Compare AlsoEnergy's PowerTrack with AMMP on customization, integrations, support and BESS depth." },
+    { title: "AlsoEnergy PowerTrack alternatives: AMMP vs PowerTrack — AMMP" },
+    { name: "description", content: "Alternatives to AlsoEnergy PowerTrack: when teams look for another platform, and how AMMP compares on customization, integrations, support and BESS depth." },
+    { property: "og:title", content: "AlsoEnergy PowerTrack alternatives: AMMP vs PowerTrack — AMMP" },
+    { property: "og:description", content: "Alternatives to AlsoEnergy PowerTrack: when teams look for another platform, and how AMMP compares on customization, integrations, support and BESS depth." },
     { property: "og:type", content: "article" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),
@@ -44,6 +44,28 @@ function Page() {
         primaryVariant="pink"
         secondary={{ label: "See how tailoring works", to: "/customization" }}
       />
+      <Band tone="white">
+        <div className="mx-auto max-w-3xl">
+          <SectionHeading title="Alternatives to AlsoEnergy PowerTrack" />
+          <p className="mt-6 text-base leading-7 text-muted-foreground">AlsoEnergy PowerTrack provides monitoring and reporting for solar and storage portfolios with a widely deployed, standardized feature set. It suits portfolios whose requirements fit a standard template.</p>
+          <h3 className="mt-10 text-xl font-medium">When teams look for alternatives</h3>
+          <ul className="mt-4 grid gap-3">
+            {[
+              ["Multi-brand portfolios", "The fleet mixes inverter, battery and meter brands, and the team wants them in one data model."],
+              ["Emerging-market sites", "The portfolio includes hybrid sites with batteries and gensets, or sites spread across several countries."],
+              ["Open data access", "The team wants its data in its own tools, through an API or bulk export."],
+            ].map(([title, text]) => (
+              <li key={title} className="glass-soft rounded-2xl p-5">
+                <p className="font-medium">{title}</p>
+                <p className="mt-1 text-sm leading-6 text-muted-foreground">{text}</p>
+              </li>
+            ))}
+          </ul>
+          <h3 className="mt-10 text-xl font-medium">Where AMMP fits</h3>
+          <p className="mt-3 text-base leading-7 text-muted-foreground">AMMP connects 30+ integrations through cloud APIs or the AMMP Edge datalogger and runs on 10,000+ sites in 30+ countries. It monitors solar, battery, genset and hybrid sites, and gives you your data through the API, MCP server and Export Center.</p>
+          <Link to="/compare/ammp-vs-alsoenergy" className="mt-6 inline-flex items-center gap-1 text-sm font-medium text-primary">AMMP vs AlsoEnergy: which one fits your portfolio <ArrowRight className="size-4" /></Link>
+        </div>
+      </Band>
       <Band tone="grey">
         <SectionHeading eyebrow="Overview" title="Where the platforms differ" />
         <div className="mt-6 max-w-3xl space-y-4 text-base leading-7 text-muted-foreground">

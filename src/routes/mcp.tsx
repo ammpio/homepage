@@ -22,6 +22,15 @@ const mcpItems = [
   { icon: Waves, title: "Raw time-series", text: "Telemetry at native resolution, so answers can be checked against the measurements." },
 ];
 
+const apiChecklist = [
+  { q: "Are the endpoints documented?", a: "Yes. The AMMP Data API has public documentation that lists its endpoints, and the MCP server can list every Data API endpoint for an assistant." },
+  { q: "How does authentication work?", a: "You create API keys under User Management in AMMP OS. A key is exchanged for a token, and tokens expire. The MCP server needs no API key: an assistant can only see what the connected user can already see in AMMP." },
+  { q: "How are large requests handled?", a: "Through the MCP server, requests for many sites run in pages of 100 sites, so a question about a whole portfolio takes a few round trips. If some sites fail, the others still return and the failures come back as warnings." },
+  { q: "What granularity and history do I get?", a: "Power data at 15 minutes or hourly, energy data hourly, daily or monthly, and data for a single device at 5- or 15-minute resolution. Raw device data is available too, and alerts come with their history." },
+  { q: "What uptime and support can I expect?", a: "The platform is built for continuous operation, with redundancy and automated failover across availability zones. The target availability figure and support response times are agreed in your contract. Support is at support@ammp.io." },
+  { q: "How do I get data into a warehouse or BI tool?", a: "Use the Data API for scheduled pulls, the Export Center for CSV downloads, or connect Excel and Google Sheets to the Data API." },
+];
+
 function DiagramCard({ title, subtitle, items, dashed }: { title: string; subtitle: string; items: string[]; dashed?: boolean }) {
   return (
     <div className={`glass h-full rounded-2xl p-5 ${dashed ? "border-dashed" : ""}`}>
@@ -64,7 +73,7 @@ function McpPage() {
           <div className="glass-soft rounded-3xl border-2 border-dashed lg:col-span-2 p-5">
             <p className="text-sm font-medium text-muted-foreground">Provided by AMMP</p>
             <div className="mt-4">
-              <DiagramCard title="Ray, your AI coworker" subtitle="In Slack, Teams and AMMP OS" items={["Remembers your context and learns from feedback", "Combines data sources into one answer", "Builds reports, exports and interactive charts", "Live dashboards and on-the-fly troubleshooting"]} />
+              <DiagramCard title="Ray, your AI coworker" subtitle="In Microsoft Teams, Slack and AMMP OS" items={["Remembers your context and learns from feedback", "Combines data sources into one answer", "Builds reports, exports and interactive charts", "Live dashboards and on-the-fly troubleshooting"]} />
             </div>
             <div className="mt-4 rounded-2xl border border-primary/30 bg-primary/5 p-5 text-center">
               <div className="inline-flex items-center gap-2 font-semibold text-primary"><Server className="size-5" />MCP server</div>
@@ -79,6 +88,23 @@ function McpPage() {
       </Band>
 
       <Band tone="grey">
+        <SectionHeading title="Data API reliability and support: what to ask any vendor" intro="Six questions to put to any monitoring vendor before you build on its API, each followed by how AMMP answers it." />
+        <ol className="mt-10 grid gap-4 md:grid-cols-2">
+          {apiChecklist.map(({ q, a }) => (
+            <li key={q} className="glass-soft rounded-2xl p-5">
+              <h3 className="font-semibold">{q}</h3>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">{a}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-6 grid gap-3">
+          <a href="https://data-api.ammp.io/docs" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-sm font-medium text-primary">Data API documentation <ArrowRight className="size-4" /></a>
+          <Link to="/blog/$slug" params={{ slug: "solar-monitoring-data-warehouse-api" }} className="flex items-center gap-1 text-sm font-medium text-primary">How to pipe solar monitoring data into a data warehouse via API <ArrowRight className="size-4" /></Link>
+          <Link to="/case-studies" className="flex items-center gap-1 text-sm font-medium text-primary">Daystar Power case study: 99.9% uptime achieved <ArrowRight className="size-4" /></Link>
+        </div>
+      </Band>
+
+      <Band>
         <SectionHeading title="MCP server questions" />
         <Faq items={MCP_FAQ} />
       </Band>

@@ -18,6 +18,8 @@ import { loadDocsIndex } from "../lib/docs-data";
 import { LanguageSuggestion } from "../components/i18n/LanguageSuggestion";
 import { HTML_LANG, OG_LOCALE, absoluteUrl } from "../i18n/locale";
 import { availableLanguages } from "../i18n/available";
+import { DEFINITION, organizationJsonLd } from "../data/brand";
+import { translateLong } from "../i18n/head";
 import type { I18nState } from "../router";
 
 function NotFoundComponent() {
@@ -131,7 +133,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient; i18n
     }, {
       type: "application/ld+json",
       children: JSON.stringify([
-        { "@context": "https://schema.org", "@type": "Organization", "@id": "https://www.ammp.io/#organization", name: "AMMP Technologies B.V.", url: "https://www.ammp.io", logo: "https://www.ammp.io/apple-touch-icon.png", sameAs: ["https://www.linkedin.com/company/ammptechnologies"], contactPoint: { "@type": "ContactPoint", contactType: "sales", email: "sales@ammp.io" } },
+        { ...organizationJsonLd(), description: translateLong(lang, DEFINITION) },
         { "@context": "https://schema.org", "@type": "WebSite", name: "AMMP", url: "https://www.ammp.io" },
       ]),
     }],

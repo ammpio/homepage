@@ -16,6 +16,7 @@ import { blogSinglePlayerTranslations } from "./blog-single-player-translations"
 import { batch7Translations } from "./batch7-translations";
 import { batch8Translations } from "./batch8-translations";
 import { batch9Translations } from "./batch9-translations";
+import { batch10Translations } from "./batch10-translations";
 
 export const sources = [
   docsTranslations,
@@ -34,4 +35,5 @@ export const sources = [
   batch7Translations,
   batch8Translations,
   batch9Translations,
+  batch10Translations,
 ];

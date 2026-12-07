@@ -1,5 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { FileWarning, Map, LayoutDashboard, Repeat, LineChart, BadgeDollarSign } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, FileWarning, Map, LayoutDashboard, Repeat, LineChart, BadgeDollarSign } from "lucide-react";
 import { Band, PageHero, SectionHeading, FeatureGrid, CompareTable, StepList, QuoteBand, Faq } from "@/components/site/sections";
 import { PageCta } from "@/components/site/SiteShell";
 
@@ -86,6 +86,7 @@ function Page() {
             </ul>
           </article>
         </div>
+        <div className="mt-8 text-center"><Link to="/compare/powertrack" className="inline-flex items-center gap-1 text-sm font-medium text-primary">Alternatives to AlsoEnergy PowerTrack <ArrowRight className="size-4" /></Link></div>
       </Band>
       <Band tone="white">
         <SectionHeading eyebrow="Approach comparison" title="AMMP vs AlsoEnergy / PowerTrack" />

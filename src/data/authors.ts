@@ -75,7 +75,7 @@ export const POST_UPDATED: Record<string, string> = {
   "monitoring-solution-selection-guide": "2026-10-22",
 };
 
-export const PAGE_UPDATED = { product: "2026-10-22", pricing: "2026-10-22", faq: "2026-12-01" } as const;
+export const PAGE_UPDATED = { product: "2026-10-22", pricing: "2026-10-22", faq: "2026-12-07" } as const;
 
 export function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });

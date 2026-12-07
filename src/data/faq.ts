@@ -1,8 +1,14 @@
 // Single source for FAQ copy used by /faq, the homepage, /pricing, llms.txt and FAQPage JSON-LD.
+import { DEFINITION } from "./brand";
+
 export type FaqItem = { q: string; a: string };
 
 export const FAQ_WHAT_IS_AMMP: FaqItem = {
   q: "What is AMMP?",
+  a: `${DEFINITION} AMMP OS Platform covers monitoring, alerting, ticketing, reporting and commercials, with 30+ integrations. It is used by asset managers, O&M teams and reporting teams on 10,000+ sites in 30+ countries. Ray, AMMP's AI coworker, checks every site daily, ranks issues by impact and drafts reports, while people keep the decision.`,
+};
+export const FAQ_MODULES: FaqItem = {
+  q: "Which modules does AMMP have?",
   a: "AMMP is a vendor-agnostic platform for monitoring and managing solar, battery, hybrid, wind and genset portfolios. It has two modules that customers can buy separately or together. AMMP OS Platform covers monitoring, alerting, ticketing, reporting, commercials, integrations and customizations; these are capabilities of the platform, not separate products. AMMP AI is Ray, an AI coworker grounded in your portfolio data. AMMP AI (Ray) can run on AMMP OS or on top of an existing monitoring stack such as Meteocontrol or Power Factors.",
 };
 export const FAQ_WHAT_IS_AMMP_OS: FaqItem = {
@@ -51,6 +57,7 @@ export const FAQ_GROUPS: { eyebrow: string; title: string; tone: "white" | "grey
     eyebrow: "Product & Platform", title: "How AMMP OS works", tone: "white",
     items: [
       FAQ_WHAT_IS_AMMP,
+      FAQ_MODULES,
       FAQ_WHAT_IS_AMMP_OS,
       FAQ_WHO_USES,
       FAQ_WHERE,
