@@ -13,6 +13,7 @@ import { slaAuditBody, slaAuditFaq, covers6 } from "./blog-scheduled-6";
 import { teamsAlertsBody, teamsAlertsFaq, africaBody, africaFaq } from "./blog-scheduled-5";
 import { eaasBody, usApiBody, ukInstallersBody, saEpcBody, wheelingBody, batteriesBody, savingsBody, migrateBody, brazilEpcBody, covers11, BATTERY_STEPS, MIGRATE_STEPS } from "./blog-scheduled-11";
 import { EAAS_FAQ, US_API_FAQ, UK_INSTALLERS_FAQ, SA_EPC_FAQ, WHEELING_FAQ, BATTERY_FAQ, SAVINGS_FAQ, MIGRATE_FAQ, BRAZIL_EPC_FAQ } from "./batch9";
+import { prWaterfallBody, PR_WATERFALL_FAQ, PR_WATERFALL_SLUG, PR_WATERFALL_TITLE, PR_WATERFALL_EXCERPT } from "./blog-scheduled-13";
 import { slaGuideBody, SLA_GUIDE_FAQ, SLA_GUIDE_SLUG, SLA_GUIDE_TITLE, SLA_GUIDE_EXCERPT } from "./blog-scheduled-12";
 import type { FaqItem } from "./faq";
 export type BlogCategory = "Customers" | "Product" | "Insights" | "Press" | "Awards";
@@ -58,7 +59,7 @@ export type BlogPost = {
   howTo?: { name: string; steps: string[] };
   /** People or works the post is about, emitted as Article "mentions" JSON-LD. */
   mentions?: { type: "Person" | "PodcastEpisode"; name: string; url: string; jobTitle?: string }[];
-  related?: { to: "/ray" | "/mcp" | "/product" | "/integrations" | "/case-studies" | "/solutions/investor-reporting" | "/solutions/om-sla-tracking" | "/south-africa" | "/solutions/hybrid-sites" | "/solutions/solar-monitoring" | "/solutions/ppa-billing" | "/kenya" | "/us" | "/brazil" | "/switch" | "/use-cases/om-providers" | "/use-cases/epcs" | "/solutions/backup-power-monitoring"; title: string; text: string }[];
+  related?: { to: "/ray" | "/mcp" | "/product" | "/integrations" | "/case-studies" | "/solutions/investor-reporting" | "/solutions/om-sla-tracking" | "/south-africa" | "/solutions/hybrid-sites" | "/solutions/solar-monitoring" | "/solutions/ppa-billing" | "/kenya" | "/us" | "/brazil" | "/switch" | "/use-cases/om-providers" | "/use-cases/epcs" | "/solutions/backup-power-monitoring" | "/solutions/portfolio-benchmarking"; title: string; text: string }[];
 };
 
 /** Estimates read time from all text in a post at ~220 words per minute. */
@@ -115,6 +116,22 @@ const meetRayBody: BlogBlock[] = [
 ];
 
 export const blogPosts: BlogPost[] = [
+  {
+    slug: PR_WATERFALL_SLUG,
+    title: PR_WATERFALL_TITLE,
+    excerpt: PR_WATERFALL_EXCERPT,
+    category: "Insights",
+    date: "2026-12-15",
+    readTime: computeReadTime(prWaterfallBody),
+    body: prWaterfallBody,
+    faq: PR_WATERFALL_FAQ,
+    cover: covers4.pr,
+    related: [
+      { to: "/solutions/solar-monitoring", title: "Solar monitoring", text: "Multi-brand monitoring with loss analysis across your portfolio." },
+      { to: "/solutions/portfolio-benchmarking", title: "Portfolio benchmarking", text: "Compare PR, availability and losses across every site and brand." },
+      { to: "/ray", title: "Meet Ray", text: "The AI coworker who works on top of your portfolio data." },
+    ],
+  },
   {
     slug: SLA_GUIDE_SLUG,
     title: SLA_GUIDE_TITLE,

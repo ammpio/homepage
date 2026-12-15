@@ -73,6 +73,7 @@ export const underperfBody: BlogBlock[] = [
     { a: "solar monitoring", href: "/solutions/solar-monitoring" },
     ".",
   ] },
+  { type: "postLink", label: "Read: why your performance ratio is dropping, and how a loss waterfall finds the cause", slug: "why-is-solar-performance-ratio-dropping-loss-waterfall" },
 ];
 
 export const underperfFaq: FaqItem[] = [
@@ -124,6 +125,7 @@ export const prBody: BlogBlock[] = [
     { a: "KPI calculations", href: "/product/documentation/kpi-calculations" },
     ".",
   ] },
+  { type: "postLink", label: "Read: why your performance ratio is dropping, and how a loss waterfall finds the cause", slug: "why-is-solar-performance-ratio-dropping-loss-waterfall" },
 ];
 
 export const prFaq: FaqItem[] = [

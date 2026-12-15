@@ -81,6 +81,12 @@ describe("translated slugs", () => {
     expect(localizePath("/blog/brazil-solar-epc-om-monitoring-platforms", "pt")).toBe("/pt/blog/plataformas-monitoramento-solar-epc-om-brasil");
     expect(splitLocale("/es/blog/plataformas-monitoreo-solar-epc-om-brasil")).toEqual({ lang: "es", path: "/blog/brazil-solar-epc-om-monitoring-platforms" });
   });
+  it("maps the performance ratio waterfall post to its Portuguese and Spanish slugs and back", () => {
+    expect(localizePath("/blog/why-is-solar-performance-ratio-dropping-loss-waterfall", "pt")).toBe("/pt/blog/por-que-performance-ratio-solar-esta-caindo-cascata-perdas");
+    expect(localizePath("/blog/why-is-solar-performance-ratio-dropping-loss-waterfall", "es")).toBe("/es/blog/por-que-baja-performance-ratio-solar-cascada-perdidas");
+    expect(splitLocale("/pt/blog/por-que-performance-ratio-solar-esta-caindo-cascata-perdas")).toEqual({ lang: "pt", path: "/blog/why-is-solar-performance-ratio-dropping-loss-waterfall" });
+    expect(splitLocale("/es/blog/por-que-baja-performance-ratio-solar-cascada-perdidas")).toEqual({ lang: "es", path: "/blog/why-is-solar-performance-ratio-dropping-loss-waterfall" });
+  });
   it("maps the SLA and availability guide to its Portuguese and Spanish slugs and back", () => {
     expect(localizePath("/blog/track-sla-availability-client-solar-plants-om", "pt")).toBe("/pt/blog/como-acompanhar-sla-disponibilidade-usinas-clientes-om-solar");
     expect(localizePath("/blog/track-sla-availability-client-solar-plants-om", "es")).toBe("/es/blog/como-seguir-sla-disponibilidad-plantas-clientes-om-solar");
