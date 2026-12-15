@@ -355,4 +355,5 @@ export const brazilEpcBody: BlogBlock[] = [
     { a: "Ray, the AI coworker", href: "/ray" },
     ".",
   ] },
+  { type: "postLink", label: "How to track SLA and availability for your clients' solar plants", slug: "track-sla-availability-client-solar-plants-om" },
 ];

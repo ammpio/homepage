@@ -45,6 +45,7 @@ export const slaAuditBody: BlogBlock[] = [
     ".",
   ] },
   { type: "postLink", label: "Read: how to track solar PPA performance guarantees", slug: "track-solar-ppa-performance-guarantees" },
+  { type: "postLink", label: "How to track SLA and availability for your clients' solar plants", slug: "track-sla-availability-client-solar-plants-om" },
   { type: "cta", label: "Talk to our team", to: "/contact" },
 ];
 

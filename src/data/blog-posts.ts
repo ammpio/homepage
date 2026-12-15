@@ -13,6 +13,7 @@ import { slaAuditBody, slaAuditFaq, covers6 } from "./blog-scheduled-6";
 import { teamsAlertsBody, teamsAlertsFaq, africaBody, africaFaq } from "./blog-scheduled-5";
 import { eaasBody, usApiBody, ukInstallersBody, saEpcBody, wheelingBody, batteriesBody, savingsBody, migrateBody, brazilEpcBody, covers11, BATTERY_STEPS, MIGRATE_STEPS } from "./blog-scheduled-11";
 import { EAAS_FAQ, US_API_FAQ, UK_INSTALLERS_FAQ, SA_EPC_FAQ, WHEELING_FAQ, BATTERY_FAQ, SAVINGS_FAQ, MIGRATE_FAQ, BRAZIL_EPC_FAQ } from "./batch9";
+import { slaGuideBody, SLA_GUIDE_FAQ, SLA_GUIDE_SLUG, SLA_GUIDE_TITLE, SLA_GUIDE_EXCERPT } from "./blog-scheduled-12";
 import type { FaqItem } from "./faq";
 export type BlogCategory = "Customers" | "Product" | "Insights" | "Press" | "Awards";
 
@@ -20,6 +21,8 @@ export type ChatLine = { from: "ray" | "user"; name: string; text: string; sourc
 
 export type BlogBlock =
   | { type: "heading"; text: string }
+  /** H3 inside a section. */
+  | { type: "subheading"; text: string }
   | { type: "paragraph"; text: string }
   | { type: "list"; items: string[] }
   | { type: "quote"; text: string; author?: string }
@@ -62,7 +65,7 @@ export type BlogPost = {
 export function computeReadTime(body: BlogBlock[]): string {
   const text = body
     .map((b) => {
-      if (b.type === "heading" || b.type === "paragraph" || b.type === "quote") return b.text;
+      if (b.type === "heading" || b.type === "subheading" || b.type === "paragraph" || b.type === "quote") return b.text;
       if (b.type === "list") return b.items.join(" ");
       if (b.type === "rich") return b.parts.map((p) => (typeof p === "string" ? p : "b" in p ? p.b : p.a)).join("");
       if (b.type === "chat") return b.lines.map((l) => l.text).join(" ");
@@ -112,6 +115,22 @@ const meetRayBody: BlogBlock[] = [
 ];
 
 export const blogPosts: BlogPost[] = [
+  {
+    slug: SLA_GUIDE_SLUG,
+    title: SLA_GUIDE_TITLE,
+    excerpt: SLA_GUIDE_EXCERPT,
+    category: "Insights",
+    date: "2026-12-15",
+    readTime: computeReadTime(slaGuideBody),
+    body: slaGuideBody,
+    faq: SLA_GUIDE_FAQ,
+    cover: covers6.sla,
+    related: [
+      { to: "/solutions/om-sla-tracking", title: "O&M SLA tracking", text: "Availability and response times against contract terms." },
+      { to: "/brazil", title: "AMMP in Brazil", text: "Monitoring for distributed generation portfolios in Brazil." },
+      { to: "/ray", title: "Meet Ray", text: "The AI coworker who works on top of your portfolio data." },
+    ],
+  },
   {
     slug: "solar-eaas-monitoring-billing-nigeria-kenya",
     title: "Monitoring and billing for solar energy-as-a-service in Nigeria and Kenya: what to require from a platform",

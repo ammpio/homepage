@@ -21,6 +21,10 @@ const SLUG_ALIASES: Record<string, Partial<Record<Exclude<Language, "en">, strin
     es: "/blog/plataformas-monitoreo-solar-epc-om-brasil",
     pt: "/blog/plataformas-monitoramento-solar-epc-om-brasil",
   },
+  "/blog/track-sla-availability-client-solar-plants-om": {
+    es: "/blog/como-seguir-sla-disponibilidad-plantas-clientes-om-solar",
+    pt: "/blog/como-acompanhar-sla-disponibilidade-usinas-clientes-om-solar",
+  },
   "/blog/open-api-solar-monitoring-platforms-brazil": {
     es: "/blog/plataformas-monitoreo-solar-api-abierta-brasil",
     pt: "/blog/plataformas-monitoramento-solar-api-aberta-brasil",

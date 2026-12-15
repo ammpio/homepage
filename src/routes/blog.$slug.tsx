@@ -157,6 +157,7 @@ function ArticlePage() {
         <Prose plain>
           {post.body.map((block, i) => {
             if (block.type === "heading") return <h2 key={i}>{block.text}</h2>;
+            if (block.type === "subheading") return <h3 key={i}>{block.text}</h3>;
             if (block.type === "rich") return <Rich key={i} parts={block.parts} />;
             if (block.type === "list") return <ul key={i} className="space-y-2">{block.items.map((item) => <li key={item}>{item}</li>)}</ul>;
             if (block.type === "video") return <div key={i} className="not-prose my-8"><HeroVideo /></div>;

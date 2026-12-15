@@ -81,6 +81,12 @@ describe("translated slugs", () => {
     expect(localizePath("/blog/brazil-solar-epc-om-monitoring-platforms", "pt")).toBe("/pt/blog/plataformas-monitoramento-solar-epc-om-brasil");
     expect(splitLocale("/es/blog/plataformas-monitoreo-solar-epc-om-brasil")).toEqual({ lang: "es", path: "/blog/brazil-solar-epc-om-monitoring-platforms" });
   });
+  it("maps the SLA and availability guide to its Portuguese and Spanish slugs and back", () => {
+    expect(localizePath("/blog/track-sla-availability-client-solar-plants-om", "pt")).toBe("/pt/blog/como-acompanhar-sla-disponibilidade-usinas-clientes-om-solar");
+    expect(localizePath("/blog/track-sla-availability-client-solar-plants-om", "es")).toBe("/es/blog/como-seguir-sla-disponibilidad-plantas-clientes-om-solar");
+    expect(splitLocale("/pt/blog/como-acompanhar-sla-disponibilidade-usinas-clientes-om-solar")).toEqual({ lang: "pt", path: "/blog/track-sla-availability-client-solar-plants-om" });
+    expect(splitLocale("/es/blog/como-seguir-sla-disponibilidad-plantas-clientes-om-solar")).toEqual({ lang: "es", path: "/blog/track-sla-availability-client-solar-plants-om" });
+  });
   it("maps the Brazil post to its Portuguese and Spanish slugs and back", () => {
     expect(localizePath("/blog/open-api-solar-monitoring-platforms-brazil", "pt")).toBe("/pt/blog/plataformas-monitoramento-solar-api-aberta-brasil");
     expect(localizePath("/blog/open-api-solar-monitoring-platforms-brazil", "es")).toBe("/es/blog/plataformas-monitoreo-solar-api-abierta-brasil");
