@@ -24,7 +24,6 @@ describe("comparison guide titles and descriptions", () => {
   it("keeps every description within 155 characters in English, Spanish and Portuguese", () => {
     const tooLong: string[] = [];
     for (const [page, head] of Object.entries(COMPARE_HEADS)) {
-      if (page === "asset") continue; // description unchanged in this refresh
       for (const lang of LANGS) {
         const description = translateLong(lang, head.description);
         if (description.length > 155) tooLong.push(`${page} ${lang} (${description.length}): ${description}`);
