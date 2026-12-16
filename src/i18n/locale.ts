@@ -21,6 +21,10 @@ const SLUG_ALIASES: Record<string, Partial<Record<Exclude<Language, "en">, strin
     es: "/blog/plataformas-monitoreo-solar-epc-om-brasil",
     pt: "/blog/plataformas-monitoramento-solar-epc-om-brasil",
   },
+  "/blog/add-ai-to-existing-solar-monitoring-without-replacing-platform": {
+    es: "/blog/como-anadir-ia-monitoreo-solar-existente-sin-cambiar-plataforma",
+    pt: "/blog/como-adicionar-ia-monitoramento-solar-existente-sem-trocar-plataforma",
+  },
   "/blog/why-is-solar-performance-ratio-dropping-loss-waterfall": {
     es: "/blog/por-que-baja-performance-ratio-solar-cascada-perdidas",
     pt: "/blog/por-que-performance-ratio-solar-esta-caindo-cascata-perdas",

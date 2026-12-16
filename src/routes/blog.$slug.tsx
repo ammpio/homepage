@@ -159,7 +159,26 @@ function ArticlePage() {
             if (block.type === "heading") return <h2 key={i}>{block.text}</h2>;
             if (block.type === "subheading") return <h3 key={i}>{block.text}</h3>;
             if (block.type === "rich") return <Rich key={i} parts={block.parts} />;
+            if (block.type === "list" && block.ordered) return <ol key={i} className="space-y-2 [&_li]:!list-decimal">{block.items.map((item) => <li key={item}>{item}</li>)}</ol>;
             if (block.type === "list") return <ul key={i} className="space-y-2">{block.items.map((item) => <li key={item}>{item}</li>)}</ul>;
+            if (block.type === "table") return (
+              <div key={i} className="not-prose overflow-x-auto rounded-xl border border-border bg-card">
+                <table className="w-full min-w-[40rem] border-collapse text-left text-sm leading-6">
+                  <thead>
+                    <tr>{block.headers.map((h) => <th key={h} scope="col" className="border-b border-border px-4 py-3 font-medium text-foreground">{h}</th>)}</tr>
+                  </thead>
+                  <tbody>
+                    {block.rows.map((row) => (
+                      <tr key={row[0]} className="border-b border-border/60 align-top last:border-b-0">
+                        {row.map((cell, c) => c === 0
+                          ? <th key={cell} scope="row" className="px-4 py-3 font-medium text-foreground">{cell}</th>
+                          : <td key={cell} className="px-4 py-3">{cell}</td>)}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            );
             if (block.type === "video") return <div key={i} className="not-prose my-8"><HeroVideo /></div>;
             if (block.type === "chat") return <ChatSnippet key={i} block={block} />;
             if (block.type === "cta") return (

@@ -13,6 +13,7 @@ import { slaAuditBody, slaAuditFaq, covers6 } from "./blog-scheduled-6";
 import { teamsAlertsBody, teamsAlertsFaq, africaBody, africaFaq } from "./blog-scheduled-5";
 import { eaasBody, usApiBody, ukInstallersBody, saEpcBody, wheelingBody, batteriesBody, savingsBody, migrateBody, brazilEpcBody, covers11, BATTERY_STEPS, MIGRATE_STEPS } from "./blog-scheduled-11";
 import { EAAS_FAQ, US_API_FAQ, UK_INSTALLERS_FAQ, SA_EPC_FAQ, WHEELING_FAQ, BATTERY_FAQ, SAVINGS_FAQ, MIGRATE_FAQ, BRAZIL_EPC_FAQ } from "./batch9";
+import { addAiBody, ADD_AI_FAQ, ADD_AI_SLUG, ADD_AI_TITLE, ADD_AI_EXCERPT } from "./blog-scheduled-14";
 import { prWaterfallBody, PR_WATERFALL_FAQ, PR_WATERFALL_SLUG, PR_WATERFALL_TITLE, PR_WATERFALL_EXCERPT } from "./blog-scheduled-13";
 import { slaGuideBody, SLA_GUIDE_FAQ, SLA_GUIDE_SLUG, SLA_GUIDE_TITLE, SLA_GUIDE_EXCERPT } from "./blog-scheduled-12";
 import type { FaqItem } from "./faq";
@@ -25,7 +26,9 @@ export type BlogBlock =
   /** H3 inside a section. */
   | { type: "subheading"; text: string }
   | { type: "paragraph"; text: string }
-  | { type: "list"; items: string[] }
+  /** `ordered` renders a numbered list. */
+  | { type: "list"; items: string[]; ordered?: boolean }
+  | { type: "table"; headers: string[]; rows: string[][] }
   | { type: "quote"; text: string; author?: string }
   | { type: "video" }
   | { type: "chat"; channel: string; caption?: string; lines: ChatLine[] }
@@ -68,6 +71,7 @@ export function computeReadTime(body: BlogBlock[]): string {
     .map((b) => {
       if (b.type === "heading" || b.type === "subheading" || b.type === "paragraph" || b.type === "quote") return b.text;
       if (b.type === "list") return b.items.join(" ");
+      if (b.type === "table") return [b.headers, ...b.rows].flat().join(" ");
       if (b.type === "rich") return b.parts.map((p) => (typeof p === "string" ? p : "b" in p ? p.b : p.a)).join("");
       if (b.type === "chat") return b.lines.map((l) => l.text).join(" ");
       return "";
@@ -116,6 +120,22 @@ const meetRayBody: BlogBlock[] = [
 ];
 
 export const blogPosts: BlogPost[] = [
+  {
+    slug: ADD_AI_SLUG,
+    title: ADD_AI_TITLE,
+    excerpt: ADD_AI_EXCERPT,
+    category: "Insights",
+    date: "2026-12-16",
+    readTime: computeReadTime(addAiBody),
+    body: addAiBody,
+    faq: ADD_AI_FAQ,
+    cover: covers4.ai,
+    related: [
+      { to: "/ray", title: "Meet Ray", text: "The AI coworker who works on top of your portfolio data." },
+      { to: "/mcp", title: "AMMP MCP server", text: "Connect your own AI assistant to live, permissioned portfolio data." },
+      { to: "/integrations", title: "Integrations", text: "30+ integrations across inverter, battery and meter brands." },
+    ],
+  },
   {
     slug: PR_WATERFALL_SLUG,
     title: PR_WATERFALL_TITLE,

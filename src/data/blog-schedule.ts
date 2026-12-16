@@ -2,6 +2,7 @@
 // Lightweight copy for links in shared page sections, so they don't ship every post's full text.
 // Must match src/data/blog-posts.ts (blog-posts.test.ts fails when they drift): add a line for each new post.
 export const POST_SCHEDULE: Record<string, string | null> = {
+  "add-ai-to-existing-solar-monitoring-without-replacing-platform": null,
   "why-is-solar-performance-ratio-dropping-loss-waterfall": null,
   "track-sla-availability-client-solar-plants-om": null,
   "solar-eaas-monitoring-billing-nigeria-kenya": null,

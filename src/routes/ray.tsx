@@ -99,6 +99,7 @@ function Page() {
           <p className="mt-3 text-base leading-7 text-muted-foreground">People decide, Ray prepares. Ray hands the team a diagnosis with the evidence behind it, and people decide what happens next. Ray does not control hardware.</p>
           <h3 className="mt-10 text-xl font-medium">How Ray reaches your team</h3>
           <p className="mt-3 text-base leading-7 text-muted-foreground">Ray works where your team already does: in Microsoft Teams, in Slack and in AMMP OS. You mention Ray in a channel or chat, just as you would a colleague, and Ray replies in the conversation.</p>
+          <LivePostLink slug="add-ai-to-existing-solar-monitoring-without-replacing-platform" label="How to add AI to your existing solar monitoring without replacing the platform" className="mt-6" />
         </div>
       </Band>
 

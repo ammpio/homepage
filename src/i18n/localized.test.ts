@@ -81,6 +81,12 @@ describe("translated slugs", () => {
     expect(localizePath("/blog/brazil-solar-epc-om-monitoring-platforms", "pt")).toBe("/pt/blog/plataformas-monitoramento-solar-epc-om-brasil");
     expect(splitLocale("/es/blog/plataformas-monitoreo-solar-epc-om-brasil")).toEqual({ lang: "es", path: "/blog/brazil-solar-epc-om-monitoring-platforms" });
   });
+  it("maps the adding-AI post to its Portuguese and Spanish slugs and back", () => {
+    expect(localizePath("/blog/add-ai-to-existing-solar-monitoring-without-replacing-platform", "pt")).toBe("/pt/blog/como-adicionar-ia-monitoramento-solar-existente-sem-trocar-plataforma");
+    expect(localizePath("/blog/add-ai-to-existing-solar-monitoring-without-replacing-platform", "es")).toBe("/es/blog/como-anadir-ia-monitoreo-solar-existente-sin-cambiar-plataforma");
+    expect(splitLocale("/pt/blog/como-adicionar-ia-monitoramento-solar-existente-sem-trocar-plataforma")).toEqual({ lang: "pt", path: "/blog/add-ai-to-existing-solar-monitoring-without-replacing-platform" });
+    expect(splitLocale("/es/blog/como-anadir-ia-monitoreo-solar-existente-sin-cambiar-plataforma")).toEqual({ lang: "es", path: "/blog/add-ai-to-existing-solar-monitoring-without-replacing-platform" });
+  });
   it("maps the performance ratio waterfall post to its Portuguese and Spanish slugs and back", () => {
     expect(localizePath("/blog/why-is-solar-performance-ratio-dropping-loss-waterfall", "pt")).toBe("/pt/blog/por-que-performance-ratio-solar-esta-caindo-cascata-perdas");
     expect(localizePath("/blog/why-is-solar-performance-ratio-dropping-loss-waterfall", "es")).toBe("/es/blog/por-que-baja-performance-ratio-solar-cascada-perdidas");
