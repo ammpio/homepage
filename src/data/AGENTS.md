@@ -1,0 +1,1 @@
+- Blog bodies use only the BlogBlock types in src/data/blog-posts.ts (including `table` and lists with `ordered`), all plain strings rendered in src/routes/blog.$slug.tsx — why: every string is a dictionary key, so es/pt translation and read time keep working.
