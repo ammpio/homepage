@@ -2,31 +2,26 @@
 
 ## What I found
 
-Checked the page history and pulled the same 28 days (18 Nov to 15 Dec) from Search Console.
+Checked page history and the same 28 days (18 Nov to 15 Dec) in Search Console.
 
-- **No content regression.** The O&M, EPC and commercial pages were last edited on 29 Oct, the BESS page on 9 Nov. Nothing on them changed before the drop.
-- **Footer cut on 8 Dec.** It removed the site-wide links to the O&M, EPC, BESS and asset management pages (commercial stayed). The O&M page now has 2 inbound links and the EPC page 1. This likely contributes; I can't prove it from the data.
-- **Newer pages share the same content.** The asset management page (16 Nov), the Europe portfolio page (24 Nov) and others reuse the same platform cards. Two cards say "asset performance management" (Power Factors, QOS Energy), which is why the EPC page (position 45 and 77) and the commercial page (62) show for asset management queries.
-- **Titles miss the head terms.** None contains "solar O&M software", "solar EPC software" or "BESS software"; the commercial H1 never says "commercial solar monitoring" as a phrase.
-- **Intros describe the page instead of answering the query.**
-- None of the five pages shows a "Last updated" date today.
+- No content regression: the O&M, EPC and commercial pages were last edited 29 Oct, the BESS page 9 Nov.
+- The 8 Dec footer cut removed site-wide links to the O&M, EPC, BESS and asset management pages. The O&M page now has 2 inbound links, the EPC page 1. Likely a factor; the data can't prove it.
+- Newer pages reuse the same platform cards. Two cards say "asset performance management" (Power Factors, QOS Energy), which is why the EPC page (positions 45 and 77) and commercial page (62) show for asset management queries.
+- No title contains "solar O&M software", "solar EPC software" or "BESS software", and the intros describe the page instead of answering the query.
+- None of these pages shows a "Last updated" date today.
 
 ## 1. Refresh the four pages
 
-Each page gets: a new H1, a first paragraph that answers the head query, a visible "Last updated 16 December 2026" (also as `dateModified` in the page schema), and a "More comparisons" row linking the sibling pages. Vendor descriptions stay exactly as in our approved source; I found no newer vendor facts in our sources, so none change.
+Each gets a new H1, a first paragraph that answers the head query, "Last updated 16 December 2026" (also in the page schema) and a "More comparisons" row. Vendor descriptions stay as approved; our sources hold no newer vendor facts.
 
-| Page | New H1 | First paragraph (en) |
+| Page | New H1 | First paragraph opens with |
 |---|---|---|
-| O&M | Best solar O&M software: platforms for solar and battery portfolios compared | "The best O&M software for a solar portfolio reads every brand you maintain, tracks availability and response times against each contract, turns alerts into assigned tickets and sends reports on a schedule. This page compares nine options on seven criteria. AMMP is one of them, not the only good one." |
-| EPC | Solar EPC software for handover, commissioning and client reporting | "Solar EPC software, as covered here, is the monitoring an EPC uses from commissioning onwards: checking that every device reports before handover, tracking guarantees, and giving clients access and reports. It does not cover design or project management tools. Six criteria and the main options." |
-| Commercial | Commercial solar monitoring platforms for C&I portfolios, compared | "Commercial solar monitoring means watching many commercial and industrial (C&I) sites, usually on several inverter brands, in one place. The best vendor for a C&I portfolio reads every brand you run, calculates KPIs the same way for all of them and gets alerts to your team. Seven options, six criteria." |
-| BESS | Best BESS software for monitoring commercial and industrial battery storage | "BESS software falls into three categories: monitoring and analytics, energy management and dispatch, and modelling. This page compares monitoring and analytics options for commercial and industrial (C&I) sites on six criteria, and explains the other two categories so you can tell which one you need." |
+| O&M | Best solar O&M software: platforms for solar and battery portfolios compared | "The best O&M software for a solar portfolio reads every brand you maintain, tracks availability and response times against each contract, turns alerts into assigned tickets and sends reports on a schedule." |
+| EPC | Solar EPC software for handover, commissioning and client reporting | "Solar EPC software, as covered here, is the monitoring an EPC uses from commissioning onwards: checking that every device reports before handover, tracking guarantees, and giving clients access and reports. It does not cover design or project management tools." |
+| Commercial | Commercial solar monitoring platforms for C&I portfolios, compared | "The best vendor for a commercial and industrial (C&I) solar portfolio reads every inverter brand you run, calculates KPIs the same way for all of them and gets alerts to your team." |
+| BESS | Best BESS software for monitoring commercial and industrial battery storage | "BESS software falls into three categories: monitoring and analytics, energy management and dispatch, and modelling. This page compares monitoring and analytics options for C&I sites." |
 
-Extra changes per page:
-- **O&M:** add one FAQ, "What is solar O&M software?".
-- **EPC:** rename the criteria heading to "Six criteria for handover and commissioning"; add one FAQ, "What should an EPC check before handing over a solar site?" (general practice only). See item 3 for the platform list.
-- **Commercial:** add FAQ "Which vendor offers the best monitoring for C&I solar installations?" answered with the criteria, not a ranking; fix the heading "Frequently asked question" to plural.
-- **BESS:** see item 4.
+New FAQs: O&M "What is solar O&M software?"; EPC "What should an EPC check before handing over a solar site?" (general practice) and criteria heading "Six criteria for handover and commissioning"; commercial "Which vendor offers the best monitoring for C&I solar installations?" (answered with criteria, not a ranking).
 
 ## 2. Titles and descriptions, before and after
 
@@ -67,7 +62,7 @@ Extra changes per page:
 | EPC | Solar EPC software for handover and commissioning — AMMP (56) | Software para EPC solar: entrega y puesta en marcha — AMMP (58) | Software para EPC solar: entrega e comissionamento — AMMP (57) |
 | Asset management (was 103 characters) | Best solar asset management software in 2026 — AMMP (51) | Mejor software de gestión de activos solares en 2026 — AMMP (59) | Melhor software de gestão de ativos solares em 2026 — AMMP (58) |
 
-O&M description: "The best O&M solutions for solar and battery portfolios, compared on SLA tracking, preventive maintenance, ticketing, alerts, reporting and data access." (152). EPC description: "Monitoring software for solar EPCs, from commissioning to handover and beyond: handover checks, guarantee tracking, client access and client reports." (149). Spanish and Portuguese versions follow the same wording, all under 155.
+O&M and EPC descriptions are rewritten to match (handover, commissioning, "best O&M solutions"), under 155 characters in all three languages.
 
 ## 3. Asset management page owns its query
 
@@ -116,7 +111,7 @@ The footer stays as you approved it on 8 Dec.
 
 ## Technical details
 
-- Edit the five `compare.best-*.tsx` routes, `om-epc-compare.ts`, `batch5.ts`, `batch6.ts`, `alternatives.ts` (FAQ only), `index.tsx` head, `HomeSections.tsx` (one link), the listed source pages and blog body files.
-- `pageHead()` gets an optional `modified` date written as `dateModified` on the WebPage schema; dates go in `PAGE_UPDATED` in `authors.ts`; pages render the existing `LastUpdated` component.
-- New `src/i18n/batch14-translations.ts` (es/pt) registered in `dictionaries.ts`; update `comparisons.ts` and `ammp-facts.ts` PAGES labels so the blog Compare filter, llms.txt and llms-full.txt match. URLs, hreflang and sitemap entries don't change.
-- New test: titles of these six pages are at most 60 characters and descriptions at most 155 in en, es and pt; the EPC page contains no "asset management" text. Then run the full suite and the translated-page checks, and check the pages at desktop and phone widths.
+- Edit the five `compare.best-*.tsx` routes, their data files, the homepage head, and the source pages and blog bodies listed above.
+- `pageHead()` gets an optional `modified` date (`dateModified` on the WebPage schema); dates live in `PAGE_UPDATED`.
+- New es/pt dictionary `batch14-translations.ts`; `comparisons.ts` and `ammp-facts.ts` labels updated so the blog Compare filter, llms.txt and llms-full.txt match. URLs, hreflang and sitemap don't change.
+- New test: these six titles are at most 60 characters and descriptions at most 155 in en, es and pt, and the EPC page has no "asset management" text. Then the full suite, translated-page checks and a desktop and phone check.
