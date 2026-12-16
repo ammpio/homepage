@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Building2, PlayCircle, Users, Zap } from "lucide-react";
 import { Band, PageHero, SectionHeading, FeatureGrid, CompareTable } from "@/components/site/sections";
 import { PageCta } from "@/components/site/SiteShell";
+import { ComparePointer } from "@/components/site/CompareLinks";
 
 export const Route = createFileRoute("/compare/qos-energy")({
   staticData: { sitemap: true },
@@ -68,6 +69,7 @@ function Page() {
         <SectionHeading eyebrow="Why AMMP" title="Why choose AMMP?" center />
         <FeatureGrid columns={4} features={differentiators} />
       </Band>
+      <ComparePointer standalone lead="Looking at asset performance management platforms more widely?" to="/compare/best-solar-asset-management-software" label="Best solar asset management software in 2026" />
       <PageCta />
     </>
   );

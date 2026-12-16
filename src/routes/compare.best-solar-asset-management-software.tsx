@@ -4,6 +4,9 @@ import { PageCta } from "@/components/site/SiteShell";
 import { AlternativesList } from "@/components/site/AlternativesList";
 import { ASSETMGMT_AMMP_FIT, ASSETMGMT_CRITERIA, ASSETMGMT_FAQ, ASSETMGMT_OPTIONS } from "@/data/batch6";
 import { pageHead } from "@/lib/page-head";
+import { LastUpdated } from "@/components/site/LastUpdated";
+import { PAGE_UPDATED } from "@/data/authors";
+import { COMPARE_HEADS } from "@/data/compare-heads";
 
 const link = "font-medium underline underline-offset-4";
 
@@ -11,8 +14,9 @@ export const Route = createFileRoute("/compare/best-solar-asset-management-softw
   staticData: { sitemap: true },
   head: () => pageHead({
     path: "/compare/best-solar-asset-management-software",
-    title: "Best solar asset management software in 2026: criteria and a neutral look at the main platforms — AMMP",
-    description: "Eight criteria for solar asset management software, from multi-brand data and IEC 61724 KPIs to SLA tracking, PPA and investor reporting, AI and data access.",
+    title: COMPARE_HEADS.asset.title,
+    description: COMPARE_HEADS.asset.description,
+    modified: PAGE_UPDATED.compare,
     faq: ASSETMGMT_FAQ,
   }),
   component: Page,
@@ -75,6 +79,7 @@ function Page() {
         <SectionHeading title="Frequently asked questions" />
         <Faq items={ASSETMGMT_FAQ} />
       </Band>
+      <LastUpdated date={PAGE_UPDATED.compare} />
       <PageCta />
     </>
   );

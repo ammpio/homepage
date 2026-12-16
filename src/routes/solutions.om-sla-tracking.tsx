@@ -50,6 +50,7 @@ function Page() {
         <div className="mt-8 flex flex-wrap gap-6">
           <Link to="/use-cases/asset-managers" className="inline-flex items-center gap-1 text-sm font-medium hover:underline">For asset managers <ArrowRight className="size-4" /></Link>
           <Link to="/use-cases/om-providers" className="inline-flex items-center gap-1 text-sm font-medium hover:underline">For O&M providers <ArrowRight className="size-4" /></Link>
+          <Link to="/compare/best-solar-om-platforms" className="inline-flex items-center gap-1 text-sm font-medium hover:underline">Best solar O&M software compared <ArrowRight className="size-4" /></Link>
           <LivePostLink slug="audit-om-contractor-sla-compliance" label="How to audit your O&M contractor's SLA compliance" />
           <LivePostLink slug="track-sla-availability-client-solar-plants-om" label="How to track SLA and availability for your clients' solar plants" />
         </div>

@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { BarChart3, Building2, FileText, Bell, CheckCircle2 } from "lucide-react";
 import { Band, PageHero, SectionHeading, FeatureGrid } from "@/components/site/sections";
 import { PageCta } from "@/components/site/SiteShell";
+import { ComparePointer } from "@/components/site/CompareLinks";
 
 export const Route = createFileRoute("/use-cases/asset-managers")({
   staticData: { sitemap: true },
@@ -64,6 +65,7 @@ function Page() {
       </Band>
 
 
+      <ComparePointer standalone lead="Choosing a platform?" to="/compare/best-solar-asset-management-software" label="Best solar asset management software in 2026" />
       <PageCta />
     </>
   );

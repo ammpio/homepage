@@ -72,6 +72,7 @@ function Page() {
         <div className="mt-8 flex flex-wrap gap-6">
           <Link to="/solutions/om-sla-tracking" className="inline-flex items-center gap-1 text-sm font-medium hover:underline">O&M SLA tracking <ArrowRight className="size-4" /></Link>
           <Link to="/solutions/investor-reporting" className="inline-flex items-center gap-1 text-sm font-medium hover:underline">Investor and client reporting <ArrowRight className="size-4" /></Link>
+          <Link to="/compare/best-epc-solar-monitoring-software" className="inline-flex items-center gap-1 text-sm font-medium hover:underline">Solar EPC software for handover and commissioning <ArrowRight className="size-4" /></Link>
           <Link to="/integrations" className="inline-flex items-center gap-1 text-sm font-medium hover:underline">Integrations <ArrowRight className="size-4" /></Link>
           <Link to="/ray" className="inline-flex items-center gap-1 text-sm font-medium hover:underline">Meet Ray <ArrowRight className="size-4" /></Link>
         </div>

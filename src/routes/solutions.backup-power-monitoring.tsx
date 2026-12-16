@@ -59,6 +59,7 @@ function Page() {
         <div className="mt-8 flex flex-wrap gap-6">
           <Link to="/south-africa" className={link}>AMMP in South Africa <ArrowRight className="size-4" /></Link>
           <Link to="/solutions/hybrid-sites" className={link}>Hybrid sites <ArrowRight className="size-4" /></Link>
+          <Link to="/compare/best-bess-monitoring-software" className={link}>BESS software compared <ArrowRight className="size-4" /></Link>
           <Link to="/integrations" className={link}>Supported equipment <ArrowRight className="size-4" /></Link>
         </div>
       </Band>

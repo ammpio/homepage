@@ -90,6 +90,12 @@ export const MULTI_BRAND_FAQ = [
   },
 ];
 
+// /compare/best-commercial-solar-monitoring-platforms: the vendor question first, then the multi-brand one.
+export const COMMERCIAL_FAQ = [
+  { q: "Which vendor offers the best monitoring for C&I solar installations?", a: "It depends on the portfolio. For a single inverter brand, that manufacturer's portal may be enough. For commercial and industrial portfolios on several brands, compare vendors on six points: brand coverage, KPIs calculated the same way for every brand, alerting, scheduled reporting, SLA and contract tracking, and data access. AMMP is one option: it has 30+ integrations and runs on 10,000+ sites in 30+ countries." },
+  ...MULTI_BRAND_FAQ,
+];
+
 // Named on the Europe portfolio software page only. No /compare page exists, so one neutral category line each, no feature claims.
 export const THREE_E: Alternative = {
   name: "3E",

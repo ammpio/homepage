@@ -96,6 +96,7 @@ export const slaGuideBody: BlogBlock[] = [
     { a: "AMMP for O&M providers", href: "/use-cases/om-providers" },
     ".",
   ] },
+  { type: "rich", parts: ["Choosing a tool for this? Our comparison of ", { a: "solar O&M software and platforms", href: "/compare/best-solar-om-platforms" }, " sets out seven criteria for O&M teams."] },
   { type: "postLink", label: "Read: how to audit your O&M contractor's SLA compliance", slug: "audit-om-contractor-sla-compliance" },
   { type: "cta", label: "Talk to our team", to: "/contact" },
 ];

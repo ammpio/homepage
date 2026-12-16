@@ -12,6 +12,9 @@ export const POWER_FACTORS_WITH_RAY: Alternative = {
 
 export const OM_EPC_PLATFORMS: Alternative[] = [AMMP, METEOCONTROL, POWER_FACTORS_WITH_RAY, ALSOENERGY, QOS, BAZEFIELD, UNIVERS, PV_OPERATION, VENDOR_PORTALS];
 
+// EPC page: only platforms relevant to EPC monitoring. Portfolio-wide asset management platforms are covered on /compare/best-solar-asset-management-software.
+export const EPC_PLATFORMS: Alternative[] = [AMMP, METEOCONTROL, ALSOENERGY, PV_OPERATION, VENDOR_PORTALS];
+
 export const OM_CRITERIA = [
   { title: "Multi-brand data", text: "Does it read every inverter, battery, meter and genset you maintain, through cloud APIs or a datalogger on site?" },
   { title: "SLA and availability tracking", text: "Can it measure availability and response times against the terms of each O&M contract, with evidence?" },
@@ -32,6 +35,7 @@ export const OM_AMMP_FIT = [
 ];
 
 export const OM_FAQ: FaqItem[] = [
+  { q: "What is solar O&M software?", a: "Software an operations and maintenance team uses to watch the sites it maintains, turn faults into assigned work, measure availability and response times against each contract, and report to clients. Some teams pair a monitoring platform with a CMMS or work-order tool." },
   { q: "What should an O&M team look for in a solar monitoring platform?", a: "Multi-brand data through cloud APIs or a datalogger, availability and response-time tracking against contract terms, support for scheduled checks and recurring-fault detection, ticketing with work assignment, alerts in Microsoft Teams, Slack, email or webhooks, scheduled reports, and open data access through an API, an MCP server and exports." },
   { q: "Do I need a CMMS as well as a monitoring platform?", a: "It depends on how you plan work. A monitoring platform detects and prioritises problems; a CMMS or work-order tool plans technicians, parts and visits. Many O&M teams use both. If you do, check that tickets or alerts can pass between them through an API or webhooks, and that both use the same site and asset IDs." },
   { q: "How does AMMP support O&M teams?", a: "AMMP OS Platform covers monitoring, alerting, ticketing and reporting across 30+ integrations, and checks O&M availability, response times and guarantees against contract terms. Ray, the AI coworker, checks every site daily and ranks issues by impact." },
@@ -60,5 +64,6 @@ export const EPC_FAQ: FaqItem[] = [
   { q: "What should an EPC look for in monitoring software?", a: "Support for every brand you install, checks that new sites report every device correctly before handover, performance guarantee tracking, client access to their own sites, scheduled client reports with your branding on reports, and the ability to manage many portfolios from one account." },
   { q: "Can clients see their own sites in AMMP?", a: "Yes. The AMMP stakeholder portal gives clients real-time access to their own systems." },
   { q: "Can AMMP send scheduled reports to clients?", a: "Yes. Reports go out on the schedule you set, in Word, PowerPoint or PDF, with your branding on reports." },
+  { q: "What should an EPC check before handing over a solar site?", a: "As general practice: that every inverter, meter and battery reports data, that readings look plausible against the design, that alerts reach the right people, and that the client has access to their own sites and knows which reports they will receive. Agree how each guarantee will be measured before handover." },
   { q: "Does AMMP work with every inverter brand I install?", a: "AMMP has 30+ integrations and runs on 10,000+ sites in 30+ countries. Equipment without a cloud API can be read on site with the AMMP Edge datalogger." },
 ];

@@ -38,6 +38,7 @@ function Page() {
         <div className="mt-8 flex flex-wrap gap-6">
           <Link to="/switch" className="inline-flex items-center gap-1 text-sm font-medium hover:underline">How switching works <ArrowRight className="size-4" /></Link>
           <Link to="/compare/power-factors-alternatives-south-africa" className="inline-flex items-center gap-1 text-sm font-medium hover:underline">Power Factors alternatives in South Africa <ArrowRight className="size-4" /></Link>
+          <Link to="/compare/best-solar-asset-management-software" className="inline-flex items-center gap-1 text-sm font-medium hover:underline">Best solar asset management software in 2026 <ArrowRight className="size-4" /></Link>
         </div>
       </Band>
       <Band>

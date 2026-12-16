@@ -3,15 +3,20 @@ import { Band, PageHero, SectionHeading, FeatureGrid, Faq } from "@/components/s
 import { PageCta } from "@/components/site/SiteShell";
 import { AlternativesList } from "@/components/site/AlternativesList";
 import { LivePostLink } from "@/components/site/LivePostLink";
-import { BESS_AMMP_FIT, BESS_CRITERIA, BESS_FAQ, BESS_OPTIONS } from "@/data/batch5";
+import { BESS_AMMP_FIT, BESS_CATEGORIES, BESS_CATEGORY_FIT, BESS_CRITERIA, BESS_FAQ, BESS_OPTIONS } from "@/data/batch5";
 import { pageHead } from "@/lib/page-head";
+import { MoreComparisons } from "@/components/site/CompareLinks";
+import { LastUpdated } from "@/components/site/LastUpdated";
+import { PAGE_UPDATED } from "@/data/authors";
+import { COMPARE_HEADS } from "@/data/compare-heads";
 
 export const Route = createFileRoute("/compare/best-bess-monitoring-software")({
   staticData: { sitemap: true },
   head: () => pageHead({
     path: "/compare/best-bess-monitoring-software",
-    title: "Best BESS monitoring software for commercial and industrial sites — AMMP",
-    description: "Criteria for choosing battery storage monitoring software for C&I sites: state of charge, battery brands, hybrid view, time-of-use checks, alerts and reports.",
+    title: COMPARE_HEADS.bess.title,
+    description: COMPARE_HEADS.bess.description,
+    modified: PAGE_UPDATED.compare,
     faq: BESS_FAQ,
   }),
   component: Page,
@@ -22,9 +27,9 @@ function Page() {
     <>
       <PageHero
         eyebrow="Platform comparison"
-        title="Best BESS monitoring software"
-        highlight="for commercial and industrial sites."
-        intro="For teams running battery storage on commercial and industrial (C&I) sites, often next to solar and a diesel genset. Six criteria for choosing software and a fair look at the types of option. AMMP is one of them, not the only good one."
+        title="Best BESS software for monitoring"
+        highlight="commercial and industrial battery storage."
+        intro="BESS software falls into three categories: monitoring and analytics, energy management and dispatch, and modelling. This page compares monitoring and analytics options for commercial and industrial (C&I) sites, often next to solar and a diesel genset, on six criteria. It also explains the other two categories so you can tell which one you need. AMMP is one of the monitoring options, not the only good one."
         primary={{ label: "Talk to our team", to: "/contact" }}
         secondary={{ label: "Hybrid sites", to: "/solutions/hybrid-sites" }}
       />
@@ -33,10 +38,16 @@ function Page() {
         <FeatureGrid columns={3} features={BESS_CRITERIA} />
       </Band>
       <Band>
+        <SectionHeading title="Battery energy storage software: monitoring, EMS and dispatch" intro="Battery energy storage system (BESS) software is sold under one name but does three different jobs. Knowing which job you need narrows the list quickly." />
+        <FeatureGrid columns={3} features={BESS_CATEGORIES} />
+        <h3 className="mt-12 text-xl font-medium">Where AMMP fits</h3>
+        <p className="mt-4 max-w-3xl text-base leading-7 text-muted-foreground">{BESS_CATEGORY_FIT}</p>
+      </Band>
+      <Band tone="grey">
         <SectionHeading title="The options" />
         <AlternativesList items={BESS_OPTIONS} />
       </Band>
-      <Band tone="grey">
+      <Band>
         <SectionHeading title="How AMMP covers the criteria" />
         <FeatureGrid columns={3} features={BESS_AMMP_FIT} />
         <p className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm leading-6">
@@ -45,10 +56,12 @@ function Page() {
           <LivePostLink slug="battery-monitoring-cheat-sheet" label="Battery monitoring cheat sheet" />
         </p>
       </Band>
-      <Band>
+      <Band tone="grey">
         <SectionHeading title="Frequently asked questions" />
         <Faq items={BESS_FAQ} />
       </Band>
+      <MoreComparisons current="/compare/best-bess-monitoring-software" tone="white" />
+      <LastUpdated date={PAGE_UPDATED.compare} />
       <PageCta />
     </>
   );

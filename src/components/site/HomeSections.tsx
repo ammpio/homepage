@@ -389,6 +389,9 @@ function HomeFaq() {
         <p className="mt-6 text-center">
           <Link to="/faq" className="inline-flex items-center gap-1 text-sm font-medium text-foreground hover:underline">See all FAQs <ArrowRight className="size-4" /></Link>
         </p>
+        <p className="mt-3 text-center">
+          <Link to="/compare/best-solar-asset-management-software" className="inline-flex items-center gap-1 text-sm font-medium text-foreground hover:underline">Best solar asset management software in 2026 <ArrowRight className="size-4" /></Link>
+        </p>
       </div>
     </section>
   );

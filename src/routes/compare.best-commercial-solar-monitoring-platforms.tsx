@@ -2,16 +2,21 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Band, PageHero, SectionHeading, FeatureGrid, Faq } from "@/components/site/sections";
 import { PageCta } from "@/components/site/SiteShell";
 import { AlternativesList } from "@/components/site/AlternativesList";
-import { AMMP, ALSOENERGY, METEOCONTROL, POWER_FACTORS, PV_OPERATION, QOS, SELECTION_CRITERIA, VENDOR_PORTALS, MULTI_BRAND_PLATFORMS, MULTI_BRAND_FAQ } from "@/data/alternatives";
+import { AMMP, ALSOENERGY, METEOCONTROL, POWER_FACTORS, PV_OPERATION, QOS, SELECTION_CRITERIA, VENDOR_PORTALS, MULTI_BRAND_PLATFORMS, COMMERCIAL_FAQ } from "@/data/alternatives";
 import { pageHead } from "@/lib/page-head";
+import { MoreComparisons, ComparePointer } from "@/components/site/CompareLinks";
+import { LastUpdated } from "@/components/site/LastUpdated";
+import { PAGE_UPDATED } from "@/data/authors";
+import { COMPARE_HEADS } from "@/data/compare-heads";
 
 export const Route = createFileRoute("/compare/best-commercial-solar-monitoring-platforms")({
   staticData: { sitemap: true },
   head: () => pageHead({
     path: "/compare/best-commercial-solar-monitoring-platforms",
-    title: "Best commercial solar monitoring platforms — AMMP",
-    description: "Comparing monitoring platforms for multi-brand commercial and industrial solar portfolios on brand coverage, KPIs, alerts, reporting, SLAs and data access.",
-    faq: MULTI_BRAND_FAQ,
+    title: COMPARE_HEADS.commercial.title,
+    description: COMPARE_HEADS.commercial.description,
+    modified: PAGE_UPDATED.compare,
+    faq: COMMERCIAL_FAQ,
   }),
   component: Page,
 });
@@ -21,9 +26,9 @@ function Page() {
     <>
       <PageHero
         eyebrow="Platform comparison"
-        title="Monitoring platforms for multi-brand"
-        highlight="commercial solar portfolios."
-        intro="Commercial and industrial (C&I) portfolios rarely run on one inverter brand. This page sets out six criteria for choosing a platform and a fair description of the main options. AMMP is one of them, not the only good one."
+        title="Commercial solar monitoring platforms"
+        highlight="for C&I portfolios, compared."
+        intro="The best vendor for a commercial and industrial (C&I) solar portfolio reads every inverter brand you run, calculates KPIs the same way for all of them and gets alerts to your team. Commercial solar monitoring means watching many sites, usually on several inverter brands, in one place. This page compares seven options on six criteria. AMMP is one of them, not the only good one."
         primary={{ label: "Talk to our team", to: "/contact" }}
         secondary={{ label: "AMMP vs manufacturer portals", to: "/compare/vendor-portals" }}
       />
@@ -34,6 +39,7 @@ function Page() {
       <Band>
         <SectionHeading title="The platforms" />
         <AlternativesList items={[AMMP, METEOCONTROL, POWER_FACTORS, ALSOENERGY, QOS, PV_OPERATION, VENDOR_PORTALS]} />
+        <ComparePointer lead="Comparing portfolio-wide platforms? See" to="/compare/best-solar-asset-management-software" label="best solar asset management software" />
       </Band>
       <Band tone="grey">
         <SectionHeading title="Monitoring Huawei, SMA and Sungrow in one portal" intro="Every inverter manufacturer has its own portal: Huawei has FusionSolar, SMA has Sunny Portal and Sungrow has iSolarCloud. A fleet that grew brand by brand ends up with one login per brand, different data formats and reports put together by hand." />
@@ -62,9 +68,11 @@ function Page() {
         </p>
       </Band>
       <Band>
-        <SectionHeading title="Frequently asked question" />
-        <Faq items={MULTI_BRAND_FAQ} />
+        <SectionHeading title="Frequently asked questions" />
+        <Faq items={COMMERCIAL_FAQ} />
       </Band>
+      <MoreComparisons current="/compare/best-commercial-solar-monitoring-platforms" tone="grey" />
+      <LastUpdated date={PAGE_UPDATED.compare} />
       <PageCta />
     </>
   );

@@ -4,13 +4,18 @@ import { PageCta } from "@/components/site/SiteShell";
 import { AlternativesList } from "@/components/site/AlternativesList";
 import { OM_AMMP_FIT, OM_CRITERIA, OM_EPC_PLATFORMS, OM_FAQ } from "@/data/om-epc-compare";
 import { pageHead } from "@/lib/page-head";
+import { MoreComparisons } from "@/components/site/CompareLinks";
+import { LastUpdated } from "@/components/site/LastUpdated";
+import { PAGE_UPDATED } from "@/data/authors";
+import { COMPARE_HEADS } from "@/data/compare-heads";
 
 export const Route = createFileRoute("/compare/best-solar-om-platforms")({
   staticData: { sitemap: true },
   head: () => pageHead({
     path: "/compare/best-solar-om-platforms",
-    title: "Best solar and battery O&M platforms compared — AMMP",
-    description: "Criteria for O&M teams running multi-brand commercial and industrial portfolios: SLA tracking, preventive maintenance, ticketing, alerts, reporting and data access.",
+    title: COMPARE_HEADS.om.title,
+    description: COMPARE_HEADS.om.description,
+    modified: PAGE_UPDATED.compare,
     faq: OM_FAQ,
   }),
   component: Page,
@@ -21,9 +26,9 @@ function Page() {
     <>
       <PageHero
         eyebrow="Platform comparison"
-        title="Best solar and battery"
-        highlight="O&M platforms compared."
-        intro="For O&M teams running multi-brand commercial and industrial (C&I) portfolios. This page sets out seven criteria for choosing a platform and a fair description of the main options. AMMP is one of them, not the only good one."
+        title="Best solar O&M software:"
+        highlight="platforms for solar and battery portfolios compared."
+        intro="The best O&M software for a solar portfolio reads every brand you maintain, tracks availability and response times against each contract, turns alerts into assigned tickets and sends reports on a schedule. This page compares nine options on seven criteria, for O&M teams running multi-brand commercial and industrial (C&I) portfolios. AMMP is one of them, not the only good one."
         primary={{ label: "Talk to our team", to: "/contact" }}
         secondary={{ label: "For O&M providers", to: "/use-cases/om-providers" }}
       />
@@ -44,6 +49,8 @@ function Page() {
           <Link to="/use-cases/om-providers" className="font-medium underline underline-offset-4">AMMP for O&M providers</Link>
           <span className="text-muted-foreground"> · </span>
           <Link to="/blog/$slug" params={{ slug: "rank-solar-alarms-by-revenue-risk" }} className="font-medium underline underline-offset-4">How to rank solar alarms by revenue risk</Link>
+          <span className="text-muted-foreground"> · </span>
+          <Link to="/blog/$slug" params={{ slug: "track-sla-availability-client-solar-plants-om" }} className="font-medium underline underline-offset-4">How to track SLA and availability for your clients' solar plants</Link>
         </p>
       </Band>
       <Band>
@@ -65,6 +72,8 @@ function Page() {
         <SectionHeading title="Frequently asked questions" />
         <Faq items={OM_FAQ} />
       </Band>
+      <MoreComparisons current="/compare/best-solar-om-platforms" tone="white" />
+      <LastUpdated date={PAGE_UPDATED.compare} />
       <PageCta />
     </>
   );

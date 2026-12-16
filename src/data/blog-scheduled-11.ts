@@ -355,5 +355,6 @@ export const brazilEpcBody: BlogBlock[] = [
     { a: "Ray, the AI coworker", href: "/ray" },
     ".",
   ] },
+  { type: "rich", parts: ["Still choosing a platform? Our comparison of ", { a: "solar EPC software for handover and commissioning", href: "/compare/best-epc-solar-monitoring-software" }, " lists six criteria for EPCs."] },
   { type: "postLink", label: "How to track SLA and availability for your clients' solar plants", slug: "track-sla-availability-client-solar-plants-om" },
 ];

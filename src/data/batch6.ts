@@ -103,6 +103,7 @@ export const ASSETMGMT_AMMP_FIT: Feature[] = [
 
 export const ASSETMGMT_FAQ: FaqItem[] = [
   { q: "What is solar asset management software?", a: "Software that brings monitoring data, KPIs, O&M and contract tracking, billing and investor reporting for a solar portfolio into one place." },
+  { q: "What is solar asset performance management (APM) software?", a: "Asset performance management software is a name for tools that track how the plants in a portfolio perform against expectations, using monitoring data and KPIs. It overlaps heavily with solar asset management software, and the criteria on this page apply to both." },
   { q: "How do I choose solar asset management software?", a: "Check multi-brand data coverage, KPIs calculated consistently per IEC 61724, O&M and SLA tracking, PPA and investor reporting, AI assistance with evidence, open data access through an API and MCP server, and whether it fits distributed C&I or utility-scale portfolios." },
   { q: "Is AMMP built for C&I or utility-scale portfolios?", a: "AMMP is built for mixed-brand commercial and industrial (C&I) portfolios and is used on 10,000+ sites in 30+ countries." },
   { q: "Can I keep my current platform and add AI on top?", a: "Yes. AMMP AI (Ray) can run on top of an existing monitoring stack; teams already using Power Factors, for example, can keep it and add Ray on top." },

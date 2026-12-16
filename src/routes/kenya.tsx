@@ -37,6 +37,7 @@ function Page() {
         <div className="mt-8 flex flex-wrap justify-center gap-6">
           <LivePostLink slug="solar-monitoring-africa-nigeria-kenya-south-africa" label="Solar monitoring in Africa: what to look for" />
           <Link to="/solutions/hybrid-sites" className="inline-flex items-center gap-1 text-sm font-medium hover:underline">Hybrid site monitoring <ArrowRight className="size-4" /></Link>
+          <Link to="/compare/best-bess-monitoring-software" className="inline-flex items-center gap-1 text-sm font-medium hover:underline">BESS software compared <ArrowRight className="size-4" /></Link>
         </div>
       </Band>
       <Band>

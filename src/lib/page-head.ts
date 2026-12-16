@@ -4,7 +4,7 @@ import type { Author } from "@/data/authors";
 
 /** Head for a content page: title/description/OG plus WebPage JSON-LD (and FAQPage when an FAQ is given). Canonical/og:url come from __root. */
 /** With `article`, also emits Article JSON-LD with the byline and dates. */
-export function pageHead({ path, title, description, faq, article }: { path: string; title: string; description: string; faq?: FaqItem[]; article?: { author: Author; published: string; modified?: string } }) {
+export function pageHead({ path, title, description, faq, article, modified }: { path: string; title: string; description: string; faq?: FaqItem[]; article?: { author: Author; published: string; modified?: string }; modified?: string }) {
   const scripts = [
     {
       type: "application/ld+json",
@@ -16,6 +16,7 @@ export function pageHead({ path, title, description, faq, article }: { path: str
         url: `${SITE}${path}`,
         isPartOf: { "@type": "WebSite", url: SITE },
         publisher: { "@id": `${SITE}/#organization` },
+        ...(modified ? { dateModified: modified } : {}),
       }),
     },
   ];

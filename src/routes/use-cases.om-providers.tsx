@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ClipboardCheck, Users, FileBarChart, Wrench, CheckCircle2 } from "lucide-react";
 import { Band, PageHero, SectionHeading, FeatureGrid } from "@/components/site/sections";
 import { PageCta } from "@/components/site/SiteShell";
+import { ComparePointer } from "@/components/site/CompareLinks";
 
 export const Route = createFileRoute("/use-cases/om-providers")({
   staticData: { sitemap: true },
@@ -64,6 +65,7 @@ function Page() {
       </Band>
 
 
+      <ComparePointer standalone lead="Choosing a platform?" to="/compare/best-solar-om-platforms" label="Best solar O&M software and platforms compared" />
       <PageCta />
     </>
   );

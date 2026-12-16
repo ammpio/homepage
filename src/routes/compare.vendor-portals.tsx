@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { FileText, Layers, Shield, TrendingUp } from "lucide-react";
 import { Band, PageHero, SectionHeading, FeatureGrid, CompareTable } from "@/components/site/sections";
 import { PageCta } from "@/components/site/SiteShell";
+import { ComparePointer } from "@/components/site/CompareLinks";
 
 export const Route = createFileRoute("/compare/vendor-portals")({
   staticData: { sitemap: true },
@@ -72,6 +73,7 @@ function Page() {
         <SectionHeading eyebrow="Why AMMP" title="Why choose AMMP?" center />
         <FeatureGrid columns={4} features={differentiators} />
       </Band>
+      <ComparePointer standalone lead="Comparing more than manufacturer portals?" to="/compare/best-commercial-solar-monitoring-platforms" label="Commercial solar monitoring platforms compared" />
       <PageCta />
     </>
   );

@@ -6,6 +6,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Activity, ArrowRight, BarChart2, Bell, Code, FileText, Kanban, Plug, Receipt, Settings2, Shield, Sparkles, TrendingUp, Zap } from "lucide-react";
 import { Band, PageHero, SectionHeading, SplitFeature } from "@/components/site/sections";
 import { PageCta } from "@/components/site/SiteShell";
+import { ComparePointer } from "@/components/site/CompareLinks";
 import { softwareApplicationJsonLd } from "@/data/ammp-facts";
 import { HeroVideo } from "@/components/site/RaySections";
 import overviewVideo from "@/assets/ray-by-ammp-overview.mp4.asset.json";
@@ -207,6 +208,7 @@ function Page() {
         </div>
       </Band>
 
+      <ComparePointer standalone lead="Choosing a platform?" to="/compare/best-solar-asset-management-software" label="Best solar asset management software in 2026" />
       <LastUpdated date={PAGE_UPDATED.product} />
       <PageCta />
     </>
