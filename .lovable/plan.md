@@ -43,7 +43,7 @@ FAQs: "How many alarms are too many for a solar O&M team?", "Does suppressing an
 | Draft | Change | Why |
 | --- | --- | --- |
 | "…mixed hardware from Solis, Sungrow, Huawei, SMA, and GoodWe" | Kept. | All five are in ammp-facts |
-| ABB "6 alarms per operator hour", ISA-18.2 (2009) | Kept, linked to ABB's article, with ABB's own caveat that it is a simplified rule of thumb from process industries. | The ABB page exists and says this word for word (found by web search). The sandbox could not open abb.com itself, so I will test the link again while building and fall back to the general wording without a number if it fails. |
+| ABB "6 alarms per operator hour", ISA-18.2 (2009) | Kept, linked to ABB's article, with ABB's own caveat that it is a simplified rule of thumb from process industries. | The ABB page exists and says this word for word (found by web search). I could not open abb.com from here, so I test the link again while building and fall back to general wording without a number if it fails. |
 | "Solar O&M teams hit that ceiling fast when…" | "A grid dip or communication dropout can raise one alert per inverter." | No data for it |
 | "The problem is not a lack of data." | "The data is there. What's missing is a filter." | "Not X, Y" rule |
 | IEC 61724-1:2021 | Kept as a general reference in step 3, no link. | As asked |
@@ -57,21 +57,20 @@ FAQs: "How many alarms are too many for a solar O&M team?", "Does suppressing an
 | Criteria section (five bullets, incl. the Fronius/Victron/Growatt/Deye/Solar-Log list, ISO 27001 and "never used to train external AI models") | Cut to three short checks inside the steps: alerts on KPIs such as performance ratio and availability, one event instead of one email per device, evidence shown. | Repeats other pages. The cut claims are supported by our sources but off-topic; "loss waterfall" is an analysis in our sources, not an alert type |
 | "When evidence is incomplete, the system should state that clearly" | General criterion only. | As asked |
 | "We built AMMP for…" product tour, AMMP OS feature list, MCP server and Data API | Cut. The AMMP section says only what AMMP does about alarm noise: "KPI-based alerting with noise reduction" plus the documented alert functions, and one sentence that Ray can run on AMMP OS or on an existing stack such as Meteocontrol or Power Factors, linked to the add-AI post. | Repeats the last two posts; /pricing and ammp-facts wording |
-| "Ray checks yesterday's performance… Ray continuously scans the fleet…" | "Ray checks every site each morning, groups repeat alarms and opens tickets. He ranks open issues by operational and commercial impact." | /ray; "continuously scans" isn't supported |
-| "Diagnoses, contract checks, and reports can be requested in Slack, Teams, or AMMP OS" | "He works in Microsoft Teams, Slack and AMMP OS, and shows the evidence behind each answer." | /ray; Teams first |
-| "used on 10,000+ sites in 30+ countries… ISO 27001" | "AMMP runs on 10,000+ sites in 30+ countries, with 30+ integrations." ISO sentence cut. | Site wording; security isn't the topic |
+| "Ray checks yesterday's performance… continuously scans…"; "Diagnoses… can be requested in Slack, Teams, or AMMP OS" | "Ray checks every site each morning, groups repeat alarms and opens tickets. He ranks open issues by operational and commercial impact, works in Microsoft Teams, Slack and AMMP OS, and shows the evidence behind each answer." | /ray; "continuously scans" isn't supported; Teams first |
+| "used on 10,000+ sites in 30+ countries… ISO 27001" | "AMMP runs on 10,000+ sites in 30+ countries, with 30+ integrations." ISO sentence cut. | Site wording; scope |
 | SolarSaver paraphrase | Cut. It is about reporting and billing time. If you want it kept, it goes in word for word from /case-studies. | Off-topic for alarms |
-| Pricing paragraph | Cut to the closing line: "Talk to our team", linked to /contact. No pricing text. | Off-topic; no figures either way |
+| Pricing paragraph | Cut. The post closes with "Talk to our team", linked to /contact. | Off-topic |
 | FAQ 1 and 2 (monitor my solar system / inverter; 15-brand list, AMMP Edge over Modbus/SunSpec, NOC view) | Replaced by the two alarm questions above. | Repeats; off-topic. The brands, protocols and NOC view are all in our sources, so this is a scope cut |
 | FAQ 3: "Ray cannot control hardware, does not send control commands, and never changes setpoints" | "No. Ray can't send control commands to equipment or change setpoints, and he doesn't change your settings in AMMP OS. He investigates, explains and drafts; people keep every decision." | Ray data and security documentation, word for word apart from "he" |
 | ➀/➁, Sources, "In this article", caption, "Put AI to work", newsletter, "Keep reading" | Removed. | As asked |
 
 ## Left out because our sources don't say it
 
-- Any time-delay or "persist for N minutes" setting on AMMP alerts.
-- Automatic grouping of cascading faults into one site event by AMMP OS (only manual bulk ticketing and Ray's grouping are documented).
+- A time-delay ("persist for N minutes") setting on AMMP alerts.
+- Automatic grouping of cascading faults into one site event in AMMP OS.
 - Any figure for how much alarm volume AMMP or Ray removes.
-- That Ray creates or edits suppression rules. The documentation says he doesn't change settings.
+- That Ray creates or edits suppression rules.
 
 ## Where the post gets linked from
 
@@ -79,9 +78,9 @@ FAQs: "How many alarms are too many for a solar O&M team?", "Does suppressing an
 - "How to get solar and battery alerts in Microsoft Teams (and Slack)": a link at the end of Step 1, next to the suppression rules.
 - /ray: a second link under the alarm-ranking section, beside the existing ranking-post link.
 - /solutions/solar-monitoring: a link under "Alerts where your team already works".
-- Links inside the new post: the ranking post, the Teams post, the add-AI post, the battery monitoring post, /compare/solaredge, the Alerting documentation page, /ray, /contact, and the ABB article (external).
+- Inside the new post: the ranking, Teams, add-AI and battery monitoring posts, /compare/solaredge, the Alerting documentation page, /ray, /contact, and the ABB article.
 - Related cards under the post: AMMP OS Platform, Meet Ray.
-- Sitemap, hreflang, llms.txt and llms-full.txt pick the post up through the normal blog wiring.
+- Sitemap, hreflang, llms.txt and llms-full.txt pick it up through the normal blog wiring.
 
 ## Technical details
 
