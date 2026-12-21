@@ -84,10 +84,25 @@ export const underperfFaq: FaqItem[] = [
 
 export const prBody: BlogBlock[] = [
   { type: "paragraph", text: "Performance ratio (PR) tells you how much of the energy the sun made available a plant actually turned into AC output. It's the most common health number in solar, and also one of the most often miscalculated once you have more than one site." },
-  { type: "heading", text: "The formula" },
-  { type: "paragraph", text: "Under IEC 61724-1, PR compares the AC energy produced with what the installed DC capacity would produce at the measured irradiance:" },
+  { type: "heading", text: "Performance ratio formula" },
+  { type: "paragraph", text: "Performance ratio is final yield divided by reference yield. IEC 61724-1, the standard for monitoring PV system performance, defines both:" },
+  { type: "paragraph", text: "PR = final yield / reference yield" },
+  { type: "paragraph", text: "Final yield is the AC energy divided by the installed DC capacity at standard test conditions, in kWh per kWp. Reference yield is the in-plane irradiation divided by the reference irradiance of 1 kW/m², in hours. Written out in full:" },
   { type: "paragraph", text: "PR = E_AC / (P_DC × H_POA / 1,000 W/m²)" },
   { type: "paragraph", text: "E_AC is AC energy, P_DC is installed DC capacity and H_POA is plane-of-array irradiation over the period. Intervals with very low irradiance are usually excluded." },
+  { type: "rich", parts: [{ b: "Worked example (made-up round numbers, for illustration only):" }] },
+  { type: "list", items: [
+    "Installed DC capacity: 500 kWp.",
+    "In-plane irradiation in the month: 160 kWh/m², so the reference yield is 160 hours.",
+    "AC energy produced: 66,400 kWh, so the final yield is 132.8 kWh/kWp.",
+    "PR = 132.8 / 160 = 0.83, or 83%.",
+  ] },
+  { type: "paragraph", text: "A plain PR falls in hot weather even on a healthy plant. The temperature-corrected variant is covered further down." },
+  { type: "rich", parts: [
+    "As a rough guide, Fraunhofer ISE's ",
+    { a: "Recent Facts about Photovoltaics in Germany", href: "https://www.ise.fraunhofer.de/content/dam/ise/en/documents/publications/studies/recent-facts-about-photovoltaics-in-germany.pdf" },
+    " gives 80 to 90 percent as the typical annual PR of a PV system installed today. The figure shifts with climate, technology and calculation method, so compare sites using one method.",
+  ] },
   { type: "heading", text: "Which irradiance to use" },
   { type: "list", items: [
     "Plane-of-array sensor on site: the most precise option, as long as it's clean, correctly tilted and calibrated.",
@@ -129,7 +144,8 @@ export const prBody: BlogBlock[] = [
 ];
 
 export const prFaq: FaqItem[] = [
-  { q: "What is a good performance ratio?", a: "It depends on the technology, climate and method, so compare sites using the same method rather than against a single target." },
+  { q: "How do you calculate performance ratio?", a: "Divide the final yield by the reference yield: AC energy divided by the installed DC capacity times the in-plane irradiation over 1 kW/m². For example, 66,400 kWh from a 500 kWp plant that received 160 kWh/m² gives a PR of 83%." },
+  { q: "What is a good performance ratio?", a: "Fraunhofer ISE gives 80 to 90 percent as the typical annual PR of a PV system installed today. It depends on the technology, climate and method, so compare sites using the same method rather than against a single target." },
   { q: "Should I use weather-corrected PR?", a: "For comparing sites or seasons, yes. It removes the effect of module temperature." },
   { q: "How do I calculate portfolio PR?", a: "Divide the total AC energy by the total reference yield. Don't average site PRs." },
 ];
@@ -164,6 +180,7 @@ export const inverterBody: BlogBlock[] = [
     { a: "Ray", href: "/ray" },
     ", AMMP's AI coworker, checks every site each morning, groups repeat alarms into one fix list, ranks issues by operational and commercial impact and opens tickets with the evidence attached. He works in Microsoft Teams, Slack or AMMP OS. People keep every decision, and Ray doesn't control hardware.",
   ] },
+  { type: "rich", parts: ["Ticketing and work assignment are compared across platforms in our guide to ", { a: "solar O&M software", href: "/compare/best-solar-om-platforms" }, "."] },
 ];
 
 export const inverterFaq: FaqItem[] = [

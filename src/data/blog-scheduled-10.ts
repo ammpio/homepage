@@ -107,6 +107,8 @@ export const rfpBody: BlogBlock[] = [
     { a: "AMMP for O&M providers", href: "/use-cases/om-providers" },
     ".",
   ] },
+  { type: "rich", parts: ["For a shortlist to send the RFP to, see the ", { a: "best solar O&M software", href: "/compare/best-solar-om-platforms" }, " compared on seven criteria."] },
+  { type: "rich", parts: ["EPCs and ESCOs can start from our guide to ", { a: "monitoring software for EPCs", href: "/compare/best-epc-solar-monitoring-software" }, "."] },
 ];
 
 // ---------- 3) P50 benchmarking ----------
@@ -184,6 +186,7 @@ export const brazilBody: BlogBlock[] = [
     { a: "AMMP in Brazil", href: "/brazil" },
     ".",
   ] },
+  { type: "rich", parts: ["Comparing with a portal aggregator? See ", { a: "SolarZ alternatives for EPCs and O&M companies", href: "/compare/solarz-alternatives" }, "."] },
 ];
 
 // ---------- 5) Germany ----------

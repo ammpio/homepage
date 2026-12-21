@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { BatteryCharging, BellRing, CalendarClock, FileBarChart, Gauge, Receipt, ScrollText, Sun, Users, Wrench, Zap } from "lucide-react";
 import { Band, PageHero, SectionHeading, FeatureGrid } from "@/components/site/sections";
 import { PageCta } from "@/components/site/SiteShell";
+import { ComparePointer } from "@/components/site/CompareLinks";
 
 export const Route = createFileRoute("/brazil")({
   staticData: { sitemap: true },
@@ -84,6 +85,7 @@ function Page() {
         <p className="text-center text-xs text-muted-foreground">Market and regulatory figures on this page are based on publicly available sources as of August 2026.</p>
       </Band>
 
+      <ComparePointer standalone lead="Using a portal aggregator today?" to="/compare/solarz-alternatives" label="SolarZ alternatives for EPCs and O&M companies in Brazil" />
       <PageCta />
     </>
   );

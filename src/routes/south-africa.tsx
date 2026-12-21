@@ -1,16 +1,23 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { BatteryCharging, Clock, Database, Plug, ShieldCheck, Zap } from "lucide-react";
-import { Band, PageHero, SectionHeading, FeatureGrid, QuoteBand } from "@/components/site/sections";
+import { Band, PageHero, SectionHeading, FeatureGrid, QuoteBand, Faq } from "@/components/site/sections";
 import { PageCta } from "@/components/site/SiteShell";
 import { pageHead } from "@/lib/page-head";
+import { LivePostLink } from "@/components/site/LivePostLink";
+import { LastUpdated } from "@/components/site/LastUpdated";
+import { PAGE_UPDATED } from "@/data/authors";
+import { COMPARE_HEADS } from "@/data/compare-heads";
+import { SA_BILLING, SA_BILLING_FAQ, SA_BILLING_INTRO } from "@/data/solarz";
 
 export const Route = createFileRoute("/south-africa")({
   staticData: { sitemap: true },
   head: () => pageHead({
     path: "/south-africa",
-    title: "AMMP South Africa — Solar and battery monitoring",
-    description: "Solar and battery monitoring for load-shedding backup sites, with 1,000+ South African tariffs and time-of-use battery checks by Ray.",
+    title: COMPARE_HEADS.southAfrica.title,
+    description: COMPARE_HEADS.southAfrica.description,
+    modified: PAGE_UPDATED.southAfrica,
+    faq: SA_BILLING_FAQ,
   }),
   component: Page,
 });
@@ -53,6 +60,18 @@ function Page() {
         ]} />
       </Band>
       <Band>
+        <SectionHeading title="PPA billing and savings reports in South Africa" intro={SA_BILLING_INTRO} />
+        <FeatureGrid columns={2} features={SA_BILLING} />
+        <p className="mt-8 flex flex-wrap gap-x-6 gap-y-2">
+          <Link to="/solutions/ppa-billing" className="inline-flex items-center gap-1 text-sm font-medium hover:underline">PPA billing with AMMP <ArrowRight className="size-4" /></Link>
+          <Link to="/compare/best-ppa-billing-software" className="inline-flex items-center gap-1 text-sm font-medium hover:underline">PPA billing software compared <ArrowRight className="size-4" /></Link>
+          <LivePostLink slug="calculate-solar-savings-ppa-customers" label="How to calculate solar savings for PPA customers" />
+          <LivePostLink slug="track-solar-ppa-performance-guarantees" label="How to track PPA performance guarantees" />
+          <LivePostLink slug="solar-ppa-guarantee-exceptions" label="Guarantee exceptions: what counts and how to prove it" />
+          <LivePostLink slug="automated-ppa-billing-solar" label="Automated PPA billing" />
+        </p>
+      </Band>
+      <Band tone="grey">
         <div className="mx-auto max-w-3xl">
           <SectionHeading title="Alternatives to Power Factors and Huawei FusionSolar in South Africa" />
           <p className="mt-6 text-base leading-7 text-muted-foreground">Power Factors is renewable asset performance management software. Teams already using it can keep it and add AMMP AI (Ray) on top.</p>
@@ -66,6 +85,11 @@ function Page() {
           </div>
         </div>
       </Band>
+      <Band>
+        <SectionHeading title="PPA billing in South Africa: questions" />
+        <Faq items={SA_BILLING_FAQ} />
+      </Band>
+      <LastUpdated date={PAGE_UPDATED.southAfrica} />
       <PageCta />
     </>
   );

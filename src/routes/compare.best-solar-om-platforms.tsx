@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Band, PageHero, SectionHeading, FeatureGrid, Faq } from "@/components/site/sections";
 import { PageCta } from "@/components/site/SiteShell";
 import { AlternativesList } from "@/components/site/AlternativesList";
-import { OM_AMMP_FIT, OM_CRITERIA, OM_EPC_PLATFORMS, OM_FAQ } from "@/data/om-epc-compare";
+import { OM_AMMP_FIT, OM_CRITERIA, OM_EPC_PLATFORMS, OM_FAQ, OM_TICKETING, OM_TICKETING_INTRO, OM_TICKETING_NOTE, OM_VS_MONITORING } from "@/data/om-epc-compare";
 import { pageHead } from "@/lib/page-head";
 import { MoreComparisons } from "@/components/site/CompareLinks";
 import { LastUpdated } from "@/components/site/LastUpdated";
@@ -15,7 +15,7 @@ export const Route = createFileRoute("/compare/best-solar-om-platforms")({
     path: "/compare/best-solar-om-platforms",
     title: COMPARE_HEADS.om.title,
     description: COMPARE_HEADS.om.description,
-    modified: PAGE_UPDATED.compare,
+    modified: PAGE_UPDATED.guides,
     faq: OM_FAQ,
   }),
   component: Page,
@@ -37,10 +37,14 @@ function Page() {
         <FeatureGrid columns={3} features={OM_CRITERIA} />
       </Band>
       <Band>
+        <SectionHeading title="O&M software vs monitoring software" intro="The two terms are often used for the same product. The difference is in what happens after a fault is found." />
+        <FeatureGrid columns={3} features={OM_VS_MONITORING} />
+      </Band>
+      <Band tone="grey">
         <SectionHeading title="The platforms" />
         <AlternativesList items={OM_EPC_PLATFORMS} />
       </Band>
-      <Band tone="grey">
+      <Band>
         <SectionHeading title="How AMMP covers the criteria" />
         <FeatureGrid columns={3} features={OM_AMMP_FIT} />
         <p className="mt-8 text-sm leading-6">
@@ -51,6 +55,14 @@ function Page() {
           <Link to="/blog/$slug" params={{ slug: "rank-solar-alarms-by-revenue-risk" }} className="font-medium underline underline-offset-4">How to rank solar alarms by revenue risk</Link>
           <span className="text-muted-foreground"> · </span>
           <Link to="/blog/$slug" params={{ slug: "track-sla-availability-client-solar-plants-om" }} className="font-medium underline underline-offset-4">How to track SLA and availability for your clients' solar plants</Link>
+        </p>
+      </Band>
+      <Band tone="grey">
+        <SectionHeading title="Ticketing and work orders in O&M software" intro={OM_TICKETING_INTRO} />
+        <FeatureGrid columns={3} features={OM_TICKETING} />
+        <p className="mt-8 text-sm leading-6">
+          <span className="text-muted-foreground">{OM_TICKETING_NOTE}</span>{" "}
+          <Link to="/product/documentation/$slug" params={{ slug: "ticketing" }} className="font-medium underline underline-offset-4">Ticketing documentation</Link>
         </p>
       </Band>
       <Band>
@@ -73,7 +85,7 @@ function Page() {
         <Faq items={OM_FAQ} />
       </Band>
       <MoreComparisons current="/compare/best-solar-om-platforms" tone="white" />
-      <LastUpdated date={PAGE_UPDATED.compare} />
+      <LastUpdated date={PAGE_UPDATED.guides} />
       <PageCta />
     </>
   );

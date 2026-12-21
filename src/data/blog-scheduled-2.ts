@@ -66,6 +66,7 @@ export const guaranteesBody: BlogBlock[] = [
   {"type": "heading", "text": "Where Ray helps"},
   {"type": "paragraph", "text": "Ray tracks contract terms across the portfolio every day. When a site drifts toward its guarantee, he raises it with the impact attached. When a claim is due, he drafts it with the evidence: the KPI calculation, excluded periods and related tickets. A person reviews it before anything is sent."},
   {"type": "rich", "parts": ["Read more on ", {"a": "O&M and SLA tracking", "href": "/solutions/om-sla-tracking"}, "."]},
+  { type: "rich", parts: ["If you are an EPC still answering for a guarantee after handover, see ", { a: "monitoring software for solar EPCs and ESCOs", href: "/compare/best-epc-solar-monitoring-software" }, "."] },
   closing,
 ];
 

@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Clock, Cpu, Sliders, LayoutDashboard } from "lucide-react";
 import { Band, PageHero, SectionHeading, FeatureGrid, CompareTable, Prose } from "@/components/site/sections";
 import { PageCta } from "@/components/site/SiteShell";
+import { ComparePointer } from "@/components/site/CompareLinks";
 
 export const Route = createFileRoute("/compare/pv-operation")({
   staticData: { sitemap: true },
@@ -102,6 +103,7 @@ function Page() {
         </Prose>
         <p className="mt-10 text-center text-xs text-muted-foreground">All statements about PV Operation are taken from their public website and were accurate as of August 2026. If anything here is out of date, tell us and we will correct it.</p>
       </Band>
+      <ComparePointer standalone lead="Using a portal aggregator today?" to="/compare/solarz-alternatives" label="SolarZ alternatives for EPCs and O&M companies in Brazil" />
       <PageCta />
     </>
   );

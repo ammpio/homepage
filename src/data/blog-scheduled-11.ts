@@ -165,6 +165,7 @@ export const saEpcBody: BlogBlock[] = [
     { a: "backup power monitoring for branch networks", href: "/solutions/backup-power-monitoring" },
     ".",
   ] },
+  { type: "rich", parts: ["Choosing the tool itself? See ", { a: "monitoring software for solar EPCs and ESCOs", href: "/compare/best-epc-solar-monitoring-software" }, "."] },
 ];
 
 // ---------- 6) Wheeling in South Africa ----------
@@ -356,5 +357,6 @@ export const brazilEpcBody: BlogBlock[] = [
     ".",
   ] },
   { type: "rich", parts: ["Still choosing a platform? Our comparison of ", { a: "solar EPC software for handover and commissioning", href: "/compare/best-epc-solar-monitoring-software" }, " lists six criteria for EPCs."] },
+  { type: "rich", parts: ["Comparing with a portal aggregator? See ", { a: "SolarZ alternatives for EPCs and O&M companies", href: "/compare/solarz-alternatives" }, "."] },
   { type: "postLink", label: "How to track SLA and availability for your clients' solar plants", slug: "track-sla-availability-client-solar-plants-om" },
 ];

@@ -53,6 +53,7 @@ function Page() {
           <Link to="/compare/vendor-portals" className="inline-flex items-center gap-1 text-sm font-medium hover:underline">AMMP vs manufacturer portals <ArrowRight className="size-4" /></Link>
           <Link to="/compare/best-commercial-solar-monitoring-platforms" className="inline-flex items-center gap-1 text-sm font-medium hover:underline">Commercial solar monitoring platforms compared <ArrowRight className="size-4" /></Link>
           <Link to="/solutions/portfolio-benchmarking" className="inline-flex items-center gap-1 text-sm font-medium hover:underline">Benchmark KPIs across sites and brands <ArrowRight className="size-4" /></Link>
+          <Link to="/compare/best-solar-om-platforms" className="inline-flex items-center gap-1 text-sm font-medium hover:underline">O&M software comparison <ArrowRight className="size-4" /></Link>
           <LivePostLink slug="reduce-solar-monitoring-alarm-noise" label="How to cut alarm noise in solar monitoring" />
         </div>
       </Band>

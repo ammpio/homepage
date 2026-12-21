@@ -53,6 +53,7 @@ export const alarmsBody: BlogBlock[] = [
     "When data is missing or a contract term is unclear, the agent says so instead of guessing.",
   ] },
   { type: "rich", parts: ["That's the job we built Ray, AMMP's AI coworker, to do. Ray checks every site each morning, ranks issues by operational and commercial impact, opens tickets with the evidence, and works in Microsoft Teams, Slack or AMMP OS. Ray can run on AMMP OS or on top of the monitoring stack you already use. More at ", { a: "www.ammp.io/ray", href: "/ray" }, "."] },
+  { type: "rich", parts: ["Choosing a tool for this? See ", { a: "solar O&M software compared", href: "/compare/best-solar-om-platforms" }, "."] },
   closing,
 ];
 

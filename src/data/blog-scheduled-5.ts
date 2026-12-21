@@ -42,6 +42,7 @@ export const teamsAlertsBody: BlogBlock[] = [
     { a: "solar monitoring", href: "/solutions/solar-monitoring" },
     " in AMMP OS.",
   ] },
+  { type: "rich", parts: ["Alert routing is one of seven criteria in our comparison of ", { a: "solar O&M platforms", href: "/compare/best-solar-om-platforms" }, "."] },
   { type: "cta", label: "Talk to our team", to: "/contact" },
 ];
 

@@ -74,6 +74,7 @@ function Page() {
         <FeatureGrid columns={4} features={differentiators} />
       </Band>
       <ComparePointer standalone lead="Comparing more than manufacturer portals?" to="/compare/best-commercial-solar-monitoring-platforms" label="Commercial solar monitoring platforms compared" />
+      <ComparePointer standalone lead="Handing sites over to clients?" to="/compare/best-epc-solar-monitoring-software" label="Monitoring software for solar EPCs and ESCOs" />
       <PageCta />
     </>
   );

@@ -38,6 +38,7 @@ function Page() {
           <LivePostLink slug="solar-monitoring-africa-nigeria-kenya-south-africa" label="Solar monitoring in Africa: what to look for" />
           <Link to="/solutions/hybrid-sites" className="inline-flex items-center gap-1 text-sm font-medium hover:underline">Hybrid site monitoring <ArrowRight className="size-4" /></Link>
           <Link to="/compare/best-bess-monitoring-software" className="inline-flex items-center gap-1 text-sm font-medium hover:underline">BESS software compared <ArrowRight className="size-4" /></Link>
+          <Link to="/compare/best-epc-solar-monitoring-software" className="inline-flex items-center gap-1 text-sm font-medium hover:underline">Monitoring software for EPCs and ESCOs <ArrowRight className="size-4" /></Link>
         </div>
       </Band>
       <Band>

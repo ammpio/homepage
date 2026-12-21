@@ -65,6 +65,7 @@ export function postAuthor(slug: string): Author | undefined {
 
 /** Real last-edit dates; posts never edited after publishing are absent. */
 export const POST_UPDATED: Record<string, string> = {
+  "calculate-performance-ratio-solar-portfolio": "2026-12-21",
   "solar-monitoring-africa-nigeria-kenya-south-africa": "2026-12-01",
   "benchmark-solar-portfolio-p50-energy-yield-reports": "2026-11-24",
   "rank-solar-alarms-by-revenue-risk": "2026-10-28",
@@ -79,7 +80,7 @@ export const POST_UPDATED: Record<string, string> = {
   "monitoring-solution-selection-guide": "2026-10-22",
 };
 
-export const PAGE_UPDATED = { product: "2026-10-22", pricing: "2026-10-22", faq: "2026-12-07", compare: "2026-12-16" } as const;
+export const PAGE_UPDATED = { product: "2026-10-22", pricing: "2026-10-22", faq: "2026-12-07", compare: "2026-12-16", guides: "2026-12-21", southAfrica: "2026-12-21", solarz: "2026-12-21" } as const;
 
 export function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });

@@ -75,6 +75,7 @@ import { Route as CompareSmaRouteImport } from './routes/compare.sma'
 import { Route as CompareSolarLogAlternativesRouteImport } from './routes/compare.solar-log-alternatives'
 import { Route as CompareSolarWindBatterySinglePlatformRouteImport } from './routes/compare.solar-wind-battery-single-platform'
 import { Route as CompareSolaredgeRouteImport } from './routes/compare.solaredge'
+import { Route as CompareSolarzAlternativesRouteImport } from './routes/compare.solarz-alternatives'
 import { Route as CompareSungrowRouteImport } from './routes/compare.sungrow'
 import { Route as CompareTraditionalMonitoringRouteImport } from './routes/compare.traditional-monitoring'
 import { Route as CompareUniversRouteImport } from './routes/compare.univers'
@@ -446,6 +447,12 @@ const CompareSolaredgeRoute = CompareSolaredgeRouteImport.update({
   path: '/compare/solaredge',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CompareSolarzAlternativesRoute =
+  CompareSolarzAlternativesRouteImport.update({
+    id: '/compare/solarz-alternatives',
+    path: '/compare/solarz-alternatives',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const CompareSungrowRoute = CompareSungrowRouteImport.update({
   id: '/compare/sungrow',
   path: '/compare/sungrow',
@@ -645,6 +652,7 @@ export interface FileRoutesByFullPath {
   '/compare/solar-log-alternatives': typeof CompareSolarLogAlternativesRoute
   '/compare/solar-wind-battery-single-platform': typeof CompareSolarWindBatterySinglePlatformRoute
   '/compare/solaredge': typeof CompareSolaredgeRoute
+  '/compare/solarz-alternatives': typeof CompareSolarzAlternativesRoute
   '/compare/sungrow': typeof CompareSungrowRoute
   '/compare/traditional-monitoring': typeof CompareTraditionalMonitoringRoute
   '/compare/univers': typeof CompareUniversRoute
@@ -737,6 +745,7 @@ export interface FileRoutesByTo {
   '/compare/solar-log-alternatives': typeof CompareSolarLogAlternativesRoute
   '/compare/solar-wind-battery-single-platform': typeof CompareSolarWindBatterySinglePlatformRoute
   '/compare/solaredge': typeof CompareSolaredgeRoute
+  '/compare/solarz-alternatives': typeof CompareSolarzAlternativesRoute
   '/compare/sungrow': typeof CompareSungrowRoute
   '/compare/traditional-monitoring': typeof CompareTraditionalMonitoringRoute
   '/compare/univers': typeof CompareUniversRoute
@@ -830,6 +839,7 @@ export interface FileRoutesById {
   '/compare/solar-log-alternatives': typeof CompareSolarLogAlternativesRoute
   '/compare/solar-wind-battery-single-platform': typeof CompareSolarWindBatterySinglePlatformRoute
   '/compare/solaredge': typeof CompareSolaredgeRoute
+  '/compare/solarz-alternatives': typeof CompareSolarzAlternativesRoute
   '/compare/sungrow': typeof CompareSungrowRoute
   '/compare/traditional-monitoring': typeof CompareTraditionalMonitoringRoute
   '/compare/univers': typeof CompareUniversRoute
@@ -924,6 +934,7 @@ export interface FileRouteTypes {
     | '/compare/solar-log-alternatives'
     | '/compare/solar-wind-battery-single-platform'
     | '/compare/solaredge'
+    | '/compare/solarz-alternatives'
     | '/compare/sungrow'
     | '/compare/traditional-monitoring'
     | '/compare/univers'
@@ -1016,6 +1027,7 @@ export interface FileRouteTypes {
     | '/compare/solar-log-alternatives'
     | '/compare/solar-wind-battery-single-platform'
     | '/compare/solaredge'
+    | '/compare/solarz-alternatives'
     | '/compare/sungrow'
     | '/compare/traditional-monitoring'
     | '/compare/univers'
@@ -1108,6 +1120,7 @@ export interface FileRouteTypes {
     | '/compare/solar-log-alternatives'
     | '/compare/solar-wind-battery-single-platform'
     | '/compare/solaredge'
+    | '/compare/solarz-alternatives'
     | '/compare/sungrow'
     | '/compare/traditional-monitoring'
     | '/compare/univers'
@@ -1201,6 +1214,7 @@ export interface RootRouteChildren {
   CompareSolarLogAlternativesRoute: typeof CompareSolarLogAlternativesRoute
   CompareSolarWindBatterySinglePlatformRoute: typeof CompareSolarWindBatterySinglePlatformRoute
   CompareSolaredgeRoute: typeof CompareSolaredgeRoute
+  CompareSolarzAlternativesRoute: typeof CompareSolarzAlternativesRoute
   CompareSungrowRoute: typeof CompareSungrowRoute
   CompareTraditionalMonitoringRoute: typeof CompareTraditionalMonitoringRoute
   CompareUniversRoute: typeof CompareUniversRoute
@@ -1692,6 +1706,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CompareSolaredgeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/compare/solarz-alternatives': {
+      id: '/compare/solarz-alternatives'
+      path: '/compare/solarz-alternatives'
+      fullPath: '/compare/solarz-alternatives'
+      preLoaderRoute: typeof CompareSolarzAlternativesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/compare/sungrow': {
       id: '/compare/sungrow'
       path: '/compare/sungrow'
@@ -1938,6 +1959,7 @@ const rootRouteChildren: RootRouteChildren = {
   CompareSolarWindBatterySinglePlatformRoute:
     CompareSolarWindBatterySinglePlatformRoute,
   CompareSolaredgeRoute: CompareSolaredgeRoute,
+  CompareSolarzAlternativesRoute: CompareSolarzAlternativesRoute,
   CompareSungrowRoute: CompareSungrowRoute,
   CompareTraditionalMonitoringRoute: CompareTraditionalMonitoringRoute,
   CompareUniversRoute: CompareUniversRoute,

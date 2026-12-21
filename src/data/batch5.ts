@@ -31,12 +31,13 @@ export const BESS_CRITERIA: Feature[] = [
 ];
 
 export const BESS_CATEGORIES: Feature[] = [
-  { title: "Monitoring and analytics", text: "Reads data from the battery and the rest of the site, shows state of charge, charging and discharging, raises alerts and feeds reports. It tells you what the battery did." },
-  { title: "Energy management and dispatch (EMS)", text: "Decides when the battery charges and discharges and sends commands to it. This is a separate category of software from monitoring." },
-  { title: "Modelling", text: "Used before a project is built, to size the battery and plan how it will be used." },
+  { title: "Monitoring software", text: "Reads data from the battery and the rest of the site, shows state of charge, charging and discharging, raises alerts and feeds reports. It tells you what the battery did." },
+  { title: "Energy management system (EMS)", text: "Decides on site when the battery charges and discharges, and sends the commands to it. Also sold as battery energy management software." },
+  { title: "Dispatch software", text: "Schedules batteries against energy markets or grid services, often across many sites, and passes the schedule to the EMS." },
 ];
+export const BESS_MODELLING_NOTE = "A fourth kind, modelling software, is used before a project is built, to size the battery and plan how it will be used.";
 
-export const BESS_CATEGORY_FIT = "AMMP is monitoring and analytics software. It shows state of charge, charging and discharging in battery analytics dashboards. Ray checks each battery's charging and discharging against the site's time-of-use tariff after the fact, and he flags sites that lost money to the wrong window. People decide what to change; Ray doesn't control hardware. AMMP doesn't dispatch or control batteries, and it isn't a modelling tool. Dispatch and control are a different category of software.";
+export const BESS_CATEGORY_FIT = "AMMP covers monitoring, alerts and reporting. It shows state of charge, charging and discharging in battery analytics dashboards. Ray checks each battery's charging and discharging against the site's time-of-use tariff after the fact, and he flags sites that lost money to the wrong window. People decide what to change. AMMP doesn't dispatch or control batteries, and it isn't a modelling tool. If you need an EMS or dispatch software, evaluate that category separately.";
 
 export const BESS_OPTIONS: Alternative[] = [
   AMMP,
@@ -69,6 +70,7 @@ export const BESS_FAQ: FaqItem[] = [
   { q: "What is BESS monitoring software?", a: "Software that collects data from battery energy storage systems and shows state of charge, charging and discharging, alerts and reports, ideally next to the solar and genset data from the same site." },
   { q: "Which battery brands does AMMP support?", a: "Battery integrations listed on the AMMP integrations page include Victron, Huawei, AlphaESS, APSystems, FreedomWon, Ingeteam, Ageto and SolarMD." },
   { q: "What is the difference between BESS monitoring software and an EMS?", a: "Monitoring software reads battery data and shows state of charge, charging and discharging, alerts and reports. An energy management system (EMS) decides when the battery charges and discharges and sends commands to it. They are different categories of software." },
+  { q: "Is BESS monitoring software the same as battery energy management software?", a: "No. Battery energy management software (an EMS) decides when the battery charges and discharges and sends commands to it. Monitoring software reads the data, raises alerts and feeds reports. AMMP is monitoring software; if you need an EMS, evaluate that category separately." },
   { q: "Does AMMP control or dispatch batteries?", a: "No. AMMP is monitoring and analytics software. Ray checks charging and discharging against the site's time-of-use tariff and flags sites that lost money to the wrong window. People decide what to change, and Ray doesn't control hardware." },
   { q: "Can AMMP check batteries against time-of-use tariffs?", a: "Yes. Ray checks each battery's charging and discharging against the site's time-of-use tariff and flags sites that lost money to the wrong window." },
 ];

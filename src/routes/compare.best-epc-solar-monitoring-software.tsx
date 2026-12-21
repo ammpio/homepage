@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Band, PageHero, SectionHeading, FeatureGrid, Faq } from "@/components/site/sections";
 import { PageCta } from "@/components/site/SiteShell";
 import { AlternativesList } from "@/components/site/AlternativesList";
-import { EPC_AMMP_FIT, EPC_CRITERIA, EPC_FAQ, EPC_PLATFORMS } from "@/data/om-epc-compare";
+import { EPC_AMMP_FIT, EPC_CONTROL_LAYER, EPC_CRITERIA, EPC_FAQ, EPC_PLATFORMS } from "@/data/om-epc-compare";
 import { pageHead } from "@/lib/page-head";
 import { MoreComparisons, ComparePointer } from "@/components/site/CompareLinks";
 import { LastUpdated } from "@/components/site/LastUpdated";
@@ -15,7 +15,7 @@ export const Route = createFileRoute("/compare/best-epc-solar-monitoring-softwar
     path: "/compare/best-epc-solar-monitoring-software",
     title: COMPARE_HEADS.epc.title,
     description: COMPARE_HEADS.epc.description,
-    modified: PAGE_UPDATED.compare,
+    modified: PAGE_UPDATED.guides,
     faq: EPC_FAQ,
   }),
   component: Page,
@@ -26,14 +26,14 @@ function Page() {
     <>
       <PageHero
         eyebrow="Platform comparison"
-        title="Solar EPC software for handover,"
-        highlight="commissioning and client reporting."
-        intro="Solar EPC software, as covered here, is the monitoring an EPC uses from commissioning onwards: checking that every device reports before handover, tracking guarantees, and giving clients access and reports. It does not cover design or project management tools. This page is for EPCs and ESCOs that stay responsible for commercial and industrial (C&I) sites after handover, with six criteria and the main options. AMMP is one of them, not the only good one."
+        title="Monitoring software for solar EPCs and ESCOs:"
+        highlight="commissioning, handover and the guarantee period."
+        intro="Solar EPCs and ESCOs need monitoring for three phases: commissioning, when every device has to report before the site is accepted; handover to the owner or the O&M team; and the warranty and performance-guarantee period, when you still answer for the result. This page gives six criteria and the main options for commercial and industrial (C&I) sites. It doesn't cover design or project management tools. AMMP is one of the options, not the only good one."
         primary={{ label: "Talk to our team", to: "/contact" }}
         secondary={{ label: "For EPCs and installers", to: "/use-cases/epcs" }}
       />
       <Band tone="grey">
-        <SectionHeading title="Six criteria for handover and commissioning" />
+        <SectionHeading title="Six criteria for commissioning, handover and the guarantee period" />
         <FeatureGrid columns={3} features={EPC_CRITERIA} />
       </Band>
       <Band>
@@ -51,11 +51,15 @@ function Page() {
         </p>
       </Band>
       <Band>
+        <SectionHeading title="Who sells the control layer, the EPC or a software vendor?" intro="Control and monitoring are bought in different ways, and it helps to keep them apart when you plan a project." />
+        <FeatureGrid columns={3} features={EPC_CONTROL_LAYER} />
+      </Band>
+      <Band tone="grey">
         <SectionHeading title="Frequently asked questions" />
         <Faq items={EPC_FAQ} />
       </Band>
-      <MoreComparisons current="/compare/best-epc-solar-monitoring-software" tone="grey" />
-      <LastUpdated date={PAGE_UPDATED.compare} />
+      <MoreComparisons current="/compare/best-epc-solar-monitoring-software" tone="white" />
+      <LastUpdated date={PAGE_UPDATED.guides} />
       <PageCta />
     </>
   );

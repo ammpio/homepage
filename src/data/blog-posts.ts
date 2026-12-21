@@ -531,9 +531,10 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "calculate-performance-ratio-solar-portfolio",
-    howTo: {"name": "How to calculate performance ratio across a solar portfolio", "steps": ["The formula", "Which irradiance to use", "Temperature-corrected PR", "Aggregating to portfolio level"]},
+    howTo: {"name": "How to calculate performance ratio across a solar portfolio", "steps": ["Performance ratio formula", "Which irradiance to use", "Temperature-corrected PR", "Aggregating to portfolio level"]},
     title: "How to calculate performance ratio across a solar portfolio",
-    excerpt: 'Performance ratio per IEC 61724, the irradiance question, and why the portfolio number must be energy-weighted.',
+    seoTitle: "Solar performance ratio formula: how to calculate PR — AMMP",
+    excerpt: "The performance ratio formula per IEC 61724-1 with a worked example, temperature correction, and how to energy-weight PR across a solar portfolio.",
     category: "Insights",
     date: "2026-11-02",
     publishAt: "2026-11-02T00:00:00Z",
