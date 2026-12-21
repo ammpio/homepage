@@ -7,10 +7,10 @@ As drafted, a near-duplicate: about two thirds repeats pages we already have. On
 | Draft part | Already covered by | Verdict |
 | --- | --- | --- |
 | "Rank every fault by commercial impact" (intro, step 3, criterion 3) | "How to rank solar alarms by revenue risk" (the four numbers and the priority formula) | Repeat |
-| "Route alerts into the team's tools" (step 4, criterion 4) | "How to get solar and battery alerts in Microsoft Teams (and Slack)", which also covers alert rules, suppression rules and routing | Repeat |
-| "Layer AI over your alert stream" (step 3) | "How to add AI to your existing solar monitoring without replacing the platform" | Repeat |
+| "Route alerts into the team's tools" (step 4, criterion 4) | "How to get solar and battery alerts in Microsoft Teams (and Slack)" | Repeat |
+| "Layer AI over your alert stream" (step 3) | The add-AI post | Repeat |
 | Evaluation criteria and "How AMMP surfaces real faults" (product tour, MCP, Data API, pricing) | Multi-brand checklist post, /compare pages, and the same paragraph in the last two posts | Repeat |
-| FAQ "How can I monitor my solar system?" and "…my solar power inverter?" | Add-AI post FAQ, /faq, /solutions/solar-monitoring | Repeat and off-topic |
+| FAQs "How can I monitor my solar system / inverter?" | Add-AI post FAQ, /faq | Repeat, off-topic |
 | Alarm-load benchmark, suppression and grouping, weekly rule review, "Can an AI coworker change inverter settings?" | Nowhere as a method. The Teams post mentions suppression in one bullet. | New |
 
 ## Recommendation: option (a), a new post with a narrower angle
@@ -27,7 +27,7 @@ Condition: the repeated parts go, or the two alarm posts compete with each other
 - English: `/blog/reduce-solar-monitoring-alarm-noise`
 - Spanish: `/es/blog/reducir-ruido-alarmas-monitoreo-solar`
 - Portuguese: `/pt/blog/reduzir-ruido-alarmes-monitoramento-solar`
-- Author Andreas Lehner (CCO), dated 21 December 2026, category Insights, live immediately.
+- Andreas Lehner (CCO), 21 December 2026, Insights, live immediately.
 - Excerpt: "Measure your alarm load, suppress what nobody acts on, alert on KPIs, group related alerts and review the rules every week."
 
 ## Structure (sentence case)
@@ -61,7 +61,7 @@ FAQs: "How many alarms are too many for a solar O&M team?", "Does suppressing an
 | "used on 10,000+ sites in 30+ countries… ISO 27001" | "AMMP runs on 10,000+ sites in 30+ countries, with 30+ integrations." ISO sentence cut. | Site wording; scope |
 | SolarSaver paraphrase | Cut. It is about reporting and billing time. If you want it kept, it goes in word for word from /case-studies. | Off-topic for alarms |
 | Pricing paragraph | Cut. The post closes with "Talk to our team", linked to /contact. | Off-topic |
-| FAQ 1 and 2 (monitor my solar system / inverter; 15-brand list, AMMP Edge over Modbus/SunSpec, NOC view) | Replaced by the two alarm questions above. | Repeats; off-topic. The brands, protocols and NOC view are all in our sources, so this is a scope cut |
+| FAQ 1 and 2 (monitor my solar system / inverter; 15-brand list, AMMP Edge over Modbus/SunSpec, NOC view) | Replaced by the two alarm questions above. | Repeats; off-topic. All in our sources, so a scope cut |
 | FAQ 3: "Ray cannot control hardware, does not send control commands, and never changes setpoints" | "No. Ray can't send control commands to equipment or change setpoints, and he doesn't change your settings in AMMP OS. He investigates, explains and drafts; people keep every decision." | Ray data and security documentation |
 | ➀/➁, Sources, "In this article", caption, "Put AI to work", newsletter, "Keep reading" | Removed. | As asked |
 
