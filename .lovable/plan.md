@@ -2,7 +2,7 @@
 
 ## Overlap verdict
 
-As drafted, the post is a near-duplicate. About two thirds of it repeats pages we already have. One third is new and worth publishing.
+As drafted, a near-duplicate: about two thirds repeats pages we already have. One third is new and worth publishing.
 
 | Draft part | Already covered by | Verdict |
 | --- | --- | --- |
@@ -19,7 +19,7 @@ Publish a new post that is only about alarm noise: measure the alarm load, suppr
 
 Why not fold it into the existing alarms post (option b): the search intent differs (what to fix first vs how to get fewer alarms); that post is a short worked formula that five more steps would bury; and the Alerting documentation gives enough sourced detail (suppression rules, Standard Alert thresholds, one ticket for several alerts, CSV export) to make a new post concrete.
 
-Condition: the repeated parts must go, or the two alarm posts compete with each other, which is the problem we just fixed on the comparison pages.
+Condition: the repeated parts go, or the two alarm posts compete with each other.
 
 ## Title and address
 
@@ -47,13 +47,13 @@ FAQs: "How many alarms are too many for a solar O&M team?", "Does suppressing an
 | "Solar O&M teams hit that ceiling fast when…" | "A grid dip or communication dropout can raise one alert per inverter." | No data for it |
 | "The problem is not a lack of data." | "The data is there. What's missing is a filter." | "Not X, Y" rule |
 | IEC 61724-1:2021 | Kept as a general reference in step 3, no link. | As asked |
-| Step 2: "KPI-based alerting that accounts for irradiance, site availability, and expected generation" | Kept as general practice. For AMMP: Standard Alerts cover communication failures, battery state of charge and PV generation performance, with editable Warning and Error thresholds; custom KPI alerts are set up with our team. | Alerting documentation |
-| Step 2: "Suppress transient communication drops until they persist long enough" | Kept as general practice and a question to ask a vendor. For AMMP only what the documentation says: suppression rules match on content, status level and scope (portfolio, asset groups or assets); suppressed alerts aren't deleted. | A time-delay rule isn't in our sources |
+| Step 2: "KPI-based alerting that accounts for irradiance, site availability, and expected generation" | General practice. For AMMP: Standard Alerts (communication failures, battery state of charge, PV generation performance) with editable thresholds; custom KPI alerts are set up with our team. | Alerting documentation |
+| Step 2: "Suppress transient communication drops until they persist long enough" | Kept as general practice and a question to ask a vendor. For AMMP: suppression rules match on content, status level and scope; suppressed alerts aren't deleted. | A time-delay rule isn't in our sources |
 | Step 2: "group cascading inverter faults under a single site-level event" | General practice. For AMMP: select several alerts and create one ticket for all of them; Ray groups repeat alarms. | Alerting documentation; /solutions/backup-power-monitoring |
 | Step 4: "Slack, Microsoft Teams, email, or webhooks" | "Microsoft Teams, Slack, email or a webhook", one sentence, link to the Teams post. | Documentation lists all four; Teams first |
 | "engineers do not spend twenty minutes logging into three manufacturer portals" | "so engineers don't have to open each manufacturer portal to check whether a fault is real". | No invented numbers |
-| Step 5: weekly review | Kept and expanded: count alerts by origin and by rule, count how many led to a ticket, retire or suppress rules that never did, tighten rules on repeat faults. In AMMP: CSV export of alerts with origin, status and comments; the Suppression Rules tab lists active and past rules. | Alerting documentation |
-| "When comparing AMMP with single-brand portals like SolarEdge…" | One neutral sentence linked to /compare/solaredge. | Page exists; competitors neutral |
+| Step 5: weekly review | Kept and expanded: count alerts by origin, count how many led to a ticket, retire rules that never did, tighten rules on repeat faults. In AMMP: CSV export of alerts with origin, status and comments; the Suppression Rules tab lists active and past rules. | Alerting documentation |
+| "When comparing AMMP with single-brand portals like SolarEdge…" | One neutral sentence linked to /compare/solaredge. | Page exists |
 | Criteria section (five bullets, incl. the Fronius/Victron/Growatt/Deye/Solar-Log list, ISO 27001 and "never used to train external AI models") | Cut to three short checks inside the steps: alerts on KPIs such as performance ratio and availability, one event instead of one email per device, evidence shown. | Repeats other pages. The cut claims are supported by our sources but off-topic; "loss waterfall" is an analysis in our sources, not an alert type |
 | "When evidence is incomplete, the system should state that clearly" | General criterion only. | As asked |
 | "We built AMMP for…" product tour, AMMP OS feature list, MCP server and Data API | Cut. The AMMP section says only what AMMP does about alarm noise: "KPI-based alerting with noise reduction" plus the documented alert functions, and one sentence that Ray can run on AMMP OS or on an existing stack such as Meteocontrol or Power Factors, linked to the add-AI post. | Repeats the last two posts; /pricing and ammp-facts wording |
@@ -62,7 +62,7 @@ FAQs: "How many alarms are too many for a solar O&M team?", "Does suppressing an
 | SolarSaver paraphrase | Cut. It is about reporting and billing time. If you want it kept, it goes in word for word from /case-studies. | Off-topic for alarms |
 | Pricing paragraph | Cut. The post closes with "Talk to our team", linked to /contact. | Off-topic |
 | FAQ 1 and 2 (monitor my solar system / inverter; 15-brand list, AMMP Edge over Modbus/SunSpec, NOC view) | Replaced by the two alarm questions above. | Repeats; off-topic. The brands, protocols and NOC view are all in our sources, so this is a scope cut |
-| FAQ 3: "Ray cannot control hardware, does not send control commands, and never changes setpoints" | "No. Ray can't send control commands to equipment or change setpoints, and he doesn't change your settings in AMMP OS. He investigates, explains and drafts; people keep every decision." | Ray data and security documentation, word for word apart from "he" |
+| FAQ 3: "Ray cannot control hardware, does not send control commands, and never changes setpoints" | "No. Ray can't send control commands to equipment or change setpoints, and he doesn't change your settings in AMMP OS. He investigates, explains and drafts; people keep every decision." | Ray data and security documentation |
 | ➀/➁, Sources, "In this article", caption, "Put AI to work", newsletter, "Keep reading" | Removed. | As asked |
 
 ## Left out because our sources don't say it
