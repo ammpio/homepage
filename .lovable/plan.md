@@ -9,7 +9,7 @@ Current state: the formula is already the first H2, headed "The formula"; the se
 Changes
 - H2 "The formula" becomes "Performance ratio formula" (also in the HowTo steps).
 - Under it: PR = final yield ÷ reference yield, then the expanded form PR = E_AC ÷ (P_DC × H_POA ÷ 1 kW/m²), per IEC 61724-1 (no link).
-- Worked example (labelled as made-up round numbers): 500 kWp, 160 kWh/m² in the month, 66,400 kWh AC. Reference yield 160 h, final yield 132.8 kWh/kWp, PR 83%.
+- Worked example (labelled as illustrative): 500 kWp, 160 kWh/m² in the month, 66,400 kWh AC. Reference yield 160 h, final yield 132.8 kWh/kWp, PR 83%.
 - One-line note pointing to the existing "Temperature-corrected PR" section; portfolio sections unchanged.
 - Typical range, sourced: Fraunhofer ISE, "Recent Facts about Photovoltaics in Germany": "A PV system installed today achieves PR values of 80‒90 percent on an annual average (typical value)". Read in the PDF today; added with a link and the caveat that it varies with climate and method.
 - FAQ: new first question "How do you calculate performance ratio?"; "What is a good performance ratio?" gets the Fraunhofer range plus the existing "compare with one method" advice.
@@ -34,7 +34,7 @@ Already linking: SLA guide post, O&M use-case page, SLA tracking page.
 
 (c) New short section "O&M software vs monitoring software": monitoring shows what happened; O&M software adds assigned work, contract tracking and client reporting.
 
-Can't source, so left out: parts and inventory, technician scheduling or routing, a mobile app for technicians, automatic ticket creation rules, deadline reminders, preventive-maintenance scheduling in AMMP.
+Can't source, so left out: parts and inventory, technician scheduling, a technician mobile app, automatic ticket rules, deadline reminders, preventive-maintenance scheduling.
 
 ## 3. EPC comparison (/compare/best-epc-solar-monitoring-software)
 
@@ -58,7 +58,7 @@ Can't source, so left out: warranty-claim tracking as an AMMP feature, commissio
 
 Current state: the 17 Dec H2 has three cards (monitoring and analytics; EMS and dispatch together; modelling) and a "Where AMMP fits" paragraph.
 
-Changes, H2 and title kept
+Changes (H2 and title kept)
 - Sub-heading "Monitoring vs EMS vs dispatch software" with the three cards redefined: monitoring (reads, alerts, reports); energy management system (decides on site when the battery charges and discharges); dispatch software (schedules batteries against markets or grid services, often across many sites). Modelling becomes one sentence below.
 - "Where AMMP fits" says plainly: AMMP covers monitoring, alerts and reporting; it does not dispatch or control batteries; if you need an EMS, evaluate that category separately.
 - "Energy storage system software" and "battery energy management software" appear once each, in the intro and a new FAQ ("Is BESS monitoring software the same as battery energy management software?").
@@ -73,7 +73,7 @@ New section "PPA billing and savings reports in South Africa" plus a short FAQ w
 - How billing-grade savings are built: meter, tariff and contract data; fixed and time-of-use tariffs including demand charges; 1,000+ South African tariffs (already in ammp-facts and on the page).
 - Guarantees and exceptions: performance guarantees tracked against contract terms; grid downtime separated from plant downtime; your team decides what counts as an exception; Ray drafts claims with evidence for review.
 - Month end: data freeze, estimated values flagged, scheduled reports with your branding.
-- FAQ (3): time-of-use support; what happens to billing during grid outages; when numbers are final.
+- FAQ (3): time-of-use support; billing during grid outages; when numbers are final.
 - Links: /solutions/ppa-billing, /compare/best-ppa-billing-software, and the savings, guarantee tracking, guarantee exceptions and automated billing posts.
 
 Can't source, so written as the problem only: that AMMP handles load-shedding periods in billing automatically; automatic exception classification (our FAQ says it doesn't).
@@ -94,8 +94,8 @@ SolarZ facts verified today on solarz.com.br and its help centre (page shows sou
 Structure: context (portal aggregator versus O&M and asset-management platform); your six criteria; neutral table; an O&M or EPC day with AMMP and Ray; "When to keep an aggregator and add AMMP"; FAQ.
 Where SolarZ fits well: integrators with many residential and small systems who want WhatsApp customer reports, a branded app and sales tools in one place.
 
-Could not verify on SolarZ's site (table says "not stated on SolarZ's website", no negative claims): SLA or contract tracking with evidence, investor reports, IEC 61724 KPIs, data ownership and export terms, battery and hybrid coverage.
-AMMP limits I will respect: WEG, Canadian Solar and BYD are not in our integrations list, so they are not claimed; our sources name only Meteocontrol and Power Factors for Ray on an existing stack, so "keep SolarZ and add AMMP" means SolarZ for the residential base and AMMP for contracted commercial and industrial sites, not Ray on top of SolarZ. SolarZ's site uses "white-label" and shows a price; neither word nor figure is repeated.
+Not verifiable on SolarZ's site (table says "not stated on SolarZ's website"): SLA or contract tracking with evidence, investor reports, IEC 61724 KPIs, data ownership and export terms, battery and hybrid coverage.
+AMMP limits I will respect: WEG, Canadian Solar and BYD are not in our integrations list, so they are not claimed; our sources name only Meteocontrol and Power Factors for Ray on an existing stack, so "keep SolarZ and add AMMP" means SolarZ for the residential base and AMMP for contracted commercial and industrial sites, not Ray on top of SolarZ. SolarZ's "white-label" wording and its price example are not repeated.
 
 Inbound links: both Brazil posts, /brazil, /compare/pv-operation, the blog Compare list, llms.txt.
 
