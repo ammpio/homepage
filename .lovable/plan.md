@@ -28,7 +28,7 @@ Can't source: nothing open; no AMMP claim added.
 | RFP checklist post for O&M providers and EPCs | best solar O&M software |
 | Inverter faults and truck rolls post | solar O&M software |
 | /solutions/solar-monitoring | O&M software comparison |
-Already linking: SLA guide post, O&M use-case page, SLA tracking page.
+Already linking: SLA guide post, O&M use-case and SLA pages.
 
 (b) New section "Ticketing and work orders in O&M software": general expectations, then AMMP strictly from the docs: board-based ticketing built into AMMP OS; tickets created from alerts, one ticket for several selected alerts, ticket link shown on the alert; assigned members, due date, task checklist, work log, labels linking to assets, time tracking, attachments, change notifications, search by name or ID. The existing CMMS pairing section stays.
 
@@ -49,7 +49,7 @@ Current state: title, H1 and intro already moved to handover and commissioning o
 
 - Intro names the three phases in its first sentence; the pointer to the asset management page and the test banning asset-management wording here both stay.
 - Warranty and performance-guarantee period added as a buying criterion only.
-- New section "Who sells the control layer, the EPC or a software vendor?": neutral, general answer (control usually comes with the hardware, an integrator or a specialist vendor, and the EPC commissions it; monitoring is bought separately). Then: AMMP monitors and reports; it doesn't control hardware.
+- New section "Who sells the control layer, the EPC or a software vendor?": neutral, general answer (control usually comes with the hardware, an integrator or a specialist vendor, and the EPC commissions it; monitoring is bought separately). AMMP monitors; it doesn't control hardware.
 - New inbound links: South Africa EPC-after-handover post, RFP checklist post, guarantee tracking post, /compare/vendor-portals, /kenya.
 
 Can't source, so left out: warranty-claim tracking as an AMMP feature, commissioning features beyond "onboards new sites with data quality checks", any named control-layer vendor. The control-layer answer is general industry wording, not from our sources. No German page for the "vergleich" query.
@@ -62,7 +62,6 @@ Changes (H2 and title kept)
 - Sub-heading "Monitoring vs EMS vs dispatch software" with the three cards redefined: monitoring (reads, alerts, reports); energy management system (decides on site when the battery charges and discharges); dispatch software (schedules batteries against markets or grid services, often across many sites). Modelling becomes one sentence below.
 - "Where AMMP fits" says plainly: AMMP covers monitoring, alerts and reporting; it does not dispatch or control batteries; if you need an EMS, evaluate that category separately.
 - "Energy storage system software" and "battery energy management software" appear once each, in the intro and a new FAQ ("Is BESS monitoring software the same as battery energy management software?").
-- No dispatch checklist, no retitle.
 
 Can't source: the EMS and dispatch definitions are general, not from our content. No vendor names, no cycle counting, PCS or thermal claims.
 
@@ -84,12 +83,11 @@ URLs: /compare/solarz-alternatives, /es/compare/solarz-alternatives, /pt/compare
 Titles: pt "Alternativas ao SolarZ para EPCs e O&M no Brasil — AMMP"; en "SolarZ alternatives for EPCs and O&M in Brazil — AMMP"; es "Alternativas a SolarZ para EPC y O&M en Brasil — AMMP".
 
 SolarZ facts verified today on solarz.com.br and its help centre (page shows source links and "checked 21 December 2026")
-- Software for solar integrators, founded 2019: monitoring, CRM, proposal generator, WhatsApp chat and payments.
+- Software for solar integrators: monitoring, CRM, proposal generator, WhatsApp chat and payments.
 - Centralises 100+ manufacturer monitoring portals, connected with each portal's login.
 - Automatic generation, savings and performance reports by email and WhatsApp, with the integrator's identity; an end-customer app carrying the integrator's brand.
 - Utility bill tracking; alerts; performance rules against expected generation; tickets; an Open API.
 - AI that spots system-expansion sales opportunities and sends them to the CRM.
-- "+7,000 integrators" (its own figure).
 
 Structure: context (portal aggregator versus O&M and asset-management platform); your six criteria; neutral table; an O&M or EPC day with AMMP and Ray; "When to keep an aggregator and add AMMP"; FAQ.
 Where SolarZ fits well: integrators with many residential and small systems who want WhatsApp customer reports, a branded app and sales tools in one place.
