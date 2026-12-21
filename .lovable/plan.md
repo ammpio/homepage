@@ -3,10 +3,10 @@
 ## Scope
 Change wording only, in English, Spanish and Portuguese. Keep layout, links, footer, titles/metas, dates, URLs, comparison values and application behaviour unchanged. Do not edit the SolarZ page or its existing prohibition test. Update both active and older translation dictionaries, including English lookup keys, so removed copy cannot reappear.
 
-The audit found 73 source lines containing the prohibited wording or the Portuguese equivalent “marca própria”, excluding tests. One product line contains two occurrences (description and image alternative text). The complete location list below maps each occurrence to its replacement. No matching wording was found in `public` or `content`; `llms-full.txt` currently incorporates the FAQ questions and answers, so changing the shared FAQ removes its branding question from that output too.
+Found 73 matching source lines, excluding tests, including “marca própria”. The product line has two occurrences. No matches in `public` or `content`. `llms-full.txt` reads the shared FAQ, so its branding question is covered.
 
 ## Replacement catalogue
-Each ID below applies to every location listed in the inventory. Existing full sentences retain their other words unless the complete replacement is given here. Spanish and Portuguese use the matching plain wording, including where their old wording uses “marca blanca”, “marca branca”, “marca própria” or the English term.
+IDs map each occurrence to its replacement in all three languages.
 
 | ID | Current English wording | New English / Spanish / Portuguese wording |
 |---|---|---|
@@ -26,7 +26,7 @@ Each ID below applies to every location listed in the inventory. Existing full s
 | N | Investor, PPA billing and savings reports from one source. Scheduled delivery, Word, PowerPoint or PDF, white-label branding on every report. | Investor, PPA billing and savings reports from one source. Scheduled delivery in Word, PowerPoint or PDF for your clients. / Informes para inversionistas, de facturación y ahorros de PPA desde una sola fuente. Entrega programada en Word, PowerPoint o PDF para sus clientes. / Relatórios para investidores, de faturamento e economia de PPA a partir de uma única fonte. Entrega agendada em Word, PowerPoint ou PDF para seus clientes. |
 
 ## Complete occurrence inventory
-Paths and line numbers refer to the current source. Repeated locations are intentional: exact-match and keyed dictionaries both need cleaning.
+Line numbers refer to current source; both dictionary systems are covered.
 
 ### Pages and shared FAQ
 - `src/data/faq.ts`: 90 → J; 93 question → K.
