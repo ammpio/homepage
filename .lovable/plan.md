@@ -4,7 +4,7 @@ Everything in en/es/pt, with hreflang, sitemap, llms.txt and llms-full.txt in sy
 
 ## 1. PR post (/blog/calculate-performance-ratio-solar-portfolio)
 
-Current state: the formula is already the first H2, but the heading is "The formula" and the search title is 70 characters ("… — AMMP Blog").
+Current state: the formula is already the first H2, headed "The formula"; the search title is 70 characters.
 
 Changes
 - H2 "The formula" becomes "Performance ratio formula" (also in the HowTo steps).
@@ -28,27 +28,26 @@ Can't source: nothing left open. No AMMP claim is added.
 | RFP checklist post for O&M providers and EPCs | best solar O&M software |
 | Inverter faults and truck rolls post | solar O&M software |
 | /solutions/solar-monitoring | O&M software comparison |
-Already linking, left alone: SLA guide post, O&M use-case page, SLA tracking page, asset management page.
+Already linking: SLA guide post, O&M use-case page, SLA tracking page.
 
 (b) New section "Ticketing and work orders in O&M software": what to expect in general (a ticket per fault, an owner, a deadline, a work log, a link to the asset), then AMMP strictly from the docs: board-based ticketing built into AMMP OS; tickets created from alerts, one ticket for several selected alerts, ticket link shown on the alert; assigned members, due date, task checklist, work log, labels linking to assets, time tracking, attachments, change notifications, search by name or ID. The existing CMMS pairing section stays.
 
-(c) New short section "O&M software vs monitoring software": monitoring shows what happened; O&M software adds assigned work, contract tracking and client reporting. General wording, no vendor claims.
+(c) New short section "O&M software vs monitoring software": monitoring shows what happened; O&M software adds assigned work, contract tracking and client reporting.
 
 Can't source, so left out: parts and inventory, technician scheduling or routing, a mobile app for technicians, automatic ticket creation rules, deadline reminders, preventive-maintenance scheduling in AMMP.
 
 ## 3. EPC comparison (/compare/best-epc-solar-monitoring-software)
 
-Current state: title, H1 and intro were already moved to handover and commissioning on 17 Dec, and the platform list cut to five. This round narrows it further.
+Current state: title, H1 and intro already moved to handover and commissioning on 17 Dec; this round narrows further.
 
 | | Before | After |
 |---|---|---|
 | Title en | Solar EPC software for handover and commissioning — AMMP | Monitoring software for solar EPCs and ESCOs — AMMP (51) |
-| Title es | (current translation) | Software de monitoreo para EPC y ESCO solares — AMMP |
-| Title pt | (current translation) | Software de monitoramento para EPCs e ESCOs solares — AMMP |
+| Title es / pt | (current translations) | Software de monitoreo para EPC y ESCO solares — AMMP / Software de monitoramento para EPCs e ESCOs solares — AMMP |
 | Description en | Monitoring software for solar EPCs, from commissioning to handover and beyond… | For solar EPCs and ESCOs: commissioning checks, handover to the owner or O&M team, and the warranty and performance-guarantee period. Six criteria. (148) |
 | H1 | Solar EPC software for handover, commissioning and client reporting. | Monitoring software for solar EPCs and ESCOs: commissioning, handover and the guarantee period. |
 
-- Intro answers "what does an EPC need from monitoring" in the first sentence and names the three phases; the pointer to the asset management page stays, and the test that bans asset-management wording on this page stays.
+- Intro names the three phases in its first sentence; the pointer to the asset management page and the test banning asset-management wording here both stay.
 - New criterion text for the warranty and performance-guarantee period, as a buying criterion only.
 - New section "Who sells the control layer, the EPC or a software vendor?": neutral, general answer (plant control usually arrives with the hardware, an integrator or a specialist vendor, and the EPC delivers and commissions it; monitoring is bought separately and can outlive the EPC contract). Then: AMMP monitors and reports; it doesn't control hardware.
 - New inbound links: South Africa EPC-after-handover post, RFP checklist post, guarantee tracking post, /compare/vendor-portals, /kenya.
@@ -62,7 +61,7 @@ Current state: the H2 "Battery energy storage software: monitoring, EMS and disp
 Changes, H2 and title kept
 - Sub-heading "Monitoring vs EMS vs dispatch software" with the three cards redefined: monitoring (reads, alerts, reports); energy management system (decides on site when the battery charges and discharges); dispatch software (schedules batteries against markets or grid services, often across many sites). Modelling becomes one sentence below.
 - "Where AMMP fits" says plainly: AMMP covers monitoring, alerts and reporting; it does not dispatch or control batteries; if you need an EMS, evaluate that category separately.
-- The phrases "energy storage system software" and "battery energy management software" appear once each in the intro and one new FAQ ("Is BESS monitoring software the same as battery energy management software?").
+- "Energy storage system software" and "battery energy management software" appear once each, in the intro and a new FAQ ("Is BESS monitoring software the same as battery energy management software?").
 - No dispatch checklist, no retitle.
 
 Can't source: the EMS and dispatch definitions are general, not from our content. No vendor names, no cycle counting, PCS or thermal claims.
@@ -92,7 +91,7 @@ SolarZ facts I verified on solarz.com.br and its help centre today (shown with a
 - AI that spots system-expansion sales opportunities and sends them to the CRM.
 - "+7,000 integrators" (its own figure).
 
-Structure: context (portal aggregator for integrators versus O&M and asset-management platform); six criteria as requested; neutral table; an O&M or EPC day with AMMP and Ray; "When to keep an aggregator and add AMMP"; FAQ; links to the two Brazil posts, /brazil and /compare/pv-operation.
+Structure: context (portal aggregator versus O&M and asset-management platform); your six criteria; neutral table; an O&M or EPC day with AMMP and Ray; "When to keep an aggregator and add AMMP"; FAQ.
 Where SolarZ fits well: integrators with many residential and small distributed-generation systems who want customer reports on WhatsApp, a branded app and sales tools in one place.
 
 Could not verify on SolarZ's site (table says "not stated on SolarZ's website", no negative claims): SLA or contract tracking with evidence, investor reports, IEC 61724 KPIs, data ownership and export terms, battery and hybrid coverage.
@@ -101,9 +100,9 @@ AMMP limits I will respect: WEG, Canadian Solar and BYD are not in our integrati
 Inbound links: both Brazil posts, /brazil, /compare/pv-operation, the Compare list on the blog, the "More comparisons" row, llms.txt.
 
 ## Technical details
-- Text and translations: blog-scheduled-4.ts, om-epc-compare.ts, batch5.ts, compare-heads.ts, new solarz data file, new batch16-translations.ts registered in dictionaries.ts; howTo steps and howto.test.ts updated.
-- New route compare.solarz-alternatives.tsx with pageHead() (WebPage + FAQPage), added to comparisons.ts and ammp-facts PAGES; south-africa.tsx gets faq and modified date; PAGE_UPDATED.compare and the PR post's last-updated date set to 2026-12-21.
-- Tests: compare-heads test extended to the SolarZ and South Africa heads (60/155 in three languages); a test that the SolarZ page text has no "white-label", prices or unlisted brands.
+- Texts in blog-scheduled-4.ts, om-epc-compare.ts, batch5.ts, compare-heads.ts and a new SolarZ data file; new batch16-translations.ts in dictionaries.ts; HowTo steps and howto.test.ts updated.
+- New route compare.solarz-alternatives.tsx using pageHead(), listed in comparisons.ts and ammp-facts PAGES; dates set to 2026-12-21.
+- Tests: title/description length for the SolarZ and South Africa heads in three languages; SolarZ page has no "white-label", prices or unlisted brands.
 
 ## Checks after build
-Full test suite and localized pages test; title, description, canonical, hreflang and schema on the seven changed pages in three languages; sitemap, llms.txt and llms-full.txt; phone and desktop layout.
+Full tests; title, description, canonical, hreflang and schema on the changed pages in three languages; sitemap and llms files; phone and desktop layout.
