@@ -44,12 +44,12 @@ Current state: title, H1 and intro already moved to handover and commissioning o
 |---|---|---|
 | Title en | Solar EPC software for handover and commissioning — AMMP | Monitoring software for solar EPCs and ESCOs — AMMP (51) |
 | Title es / pt | (current translations) | Software de monitoreo para EPC y ESCO solares — AMMP / Software de monitoramento para EPCs e ESCOs solares — AMMP |
-| Description en | Monitoring software for solar EPCs, from commissioning to handover and beyond… | For solar EPCs and ESCOs: commissioning checks, handover to the owner or O&M team, and the warranty and performance-guarantee period. Six criteria. (148) |
+| Description en | Monitoring software for solar EPCs, from commissioning to handover… | For solar EPCs and ESCOs: commissioning checks, handover to the owner or O&M team, and the warranty and performance-guarantee period. Six criteria. (148) |
 | H1 | Solar EPC software for handover, commissioning and client reporting. | Monitoring software for solar EPCs and ESCOs: commissioning, handover and the guarantee period. |
 
 - Intro names the three phases in its first sentence; the pointer to the asset management page and the test banning asset-management wording here both stay.
-- New criterion text for the warranty and performance-guarantee period, as a buying criterion only.
-- New section "Who sells the control layer, the EPC or a software vendor?": neutral, general answer (plant control usually arrives with the hardware, an integrator or a specialist vendor, and the EPC delivers and commissions it; monitoring is bought separately and can outlive the EPC contract). Then: AMMP monitors and reports; it doesn't control hardware.
+- Warranty and performance-guarantee period added as a buying criterion only.
+- New section "Who sells the control layer, the EPC or a software vendor?": neutral, general answer (control usually comes with the hardware, an integrator or a specialist vendor, and the EPC commissions it; monitoring is bought separately). Then: AMMP monitors and reports; it doesn't control hardware.
 - New inbound links: South Africa EPC-after-handover post, RFP checklist post, guarantee tracking post, /compare/vendor-portals, /kenya.
 
 Can't source, so left out: warranty-claim tracking as an AMMP feature, commissioning features beyond "onboards new sites with data quality checks", any named control-layer vendor. The control-layer answer is general industry wording, not from our sources. No German page for the "vergleich" query.
@@ -69,14 +69,14 @@ Can't source: the EMS and dispatch definitions are general, not from our content
 ## 5. South Africa (/south-africa)
 
 New section "PPA billing and savings reports in South Africa" plus a short FAQ with FAQ schema.
-- The problem (general framing): peak, standard and off-peak periods, Eskom versus municipal tariffs, and load-shedding hours make each kWh worth a different amount.
+- The problem (general framing): peak, standard and off-peak periods, Eskom versus municipal tariffs, and load-shedding hours.
 - How billing-grade savings are built: meter, tariff and contract data; fixed and time-of-use tariffs including demand charges; 1,000+ South African tariffs (already in ammp-facts and on the page).
 - Guarantees and exceptions: performance guarantees tracked against contract terms; grid downtime separated from plant downtime; your team decides what counts as an exception; Ray drafts claims with evidence for review.
-- Month end: monthly data freeze, estimated values flagged, reports sent on schedule with your branding.
+- Month end: data freeze, estimated values flagged, scheduled reports with your branding.
 - FAQ (3): time-of-use support; what happens to billing during grid outages; when numbers are final.
 - Links: /solutions/ppa-billing, /compare/best-ppa-billing-software, and the savings, guarantee tracking, guarantee exceptions and automated billing posts.
 
-Can't source, so written as the problem only: that AMMP handles load-shedding periods in billing automatically; automatic exception classification (our FAQ says it doesn't); invoice numbering, tax or payment features.
+Can't source, so written as the problem only: that AMMP handles load-shedding periods in billing automatically; automatic exception classification (our FAQ says it doesn't).
 
 ## 6. New page: SolarZ alternatives
 
@@ -92,12 +92,12 @@ SolarZ facts verified today on solarz.com.br and its help centre (page shows sou
 - "+7,000 integrators" (its own figure).
 
 Structure: context (portal aggregator versus O&M and asset-management platform); your six criteria; neutral table; an O&M or EPC day with AMMP and Ray; "When to keep an aggregator and add AMMP"; FAQ.
-Where SolarZ fits well: integrators with many residential and small distributed-generation systems who want customer reports on WhatsApp, a branded app and sales tools in one place.
+Where SolarZ fits well: integrators with many residential and small systems who want WhatsApp customer reports, a branded app and sales tools in one place.
 
 Could not verify on SolarZ's site (table says "not stated on SolarZ's website", no negative claims): SLA or contract tracking with evidence, investor reports, IEC 61724 KPIs, data ownership and export terms, battery and hybrid coverage.
 AMMP limits I will respect: WEG, Canadian Solar and BYD are not in our integrations list, so they are not claimed; our sources name only Meteocontrol and Power Factors for Ray on an existing stack, so "keep SolarZ and add AMMP" means SolarZ for the residential base and AMMP for contracted commercial and industrial sites, not Ray on top of SolarZ. SolarZ's site uses "white-label" and shows a price; neither word nor figure is repeated.
 
-Inbound links: both Brazil posts, /brazil, /compare/pv-operation, the Compare list on the blog, the "More comparisons" row, llms.txt.
+Inbound links: both Brazil posts, /brazil, /compare/pv-operation, the blog Compare list, llms.txt.
 
 ## Technical details
 - Texts in blog-scheduled-4.ts, om-epc-compare.ts, batch5.ts, compare-heads.ts and a new SolarZ data file; new batch16-translations.ts in dictionaries.ts; HowTo steps and howto.test.ts updated.
