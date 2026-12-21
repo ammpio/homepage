@@ -9,8 +9,7 @@ As drafted, the post is a near-duplicate. About two thirds of it repeats pages w
 | "Rank every fault by commercial impact" (intro, step 3, criterion 3) | "How to rank solar alarms by revenue risk" (the four numbers and the priority formula) | Repeat |
 | "Route alerts into the team's tools" (step 4, criterion 4) | "How to get solar and battery alerts in Microsoft Teams (and Slack)", which also covers alert rules, suppression rules and routing | Repeat |
 | "Layer AI over your alert stream" (step 3) | "How to add AI to your existing solar monitoring without replacing the platform" | Repeat |
-| "Criteria for evaluating an alert and diagnosis workflow" (multi-brand ingestion, security) | Multi-brand checklist post, /compare pages, /security | Repeat |
-| "How AMMP surfaces real faults" (product tour, MCP, Data API, pricing) | Same paragraph as in the last two posts | Repeat |
+| Evaluation criteria and "How AMMP surfaces real faults" (product tour, MCP, Data API, pricing) | Multi-brand checklist post, /compare pages, and the same paragraph in the last two posts | Repeat |
 | FAQ "How can I monitor my solar system?" and "…my solar power inverter?" | Add-AI post FAQ, /faq, /solutions/solar-monitoring | Repeat and off-topic |
 | Alarm-load benchmark, suppression and grouping, weekly rule review, "Can an AI coworker change inverter settings?" | Nowhere as a method. The Teams post mentions suppression in one bullet. | New |
 
@@ -18,10 +17,7 @@ As drafted, the post is a near-duplicate. About two thirds of it repeats pages w
 
 Publish a new post that is only about alarm noise: measure the alarm load, suppress, alert on KPIs, group, review weekly. Ranking, routing and AI each shrink to one sentence with a link to the post that owns the topic.
 
-Why not fold it into the existing alarms post (option b):
-- The search intent differs. "Rank alarms by revenue risk" answers what to fix first. This answers how to get fewer alarms in the first place.
-- The existing post is a short worked formula; five more steps would bury it.
-- We have enough sourced detail to make the new post concrete: the Alerting documentation covers suppression rules, Standard Alert thresholds, one ticket for several alerts, and CSV export.
+Why not fold it into the existing alarms post (option b): the search intent differs (what to fix first vs how to get fewer alarms); that post is a short worked formula that five more steps would bury; and the Alerting documentation gives enough sourced detail (suppression rules, Standard Alert thresholds, one ticket for several alerts, CSV export) to make a new post concrete.
 
 Condition: the repeated parts must go, or the two alarm posts compete with each other, which is the problem we just fixed on the comparison pages.
 
@@ -47,24 +43,24 @@ FAQs: "How many alarms are too many for a solar O&M team?", "Does suppressing an
 | Draft | Change | Why |
 | --- | --- | --- |
 | "…mixed hardware from Solis, Sungrow, Huawei, SMA, and GoodWe" | Kept. | All five are in ammp-facts |
-| ABB "6 alarms per operator hour", ISA-18.2 (2009) | Kept, linked to ABB's article, with ABB's own caveat that it is a simplified rule of thumb from process industries. Presented as a yardstick, since no solar-specific figure exists in our sources. | The ABB page exists and says this word for word (found by web search). The sandbox could not open abb.com itself, so I will test the link again while building and fall back to the general wording without a number if it fails. |
-| "Solar O&M teams hit that ceiling fast when…" | "A grid voltage dip or a communication dropout can raise one alert per inverter on a site." | No data for "hit that ceiling fast" |
+| ABB "6 alarms per operator hour", ISA-18.2 (2009) | Kept, linked to ABB's article, with ABB's own caveat that it is a simplified rule of thumb from process industries. | The ABB page exists and says this word for word (found by web search). The sandbox could not open abb.com itself, so I will test the link again while building and fall back to the general wording without a number if it fails. |
+| "Solar O&M teams hit that ceiling fast when…" | "A grid dip or communication dropout can raise one alert per inverter." | No data for it |
 | "The problem is not a lack of data." | "The data is there. What's missing is a filter." | "Not X, Y" rule |
-| Step 1, IEC 61724-1:2021 | Kept as a general reference, no link; moved into step 3. | As asked |
+| IEC 61724-1:2021 | Kept as a general reference in step 3, no link. | As asked |
 | Step 2: "KPI-based alerting that accounts for irradiance, site availability, and expected generation" | Kept as general practice. For AMMP: Standard Alerts cover communication failures, battery state of charge and PV generation performance, with editable Warning and Error thresholds; custom KPI alerts are set up with our team. | Alerting documentation |
 | Step 2: "Suppress transient communication drops until they persist long enough" | Kept as general practice and a question to ask a vendor. For AMMP only what the documentation says: suppression rules match on content, status level and scope (portfolio, asset groups or assets); suppressed alerts aren't deleted. | A time-delay rule isn't in our sources |
 | Step 2: "group cascading inverter faults under a single site-level event" | General practice. For AMMP: select several alerts and create one ticket for all of them; Ray groups repeat alarms. | Alerting documentation; /solutions/backup-power-monitoring |
 | Step 4: "Slack, Microsoft Teams, email, or webhooks" | "Microsoft Teams, Slack, email or a webhook", one sentence, link to the Teams post. | Documentation lists all four; Teams first |
 | "engineers do not spend twenty minutes logging into three manufacturer portals" | "so engineers don't have to open each manufacturer portal to check whether a fault is real". | No invented numbers |
-| Step 5: weekly review | Kept and expanded: count alerts by origin and by rule, count how many led to a ticket, retire or suppress rules that never did, tighten rules on repeat faults. In AMMP the alert list exports to CSV with origin, status and comments, and the Suppression Rules tab lists active and past rules. | Alerting documentation |
+| Step 5: weekly review | Kept and expanded: count alerts by origin and by rule, count how many led to a ticket, retire or suppress rules that never did, tighten rules on repeat faults. In AMMP: CSV export of alerts with origin, status and comments; the Suppression Rules tab lists active and past rules. | Alerting documentation |
 | "When comparing AMMP with single-brand portals like SolarEdge…" | One neutral sentence linked to /compare/solaredge. | Page exists; competitors neutral |
 | Criteria section (five bullets, incl. the Fronius/Victron/Growatt/Deye/Solar-Log list, ISO 27001 and "never used to train external AI models") | Cut to three short checks inside the steps: alerts on KPIs such as performance ratio and availability, one event instead of one email per device, evidence shown. | Repeats other pages. The cut claims are supported by our sources but off-topic; "loss waterfall" is an analysis in our sources, not an alert type |
-| "When evidence is incomplete, the system should state that clearly" | Kept as a general criterion only. | As asked |
+| "When evidence is incomplete, the system should state that clearly" | General criterion only. | As asked |
 | "We built AMMP for…" product tour, AMMP OS feature list, MCP server and Data API | Cut. The AMMP section says only what AMMP does about alarm noise: "KPI-based alerting with noise reduction" plus the documented alert functions, and one sentence that Ray can run on AMMP OS or on an existing stack such as Meteocontrol or Power Factors, linked to the add-AI post. | Repeats the last two posts; /pricing and ammp-facts wording |
 | "Ray checks yesterday's performance… Ray continuously scans the fleet…" | "Ray checks every site each morning, groups repeat alarms and opens tickets. He ranks open issues by operational and commercial impact." | /ray; "continuously scans" isn't supported |
 | "Diagnoses, contract checks, and reports can be requested in Slack, Teams, or AMMP OS" | "He works in Microsoft Teams, Slack and AMMP OS, and shows the evidence behind each answer." | /ray; Teams first |
 | "used on 10,000+ sites in 30+ countries… ISO 27001" | "AMMP runs on 10,000+ sites in 30+ countries, with 30+ integrations." ISO sentence cut. | Site wording; security isn't the topic |
-| SolarSaver paraphrase | Cut. The quote is about reporting and billing time, which has nothing to do with alarms. If you want it kept, it goes in word for word from /case-studies. | Off-topic; no alarm-related customer quote in our sources |
+| SolarSaver paraphrase | Cut. It is about reporting and billing time. If you want it kept, it goes in word for word from /case-studies. | Off-topic for alarms |
 | Pricing paragraph | Cut to the closing line: "Talk to our team", linked to /contact. No pricing text. | Off-topic; no figures either way |
 | FAQ 1 and 2 (monitor my solar system / inverter; 15-brand list, AMMP Edge over Modbus/SunSpec, NOC view) | Replaced by the two alarm questions above. | Repeats; off-topic. The brands, protocols and NOC view are all in our sources, so this is a scope cut |
 | FAQ 3: "Ray cannot control hardware, does not send control commands, and never changes setpoints" | "No. Ray can't send control commands to equipment or change setpoints, and he doesn't change your settings in AMMP OS. He investigates, explains and drafts; people keep every decision." | Ray data and security documentation, word for word apart from "he" |
@@ -75,7 +71,6 @@ FAQs: "How many alarms are too many for a solar O&M team?", "Does suppressing an
 - Any time-delay or "persist for N minutes" setting on AMMP alerts.
 - Automatic grouping of cascading faults into one site event by AMMP OS (only manual bulk ticketing and Ray's grouping are documented).
 - Any figure for how much alarm volume AMMP or Ray removes.
-- A solar-specific alarm-rate benchmark.
 - That Ray creates or edits suppression rules. The documentation says he doesn't change settings.
 
 ## Where the post gets linked from
