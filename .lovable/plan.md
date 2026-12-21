@@ -36,26 +36,17 @@ Condition: the repeated parts must go, or the two alarm posts compete with each 
 
 ## Structure (sentence case)
 
-1. Opening answer (2–3 sentences)
-2. Why raw device alerts drown out real faults (short, with the ABB benchmark)
-3. Step 1: Measure your alarm load
-4. Step 2: Suppress alerts nobody acts on
-5. Step 3: Alert on KPIs instead of device codes
-6. Step 4: Group related alerts into one job
-7. Step 5: Review the rules every week
-8. After the noise is gone: rank and route (two sentences, links to the ranking post and the Teams post)
-9. How AMMP handles alarm noise (short)
-10. Frequently asked questions (three)
+Opening answer; why raw device alerts drown out real faults (with the ABB benchmark); Step 1: Measure your alarm load; Step 2: Suppress alerts nobody acts on; Step 3: Alert on KPIs instead of device codes; Step 4: Group related alerts into one job; Step 5: Review the rules every week; after the noise is gone: rank and route (two sentences, links to the ranking post and the Teams post); how AMMP handles alarm noise (short); three FAQs.
 
 The five steps are headings, so the post gets HowTo schema as well as Article and FAQPage.
 
-FAQs: "How many alarms are too many for a solar O&M team?", "Does suppressing an alert delete it?", "Can an AI coworker change inverter settings when an alarm fires?". The two generic "How can I monitor my solar system / inverter?" questions are dropped (see table).
+FAQs: "How many alarms are too many for a solar O&M team?", "Does suppressing an alert delete it?", "Can an AI coworker change inverter settings when an alarm fires?".
 
 ## Claims changed or cut, and why
 
 | Draft | Change | Why |
 | --- | --- | --- |
-| "On a single residential roof, that behavior is manageable. Across… Solis, Sungrow, Huawei, SMA, and GoodWe" | Kept, brands kept. | All five are in ammp-facts |
+| "…mixed hardware from Solis, Sungrow, Huawei, SMA, and GoodWe" | Kept. | All five are in ammp-facts |
 | ABB "6 alarms per operator hour", ISA-18.2 (2009) | Kept, linked to ABB's article, with ABB's own caveat that it is a simplified rule of thumb from process industries. Presented as a yardstick, since no solar-specific figure exists in our sources. | The ABB page exists and says this word for word (found by web search). The sandbox could not open abb.com itself, so I will test the link again while building and fall back to the general wording without a number if it fails. |
 | "Solar O&M teams hit that ceiling fast when…" | "A grid voltage dip or a communication dropout can raise one alert per inverter on a site." | No data for "hit that ceiling fast" |
 | "The problem is not a lack of data." | "The data is there. What's missing is a filter." | "Not X, Y" rule |
@@ -70,13 +61,12 @@ FAQs: "How many alarms are too many for a solar O&M team?", "Does suppressing an
 | Criteria section (five bullets, incl. the Fronius/Victron/Growatt/Deye/Solar-Log list, ISO 27001 and "never used to train external AI models") | Cut to three short checks inside the steps: alerts on KPIs such as performance ratio and availability, one event instead of one email per device, evidence shown. | Repeats other pages. The cut claims are supported by our sources but off-topic; "loss waterfall" is an analysis in our sources, not an alert type |
 | "When evidence is incomplete, the system should state that clearly" | Kept as a general criterion only. | As asked |
 | "We built AMMP for…" product tour, AMMP OS feature list, MCP server and Data API | Cut. The AMMP section says only what AMMP does about alarm noise: "KPI-based alerting with noise reduction" plus the documented alert functions, and one sentence that Ray can run on AMMP OS or on an existing stack such as Meteocontrol or Power Factors, linked to the add-AI post. | Repeats the last two posts; /pricing and ammp-facts wording |
-| "AMMP Edge dataloggers for non-API equipment", "Modbus, SunSpec", "NOC view" | Cut with the generic FAQs. (All three are in our sources, but off-topic here.) | Scope |
 | "Ray checks yesterday's performance… Ray continuously scans the fleet…" | "Ray checks every site each morning, groups repeat alarms and opens tickets. He ranks open issues by operational and commercial impact." | /ray; "continuously scans" isn't supported |
 | "Diagnoses, contract checks, and reports can be requested in Slack, Teams, or AMMP OS" | "He works in Microsoft Teams, Slack and AMMP OS, and shows the evidence behind each answer." | /ray; Teams first |
 | "used on 10,000+ sites in 30+ countries… ISO 27001" | "AMMP runs on 10,000+ sites in 30+ countries, with 30+ integrations." ISO sentence cut. | Site wording; security isn't the topic |
 | SolarSaver paraphrase | Cut. The quote is about reporting and billing time, which has nothing to do with alarms. If you want it kept, it goes in word for word from /case-studies. | Off-topic; no alarm-related customer quote in our sources |
 | Pricing paragraph | Cut to the closing line: "Talk to our team", linked to /contact. No pricing text. | Off-topic; no figures either way |
-| FAQ 1 and 2 (monitor my solar system / inverter, 15-brand list) | Replaced by the two alarm questions above. All 15 brands are on /integrations, so this is a scope cut, not a fact problem. | Repeats; off-topic |
+| FAQ 1 and 2 (monitor my solar system / inverter; 15-brand list, AMMP Edge over Modbus/SunSpec, NOC view) | Replaced by the two alarm questions above. | Repeats; off-topic. The brands, protocols and NOC view are all in our sources, so this is a scope cut |
 | FAQ 3: "Ray cannot control hardware, does not send control commands, and never changes setpoints" | "No. Ray can't send control commands to equipment or change setpoints, and he doesn't change your settings in AMMP OS. He investigates, explains and drafts; people keep every decision." | Ray data and security documentation, word for word apart from "he" |
 | ➀/➁, Sources, "In this article", caption, "Put AI to work", newsletter, "Keep reading" | Removed. | As asked |
 
@@ -100,8 +90,7 @@ FAQs: "How many alarms are too many for a solar O&M team?", "Does suppressing an
 
 ## Technical details
 
-- New `src/data/blog-scheduled-15.ts` (body, FAQ, slug, title, excerpt, step headings) and `src/i18n/batch15-translations.ts` (es/pt), registered in `blog-posts.ts`, `blog-schedule.ts`, `authors.ts` and `dictionaries.ts`; es/pt slugs in `SLUG_ALIASES`, plus a case in `src/i18n/localized.test.ts`.
-- `howTo.steps` lists the five step headings exactly as shown, so `src/lib/howto.ts` builds the HowTo JSON-LD.
-- Cover: reuse the ranking post's cover (`covers.alarms`).
-- `postLink` blocks in the two existing posts; `LivePostLink` on /ray and /solutions/solar-monitoring; new link labels get es/pt entries.
-- Checks: full test run with `SSR_BASE_URL=http://localhost:8080`; the three addresses for title, hreflang, canonical and Article, FAQPage and HowTo schema; sitemap, llms.txt, llms-full.txt; the page at desktop and phone width; the ABB link.
+- New `src/data/blog-scheduled-15.ts` and `src/i18n/batch15-translations.ts` (es/pt), registered in `blog-posts.ts`, `blog-schedule.ts`, `authors.ts`, `dictionaries.ts`; es/pt slugs in `SLUG_ALIASES`; a case in `src/i18n/localized.test.ts`.
+- `howTo.steps` lists the five step headings exactly as shown. Cover: reuse `covers.alarms`.
+- `postLink` in the two existing posts; `LivePostLink` on /ray and /solutions/solar-monitoring, with es/pt labels.
+- Checks: full test run with `SSR_BASE_URL=http://localhost:8080`; title, hreflang, canonical and schema on the three addresses; sitemap, llms.txt, llms-full.txt; desktop and phone width; the ABB link.
