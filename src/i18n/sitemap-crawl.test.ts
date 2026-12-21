@@ -1,6 +1,7 @@
 // Crawls every sitemap URL without JavaScript: SSR_BASE_URL=http://localhost:8080 bunx vitest run src/i18n/sitemap-crawl.test.ts
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { RESALE_BRANDING } from "./resale-branding-pattern";
 
 const BASE = process.env["SSR_BASE_URL"];
 const ORIGIN = "https://www.ammp.io";
@@ -28,8 +29,11 @@ describe.skipIf(!BASE)("every sitemap URL", () => {
         if (redirectSources.has(path.replace(/\/$/, "") || "/")) failures.push(`${path}: listed in _redirects`);
         const res = await fetch(`${BASE}${path}`, { redirect: "manual" });
         if (res.status !== 200) { failures.push(`${path}: ${res.status}`); continue; }
-        const skips = headingSkips(await res.text());
+        const html = await res.text();
+        const skips = headingSkips(html);
         if (skips.length) failures.push(`${path}: ${skips.join(", ")}`);
+        const branding = html.match(RESALE_BRANDING)?.[0];
+        if (branding) failures.push(`${path}: resale-branding wording "${branding}"`);
       }
     }));
     expect(failures.sort()).toEqual([]);

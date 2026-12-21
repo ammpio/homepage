@@ -91,7 +91,7 @@ const panels: Record<CategoryId, ReactNode> = {
   reporting: (
     <div className="space-y-16">
       <SplitFeature eyebrow="Automated PDF reports" title="Reports your stakeholders trust" text="Schedule recurring performance reports for investors and clients — professional documents delivered on time, every time." image={pdfReportsNew} imageAlt="Automated PDF performance report prepared for investors" />
-      <SplitFeature reverse eyebrow="Stakeholder Portal" title="Give clients real-time access" text="White-label dashboards giving clients real-time access to their system data. Boost transparency and client confidence." image={financialImpactReport} imageAlt="White-label stakeholder portal showing a financial impact report" />
+      <SplitFeature reverse eyebrow="Stakeholder Portal" title="Give clients real-time access" text="Dashboards giving clients real-time access to their system data. Boost transparency and client confidence." image={financialImpactReport} imageAlt="Stakeholder portal showing a financial impact report" />
     </div>
   ),
   commercials: (

@@ -36,7 +36,7 @@ const rows = [
   { feature: "Ticketing system", ammp: true, other: "Partial" },
   { feature: "SLA tracking", ammp: true, other: false },
   { feature: "Performance guarantees", ammp: true, other: "Partial" },
-  { feature: "White-label branding", ammp: true, other: false },
+  { feature: "Client reporting", ammp: true, other: false },
   { feature: "API access", ammp: true, other: "Partial" },
 ];
 

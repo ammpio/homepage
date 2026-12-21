@@ -52,7 +52,7 @@ function Page() {
           features={[
             { icon: Leaf, title: "Environmental-impact dashboards", text: "CO2 avoided and trees saved, branded for an O&M provider and shown directly to their end customers." },
             { icon: Ticket, title: "Ticketing system integrations", text: "Alerts flowing straight into the tools field teams already use, so nothing is retyped between systems." },
-            { icon: Paintbrush, title: "White-label platform for an EMS provider", text: "A fully branded monitoring and operations portal deployed under the provider's identity, with their customers logging into their platform, not ours." },
+            { icon: Paintbrush, title: "Monitoring portal for an EMS provider", text: "A monitoring and operations portal giving the provider's customers access to their system data." },
             { icon: Map, title: "Custom map with urgent alerts", text: "A geospatial view that surfaces open, high-priority alerts across the fleet so dispatch teams see what needs attention first." },
             { icon: Home, title: "Residential inverter dashboards", text: "A custom integration for a residential inverter manufacturer that lets their end customers see production, consumption and battery status in one place." },
             { icon: Receipt, title: "Invoicing with custom tariffs", text: "A billing integration that applies bespoke tariffs and pushes line items into the customer's accounting tool, cutting monthly manual reconciliation." },

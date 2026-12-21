@@ -28,7 +28,7 @@ const rows = [
   { feature: "Standard reports", ammp: true, other: true },
   { feature: "PPA-specific reporting", ammp: true, other: "Partial" },
   { feature: "Programmable reports (API)", ammp: true, other: false },
-  { feature: "White-label reports", ammp: true, other: true },
+  { feature: "Client reports", ammp: true, other: true },
   { feature: "30+ device integrations", ammp: true, other: true },
   { feature: "Open REST API", ammp: true, other: "Partial" },
   { feature: "Generator monitoring", ammp: true, other: "Partial" },

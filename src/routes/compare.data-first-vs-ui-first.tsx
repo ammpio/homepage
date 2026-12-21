@@ -28,7 +28,7 @@ const rows = [
   { feature: "Programmable reports", ammp: true, other: false },
   { feature: "Automated delivery", ammp: true, other: "Partial" },
   { feature: "Custom templates", ammp: true, other: "Partial" },
-  { feature: "White-label exports", ammp: true, other: "Partial" },
+  { feature: "Report exports", ammp: true, other: "Partial" },
   { feature: "REST API", ammp: true, other: "Partial" },
   { feature: "Webhook notifications", ammp: true, other: false },
   { feature: "Third-party integrations", ammp: true, other: "Partial" },

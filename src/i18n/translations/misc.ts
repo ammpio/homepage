@@ -113,8 +113,8 @@ export const miscTranslations: TranslationSet = {
     "faq.reporting.q1": "What kind of reports can I generate?",
     "faq.reporting.a1": "AMMP generates automated PDF reports, financial impact reports, and performance analytics summaries. Reports can be scheduled monthly or on-demand, and cover metrics like energy yield, availability, performance ratio, and savings.",
     "faq.reporting.a1.linkText": "See reporting features",
-    "faq.reporting.q2": "Can reports be white-labeled?",
-    "faq.reporting.a2": "Yes. Reports can be customised with your company's branding, logo, and colour scheme. This is especially useful for O&M providers and asset managers who share reports with their own clients and investors.",
+    "faq.reporting.q2": "Can I share reports with my clients?",
+    "faq.reporting.a2": "Yes. O&M providers and asset managers can share reports with their clients and investors.",
 
     // FAQ Q&A — Security
     "faq.security.q1": "Is AMMP secure?",
@@ -327,8 +327,8 @@ export const miscTranslations: TranslationSet = {
     "faq.reporting.q1": "¿Qué tipo de informes puedo generar?",
     "faq.reporting.a1": "AMMP genera informes PDF automatizados, informes de impacto financiero y resúmenes de análisis de rendimiento. Los informes pueden programarse mensualmente o bajo demanda, y cubren métricas como rendimiento energético, disponibilidad, ratio de rendimiento y ahorro.",
     "faq.reporting.a1.linkText": "Ver funciones de informes",
-    "faq.reporting.q2": "¿Los informes pueden personalizarse con mi marca?",
-    "faq.reporting.a2": "Sí. Los informes pueden personalizarse con la marca, logo y esquema de colores de su empresa. Esto es especialmente útil para proveedores de O&M y gestores de activos que comparten informes con sus propios clientes e inversores.",
+    "faq.reporting.q2": "¿Puedo compartir informes con mis clientes?",
+    "faq.reporting.a2": "Sí. Los proveedores de O&M y los gestores de activos pueden compartir informes con sus clientes e inversores.",
 
     "faq.security.q1": "¿AMMP es seguro?",
     "faq.security.a1": "Sí. AMMP Technologies tiene certificación ISO/IEC 27001:2022, lo que significa que nuestro sistema de gestión de seguridad de la información cumple con estándares internacionales. Los datos se cifran en tránsito y en reposo, y seguimos políticas estrictas de control de acceso.",
@@ -532,8 +532,8 @@ export const miscTranslations: TranslationSet = {
     "faq.reporting.q1": "Que tipo de relatórios posso gerar?",
     "faq.reporting.a1": "O AMMP gera relatórios PDF automatizados, relatórios de impacto financeiro e resumos de análise de desempenho. Os relatórios podem ser agendados mensalmente ou sob demanda, e cobrem métricas como rendimento energético, disponibilidade, razão de desempenho e economia.",
     "faq.reporting.a1.linkText": "Ver recursos de relatórios",
-    "faq.reporting.q2": "Os relatórios podem ser personalizados com minha marca?",
-    "faq.reporting.a2": "Sim. Os relatórios podem ser personalizados com a marca, logo e esquema de cores da sua empresa. Isso é especialmente útil para provedores de O&M e gestores de ativos que compartilham relatórios com seus próprios clientes e investidores.",
+    "faq.reporting.q2": "Posso compartilhar relatórios com meus clientes?",
+    "faq.reporting.a2": "Sim. Provedores de O&M e gestores de ativos podem compartilhar relatórios com seus clientes e investidores.",
 
     "faq.security.q1": "O AMMP é seguro?",
     "faq.security.a1": "Sim. A AMMP Technologies possui certificação ISO/IEC 27001:2022, o que significa que nosso sistema de gestão de segurança da informação atende a padrões internacionais. Os dados são criptografados em trânsito e em repouso, e seguimos políticas rigorosas de controle de acesso.",

@@ -27,7 +27,7 @@ const rows = [
   { feature: "WhatsApp alerts", ammp: true, other: false },
   { feature: "Predictive maintenance", ammp: true, other: true },
   { feature: "Automated PDF reports", ammp: true, other: true },
-  { feature: "White-label reports", ammp: true, other: true },
+  { feature: "Client reports", ammp: true, other: true },
   { feature: "Carbon tracking", ammp: true, other: true },
   { feature: "ESG reporting", ammp: true, other: true },
   { feature: "Cloud-native platform", ammp: true, other: true },

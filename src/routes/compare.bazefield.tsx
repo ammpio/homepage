@@ -27,7 +27,7 @@ const rows = [
   { feature: "WhatsApp alerts", ammp: true, other: false },
   { feature: "Email notifications", ammp: true, other: true },
   { feature: "Automated PDF reports", ammp: true, other: true },
-  { feature: "White-label reports", ammp: true, other: true },
+  { feature: "Client reports", ammp: true, other: true },
   { feature: "Investor-ready analytics", ammp: true, other: true },
   { feature: "Self-service report builder", ammp: true, other: "Partial" },
   { feature: "REST API access", ammp: true, other: true },

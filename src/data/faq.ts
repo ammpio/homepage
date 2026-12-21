@@ -87,10 +87,10 @@ export const FAQ_GROUPS: { eyebrow: string; title: string; tone: "white" | "grey
     ],
   },
   {
-    eyebrow: "Reporting", title: "Automated, white-labeled reports", tone: "grey",
+    eyebrow: "Reporting", title: "Automated client reports", tone: "grey",
     items: [
       { q: "What kind of reports can I generate?", a: "AMMP generates automated PDF reports, financial impact reports, and performance analytics summaries. Reports can be scheduled monthly or on-demand, and cover metrics like energy yield, availability, performance ratio, and savings." },
-      { q: "Can reports be white-labeled?", a: "Yes. Reports can be customized with your company's branding, logo, and color scheme. This is especially useful for O&M providers and asset managers who share reports with their own clients and investors." },
+      { q: "Can I share reports with my clients?", a: "Yes. O&M providers and asset managers can share reports with their clients and investors." },
     ],
   },
   {

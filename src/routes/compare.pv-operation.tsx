@@ -40,7 +40,7 @@ const rows = [
   { feature: "Customizable alert rules", ammp: true, other: "Partial — not published on their site" },
   { feature: "WhatsApp alerts", ammp: true, other: "Partial — staffed operations center during daylight hours" },
   { feature: "Automated PDF reports", ammp: true, other: true },
-  { feature: "White-label reports", ammp: true, other: "Partial — not published on their site" },
+  { feature: "Client reports", ammp: true, other: "Partial — not published on their site" },
   { feature: "Time-of-use tariff support", ammp: true, other: "Partial — not published on their site" },
   { feature: "Cloud-native platform", ammp: true, other: "Partial — SCADA SaaS or local SCADA install" },
   { feature: "No hardware lock-in", ammp: true, other: "Partial — Standard and Full hardware packages" },

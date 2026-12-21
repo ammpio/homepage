@@ -37,7 +37,7 @@ const rows = [
   { feature: "Cross-vendor O&M workflows", ammp: true, other: false },
   { feature: "No hardware lock-in", ammp: true, other: false },
   { feature: "Vendor-neutral procurement", ammp: true, other: false },
-  { feature: "White-label options", ammp: true, other: false },
+  { feature: "Client reporting", ammp: true, other: false },
 ];
 
 const differentiators = [

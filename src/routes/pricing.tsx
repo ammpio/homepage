@@ -74,7 +74,7 @@ const comparisonData: Row[] = [
   { category: "Reporting", feature: "Performance analysis (PR, availability, loss waterfall)", ai: true, os: true },
   { feature: "PDF report engine and templates", ai: false, os: true },
   { feature: "Financial and savings reports", ai: false, os: true },
-  { feature: "White-label stakeholder portal", ai: false, os: true },
+  { feature: "Stakeholder portal", ai: false, os: true },
   { category: "Add-ons", feature: "MCP server", ai: "add-on", os: "add-on" },
   { feature: "Data API", ai: "add-on", os: "add-on" },
 ];

@@ -36,7 +36,7 @@ const rows = [
   { feature: "Third-party O&M support", ammp: true, other: false },
   { feature: "Works with existing systems", ammp: true, other: false },
   { feature: "No hardware lock-in", ammp: true, other: false },
-  { feature: "White-label options", ammp: true, other: false },
+  { feature: "Client reporting", ammp: true, other: false },
 ];
 
 const differentiators = [

@@ -28,8 +28,7 @@ function Page() {
     <>
       <PageHero
         eyebrow="FAQ"
-        title="Frequently asked"
-        highlight="questions."
+        title="Frequently asked questions."
         intro="Everything you need to know about AMMP OS, from platform capabilities to getting started with an AI coworker built on top of it."
         primary={{ label: "Contact us", to: "/contact" }}
         secondary={{ label: "Try demo", to: "/demo" }}

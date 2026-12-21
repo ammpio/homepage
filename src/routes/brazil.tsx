@@ -74,7 +74,7 @@ function Page() {
             { icon: BatteryCharging, title: "Solar and storage in one data model", text: "PV, batteries, meters and generators sit in the same model, so hybrid sites are monitored and reported on like any other asset." },
             { icon: Gauge, title: "No SCADA box required", text: "Hardware-agnostic ingestion from 30+ device brands through vendor APIs and existing equipment, with an edge gateway only where a site genuinely needs one." },
             { icon: BellRing, title: "Alerts center and ticketing", text: "Alerts become work: assigned, tracked and closed, with integrations into the tools your field teams already use." },
-            { icon: FileBarChart, title: "Automated reporting", text: "Scheduled, white-labeled reports for investors, offtakers and internal reviews, generated from the same data your team operates on." },
+            { icon: FileBarChart, title: "Automated reporting", text: "Scheduled reports for investors, offtakers and internal reviews, generated from the same data your team operates on." },
             { icon: Receipt, title: "Tariff and financial monitoring", text: "Tariffs, savings and billing logic modelled alongside the technical data, so commercial and technical views stay in sync." },
             { icon: Users, title: "Stakeholder portal", text: "Branded access for offtakers, financiers and end customers, without giving them your operational console." },
           ]}
