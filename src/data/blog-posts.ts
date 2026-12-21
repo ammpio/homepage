@@ -13,6 +13,7 @@ import { slaAuditBody, slaAuditFaq, covers6 } from "./blog-scheduled-6";
 import { teamsAlertsBody, teamsAlertsFaq, africaBody, africaFaq } from "./blog-scheduled-5";
 import { eaasBody, usApiBody, ukInstallersBody, saEpcBody, wheelingBody, batteriesBody, savingsBody, migrateBody, brazilEpcBody, covers11, BATTERY_STEPS, MIGRATE_STEPS } from "./blog-scheduled-11";
 import { EAAS_FAQ, US_API_FAQ, UK_INSTALLERS_FAQ, SA_EPC_FAQ, WHEELING_FAQ, BATTERY_FAQ, SAVINGS_FAQ, MIGRATE_FAQ, BRAZIL_EPC_FAQ } from "./batch9";
+import { alarmNoiseBody, ALARM_NOISE_FAQ, ALARM_NOISE_SLUG, ALARM_NOISE_TITLE, ALARM_NOISE_EXCERPT, ALARM_NOISE_HOWTO } from "./blog-scheduled-15";
 import { addAiBody, ADD_AI_FAQ, ADD_AI_SLUG, ADD_AI_TITLE, ADD_AI_EXCERPT } from "./blog-scheduled-14";
 import { prWaterfallBody, PR_WATERFALL_FAQ, PR_WATERFALL_SLUG, PR_WATERFALL_TITLE, PR_WATERFALL_EXCERPT } from "./blog-scheduled-13";
 import { slaGuideBody, SLA_GUIDE_FAQ, SLA_GUIDE_SLUG, SLA_GUIDE_TITLE, SLA_GUIDE_EXCERPT } from "./blog-scheduled-12";
@@ -120,6 +121,22 @@ const meetRayBody: BlogBlock[] = [
 ];
 
 export const blogPosts: BlogPost[] = [
+  {
+    slug: ALARM_NOISE_SLUG,
+    howTo: ALARM_NOISE_HOWTO,
+    title: ALARM_NOISE_TITLE,
+    excerpt: ALARM_NOISE_EXCERPT,
+    category: "Insights",
+    date: "2026-12-21",
+    readTime: computeReadTime(alarmNoiseBody),
+    body: alarmNoiseBody,
+    faq: ALARM_NOISE_FAQ,
+    cover: covers.alarms,
+    related: [
+      { to: "/product", title: "AMMP OS Platform", text: "Monitoring, alerting, ticketing, reporting and commercials in one place." },
+      { to: "/ray", title: "Meet Ray", text: "The AI coworker who works on top of your portfolio data." },
+    ],
+  },
   {
     slug: ADD_AI_SLUG,
     title: ADD_AI_TITLE,

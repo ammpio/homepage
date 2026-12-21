@@ -3,6 +3,7 @@ import { ArrowRight, Bell, Gauge, Layers, MessageSquare, Plug, Ticket } from "lu
 import { Band, PageHero, SectionHeading, FeatureGrid, Faq } from "@/components/site/sections";
 import { PageCta } from "@/components/site/SiteShell";
 import { pageHead } from "@/lib/page-head";
+import { LivePostLink } from "@/components/site/LivePostLink";
 
 const FAQ = [
   { q: "Which solar brands can AMMP monitor in one portal?", a: "AMMP connects 30+ integrations via cloud API or the AMMP Edge datalogger, including Huawei, SMA, SolarEdge, Sungrow, Fronius, Victron, GoodWe, Solis, Deye, Growatt, AlphaESS and SigEnergy." },
@@ -52,6 +53,7 @@ function Page() {
           <Link to="/compare/vendor-portals" className="inline-flex items-center gap-1 text-sm font-medium hover:underline">AMMP vs manufacturer portals <ArrowRight className="size-4" /></Link>
           <Link to="/compare/best-commercial-solar-monitoring-platforms" className="inline-flex items-center gap-1 text-sm font-medium hover:underline">Commercial solar monitoring platforms compared <ArrowRight className="size-4" /></Link>
           <Link to="/solutions/portfolio-benchmarking" className="inline-flex items-center gap-1 text-sm font-medium hover:underline">Benchmark KPIs across sites and brands <ArrowRight className="size-4" /></Link>
+          <LivePostLink slug="reduce-solar-monitoring-alarm-noise" label="How to cut alarm noise in solar monitoring" />
         </div>
       </Band>
       <Band tone="grey">

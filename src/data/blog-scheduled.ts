@@ -33,6 +33,7 @@ export const checklistBody: BlogBlock[] = [
 export const alarmsBody: BlogBlock[] = [
   { type: "paragraph", text: "A portfolio of 200 renewable energy sites can produce hundreds of alarms on a bad day. Most O&M teams work through them in one of two ways: oldest first, or by the severity label the inverter vendor attached. Both are cheap to run. Both send crews to the wrong fault surprisingly often." },
   { type: "paragraph", text: "The reason is simple. A vendor's \"critical\" label describes the device, while your losses depend on the site: how much energy is at risk, what that energy is worth, and what the contract says happens if availability drops. Ranking by those three things takes a little more data and saves a lot more money." },
+  { type: "postLink", label: "Too many alarms to rank? Read: how to cut alarm noise in solar monitoring", slug: "reduce-solar-monitoring-alarm-noise" },
   { type: "heading", text: "The four numbers behind every alarm" },
   { type: "rich", parts: [{ b: "Energy at risk." }, " How many kWh will this fault cost per day if nobody acts? Estimate it from the share of the plant affected, its capacity, and the irradiance forecast. A tripped inverter on a 1 MWp rooftop in summer loses far more than a single failed string in winter."] },
   { type: "rich", parts: [{ b: "Value per kWh." }, " What is that energy worth at this site? Use the PPA rate or the tariff the customer avoids, including time-of-use windows. A kWh lost at 17:00 on a peak tariff can be worth several times a kWh lost at noon."] },

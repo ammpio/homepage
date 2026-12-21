@@ -16,6 +16,7 @@ export const teamsAlertsBody: BlogBlock[] = [
     "Suppression rules hide alerts you don't need to act on, such as expected alerts during planned maintenance or noisy, low-value vendor alerts. They can cover the whole portfolio or specific assets or asset groups.",
     "Suppressed alerts aren't deleted; they're only filtered out of the Active Alerts view.",
   ] },
+  { type: "postLink", label: "How to cut alarm noise in solar monitoring", slug: "reduce-solar-monitoring-alarm-noise" },
   { type: "heading", text: "Step 2: Choose where alerts go" },
   { type: "paragraph", text: "AMMP can route alert notifications to Microsoft Teams, Slack, email or webhooks. Each notification shows the alert name, its state, the site, the parameter and its value, and the date and time. A red marker means the alert has just been triggered; a green one means the condition has cleared." },
   { type: "list", items: [

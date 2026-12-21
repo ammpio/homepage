@@ -81,6 +81,12 @@ describe("translated slugs", () => {
     expect(localizePath("/blog/brazil-solar-epc-om-monitoring-platforms", "pt")).toBe("/pt/blog/plataformas-monitoramento-solar-epc-om-brasil");
     expect(splitLocale("/es/blog/plataformas-monitoreo-solar-epc-om-brasil")).toEqual({ lang: "es", path: "/blog/brazil-solar-epc-om-monitoring-platforms" });
   });
+  it("maps the alarm-noise post to its Portuguese and Spanish slugs and back", () => {
+    expect(localizePath("/blog/reduce-solar-monitoring-alarm-noise", "pt")).toBe("/pt/blog/reduzir-ruido-alarmes-monitoramento-solar");
+    expect(localizePath("/blog/reduce-solar-monitoring-alarm-noise", "es")).toBe("/es/blog/reducir-ruido-alarmas-monitoreo-solar");
+    expect(splitLocale("/pt/blog/reduzir-ruido-alarmes-monitoramento-solar")).toEqual({ lang: "pt", path: "/blog/reduce-solar-monitoring-alarm-noise" });
+    expect(splitLocale("/es/blog/reducir-ruido-alarmas-monitoreo-solar")).toEqual({ lang: "es", path: "/blog/reduce-solar-monitoring-alarm-noise" });
+  });
   it("maps the adding-AI post to its Portuguese and Spanish slugs and back", () => {
     expect(localizePath("/blog/add-ai-to-existing-solar-monitoring-without-replacing-platform", "pt")).toBe("/pt/blog/como-adicionar-ia-monitoramento-solar-existente-sem-trocar-plataforma");
     expect(localizePath("/blog/add-ai-to-existing-solar-monitoring-without-replacing-platform", "es")).toBe("/es/blog/como-anadir-ia-monitoreo-solar-existente-sin-cambiar-plataforma");

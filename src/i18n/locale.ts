@@ -21,6 +21,10 @@ const SLUG_ALIASES: Record<string, Partial<Record<Exclude<Language, "en">, strin
     es: "/blog/plataformas-monitoreo-solar-epc-om-brasil",
     pt: "/blog/plataformas-monitoramento-solar-epc-om-brasil",
   },
+  "/blog/reduce-solar-monitoring-alarm-noise": {
+    es: "/blog/reducir-ruido-alarmas-monitoreo-solar",
+    pt: "/blog/reduzir-ruido-alarmes-monitoramento-solar",
+  },
   "/blog/add-ai-to-existing-solar-monitoring-without-replacing-platform": {
     es: "/blog/como-anadir-ia-monitoreo-solar-existente-sin-cambiar-plataforma",
     pt: "/blog/como-adicionar-ia-monitoramento-solar-existente-sem-trocar-plataforma",
