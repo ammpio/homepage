@@ -1,4 +1,5 @@
 // Blog bylines and real "last updated" dates. One source for visible text and JSON-LD.
+import type { Language } from "@/i18n/translations";
 export type Author = { id: string; name: string; jobTitle: string; url: string; bio: string };
 
 export const AUTHORS: Record<"andreas" | "svet", Author> = {
@@ -82,6 +83,8 @@ export const POST_UPDATED: Record<string, string> = {
 
 export const PAGE_UPDATED = { product: "2026-10-22", pricing: "2026-10-22", faq: "2026-12-07", compare: "2026-12-16", guides: "2026-12-21", southAfrica: "2026-12-21", solarz: "2026-12-21" } as const;
 
-export function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const DATE_LOCALE: Record<Language, string> = { en: "en-GB", es: "es-ES", pt: "pt-BR" };
+
+export function formatDate(iso: string, language: Language = "en") {
+  return new Date(iso).toLocaleDateString(DATE_LOCALE[language], { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 }

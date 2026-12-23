@@ -1,0 +1,80 @@
+// No-JavaScript checks for every localized post: SSR_BASE_URL=http://localhost:8080 bunx vitest run src/i18n/blog-inline-ssr.test.ts
+import { beforeAll, describe, expect, it } from "vitest";
+import { publishedPosts, type BlogInline, type BlogPost } from "@/data/blog-posts";
+import { formatDate, POST_UPDATED } from "@/data/authors";
+import { isLocalizedBlogSlug } from "./available";
+import { localizePath } from "./locale";
+import { loadDictionaries, lookup } from "./translate";
+
+const BASE = process.env["SSR_BASE_URL"];
+const posts = publishedPosts().filter((post) => isLocalizedBlogSlug(post.slug));
+
+function plainListAndTableStrings(post: BlogPost): string[] {
+  const values: BlogInline[] = [];
+  for (const block of post.body) {
+    if (block.type === "list") values.push(...block.items);
+    if (block.type === "table") values.push(...block.headers, ...block.rows.flat());
+  }
+  return [...new Set(values.filter((value): value is string => typeof value === "string" && value.trim().length > 0))];
+}
+
+const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: "\u00a0" };
+function elementText(html: string): string {
+  return html
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/<[^>]+>/g, "")
+    .replace(/&(#x[\da-f]+|#\d+|amp|lt|gt|quot|apos|nbsp);/gi, (entity, code: string) => {
+      if (code.startsWith("#x")) return String.fromCodePoint(Number.parseInt(code.slice(2), 16));
+      if (code.startsWith("#")) return String.fromCodePoint(Number.parseInt(code.slice(1), 10));
+      return ENTITIES[code.toLowerCase()] ?? entity;
+    })
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function listAndTableCellText(html: string): string[] {
+  const withoutScripts = html.replace(/<script[\s\S]*?<\/script>/g, "");
+  return [...withoutScripts.matchAll(/<(?:li|th|td)\b[^>]*>([\s\S]*?)<\/(?:li|th|td)>/g)].map((match) => elementText(match[1]!));
+}
+
+function expectTime(html: string, iso: string, visible: string) {
+  const escaped = visible.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  expect(html).toMatch(new RegExp(`<time\\b[^>]*dateTime="${iso}"[^>]*>${escaped}</time>`));
+}
+
+async function get(path: string) {
+  const response = await fetch(`${BASE}${path}`, { headers: { "user-agent": "ssr-test" } });
+  return { status: response.status, html: await response.text() };
+}
+
+beforeAll(() => loadDictionaries());
+
+describe.skipIf(!BASE)("localized blog list, table and byline SSR", () => {
+  for (const post of posts) {
+    for (const lang of ["es", "pt"] as const) {
+      it(`${localizePath(`/blog/${post.slug}`, lang)} translates every plain list item and table cell with a distinct dictionary entry`, async () => {
+        const { status, html } = await get(localizePath(`/blog/${post.slug}`, lang));
+        expect(status).toBe(200);
+        const rendered = listAndTableCellText(html);
+        const english: string[] = [];
+        const missingTranslation: string[] = [];
+        for (const source of plainListAndTableStrings(post)) {
+          const translated = lookup(lang, source);
+          if (translated === undefined || translated === source) continue;
+          if (rendered.includes(elementText(source))) english.push(source);
+          if (!rendered.includes(elementText(translated))) missingTranslation.push(source);
+        }
+        expect(english, "English source strings left in rendered list items or table cells").toEqual([]);
+        expect(missingTranslation, "Translated list items or table cells absent from the server HTML").toEqual([]);
+
+        const updated = POST_UPDATED[post.slug];
+        if (updated && updated !== post.date) {
+          expect(html).not.toContain("Last updated <time");
+          expect(html).toContain(`>${lookup(lang, "Last updated")}</span>`);
+          expectTime(html, updated, formatDate(updated, lang));
+        }
+        if (!post.displayDate) expectTime(html, post.date, formatDate(post.date, lang));
+      }, 120_000);
+    }
+  }
+});

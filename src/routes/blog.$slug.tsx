@@ -3,11 +3,13 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Band, Prose } from "@/components/site/sections";
 import { PageCta } from "@/components/site/SiteShell";
 import { HeroVideo } from "@/components/site/RaySections";
-import { publishedPosts, getBlogPost, type BlogBlock, type BlogInline, type RichPart } from "@/data/blog-posts";
+import { publishedPosts, getBlogPost, type BlogBlock, type RichPart } from "@/data/blog-posts";
 import { postAuthor, POST_UPDATED, formatDate } from "@/data/authors";
 import { faqPageJsonLd } from "@/data/faq";
 import { howToJsonLd } from "@/lib/howto";
 import { isLocalizedBlogSlug } from "@/i18n/available";
+import { useLanguage } from "@/i18n/LanguageContext";
+import { translateText } from "@/i18n/translate";
 import rayAvatar from "@/assets/ray-avatar.webp";
 import rayPoster from "@/assets/ray-video-poster.jpg";
 
@@ -102,10 +104,6 @@ function RichInline({ parts }: { parts: RichPart[] }) {
   })}</>;
 }
 
-function Inline({ value }: { value: BlogInline }) {
-  return typeof value === "string" ? value : <RichInline parts={value} />;
-}
-
 function Rich({ parts }: { parts: RichPart[] }) {
   return <p><RichInline parts={parts} /></p>;
 }
@@ -127,11 +125,12 @@ function ArticleNotFound() {
 
 function ArticlePage() {
   const { slug } = Route.useParams();
+  const { language } = useLanguage();
   const post = getBlogPost(slug);
   if (!post) return <ArticleNotFound />;
 
   const more = publishedPosts().filter((p) => p.slug !== post.slug).slice(0, 3);
-  const date = post.displayDate ?? formatDate(post.date);
+  const date = post.displayDate ?? formatDate(post.date, language);
   const author = postAuthor(post.slug);
   const updated = POST_UPDATED[post.slug];
   const hasCta = post.body.some((b) => b.type === "cta");
@@ -151,7 +150,7 @@ function ArticlePage() {
           </p>
           <p className="mt-1 text-sm text-muted-foreground">
             Published <time dateTime={post.date}>{date}</time>
-            {updated && updated !== post.date && <> · Last updated <time dateTime={updated}>{formatDate(updated)}</time></>}
+            {updated && updated !== post.date && <> · <span>Last updated</span> <time dateTime={updated}>{formatDate(updated, language)}</time></>}
           </p>
           {post.cover && <img src={post.cover.src} alt={post.cover.alt} width={1600} height={900} className="mt-10 aspect-video w-full rounded-2xl border border-border/60 object-cover" />}
         </div>
@@ -163,20 +162,20 @@ function ArticlePage() {
             if (block.type === "heading") return <h2 key={i}>{block.text}</h2>;
             if (block.type === "subheading") return <h3 key={i}>{block.text}</h3>;
             if (block.type === "rich") return <Rich key={i} parts={block.parts} />;
-            if (block.type === "list" && block.ordered) return <ol key={i} className="space-y-2 [&_li]:!list-decimal">{block.items.map((item, j) => <li key={j}><Inline value={item} /></li>)}</ol>;
-            if (block.type === "list") return <ul key={i} className="space-y-2">{block.items.map((item, j) => <li key={j}><Inline value={item} /></li>)}</ul>;
+            if (block.type === "list" && block.ordered) return <ol key={i} className="space-y-2 [&_li]:!list-decimal">{block.items.map((item, j) => <li key={j}>{typeof item === "string" ? translateText(language, item) : <RichInline parts={item} />}</li>)}</ol>;
+            if (block.type === "list") return <ul key={i} className="space-y-2">{block.items.map((item, j) => <li key={j}>{typeof item === "string" ? translateText(language, item) : <RichInline parts={item} />}</li>)}</ul>;
             if (block.type === "table") return (
               <div key={i} className="not-prose overflow-x-auto rounded-xl border border-border bg-card">
                 <table className="w-full min-w-[40rem] border-collapse text-left text-sm leading-6">
                   <thead>
-                    <tr>{block.headers.map((h) => <th key={h} scope="col" className="border-b border-border px-4 py-3 font-medium text-foreground">{h}</th>)}</tr>
+                    <tr>{block.headers.map((h) => <th key={h} scope="col" className="border-b border-border px-4 py-3 font-medium text-foreground">{translateText(language, h)}</th>)}</tr>
                   </thead>
                   <tbody>
                     {block.rows.map((row, r) => (
                       <tr key={r} className="border-b border-border/60 align-top last:border-b-0">
                         {row.map((cell, c) => c === 0
-                          ? <th key={c} scope="row" className="px-4 py-3 font-medium text-foreground"><Inline value={cell} /></th>
-                          : <td key={c} className="px-4 py-3"><Inline value={cell} /></td>)}
+                          ? <th key={c} scope="row" className="px-4 py-3 font-medium text-foreground">{typeof cell === "string" ? translateText(language, cell) : <RichInline parts={cell} />}</th>
+                          : <td key={c} className="px-4 py-3">{typeof cell === "string" ? translateText(language, cell) : <RichInline parts={cell} />}</td>)}
                       </tr>
                     ))}
                   </tbody>
