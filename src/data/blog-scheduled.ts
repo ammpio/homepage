@@ -1,4 +1,5 @@
 import type { BlogBlock } from "./blog-posts";
+import type { FaqItem } from "./faq";
 import multibrandCover from "@/assets/blog-multibrand-cover.jpg.asset.json";
 import alarmsCover from "@/assets/blog-alarms-cover.jpg.asset.json";
 import reportsCover from "@/assets/blog-reports-cover.jpg.asset.json";
@@ -31,30 +32,70 @@ export const checklistBody: BlogBlock[] = [
 ];
 
 export const alarmsBody: BlogBlock[] = [
+  { type: "paragraph", text: "To prioritise solar faults across a portfolio, estimate the energy each fault loses per day, multiply it by what that energy is worth at that site, add any contract penalty at risk, and divide by the time it takes to fix. Work from the top of that list. Vendor severity labels and arrival order leave out the money." },
   { type: "paragraph", text: "A portfolio of 200 renewable energy sites can produce hundreds of alarms on a bad day. Most O&M teams work through them in one of two ways: oldest first, or by the severity label the inverter vendor attached. Both are cheap to run. Both send crews to the wrong fault surprisingly often." },
-  { type: "paragraph", text: "The reason is simple. A vendor's \"critical\" label describes the device, while your losses depend on the site: how much energy is at risk, what that energy is worth, and what the contract says happens if availability drops. Ranking by those three things takes a little more data and saves a lot more money." },
+  { type: "paragraph", text: "A vendor's \"critical\" label describes the device. Your losses depend on the site: how much energy is at risk, what it's worth, and what the contract says happens if availability drops." },
   { type: "postLink", label: "Too many alarms to rank? Read: how to cut alarm noise in solar monitoring", slug: "reduce-solar-monitoring-alarm-noise" },
-  { type: "heading", text: "The four numbers behind every alarm" },
-  { type: "rich", parts: [{ b: "Energy at risk." }, " How many kWh will this fault cost per day if nobody acts? Estimate it from the share of the plant affected, its capacity, and the irradiance forecast. A tripped inverter on a 1 MWp rooftop in summer loses far more than a single failed string in winter."] },
-  { type: "rich", parts: [{ b: "Value per kWh." }, " What is that energy worth at this site? Use the PPA rate or the tariff the customer avoids, including time-of-use windows. A kWh lost at 17:00 on a peak tariff can be worth several times a kWh lost at noon."] },
-  { type: "rich", parts: [{ b: "Contract exposure." }, " Does this fault push the site toward an availability or performance guarantee? Many renewable energy PPAs carry guaranteed availability with liquidated damages below it. A fault that crosses that line costs the lost energy plus the penalty."] },
-  { type: "rich", parts: [{ b: "Time to fix." }, " A remote reset takes minutes. A truck roll to a remote site takes a day and a technician. Quick fixes with real value deserve to move up the list."] },
-  { type: "heading", text: "Putting it together" },
-  { type: "paragraph", text: "The ranking itself is basic arithmetic:" },
+  { type: "heading", text: "Why a ranked list pays off" },
+  { type: "rich", parts: ["Downtime isn't spread evenly. NREL studied 1,128 US solar systems and found a median availability of 99% after the first six months. The weakest tenth sat at 95% or below (", { a: "NREL, 2024", href: "https://www.osti.gov/biblio/2318550" }, "). A small group of sites carries much of the loss, so the order in which you visit them matters."] },
+  { type: "heading", text: "The four numbers behind every fault" },
+  { type: "list", items: [
+    [{ b: "Energy at risk." }, " How many kWh will this fault cost per day if nobody acts? Estimate it from the share of the plant affected, its capacity, and the irradiance forecast."],
+    [{ b: "Value per kWh." }, " Use the PPA rate or the tariff the customer avoids, including time-of-use windows. A kWh lost at 17:00 on a peak tariff can be worth several times a kWh lost at noon."],
+    [{ b: "Contract exposure." }, " Does this fault push the site toward an availability or performance guarantee? A fault that crosses that line costs the lost energy plus the penalty."],
+    [{ b: "Time to fix." }, " A remote reset takes minutes. A truck roll to a remote site takes a day and a technician."],
+  ] },
   { type: "rich", parts: [{ b: "Priority = (kWh at risk per day × value per kWh + contract penalty at risk) ÷ time to fix" }] },
-  { type: "paragraph", text: "Take two alarms that land on the same morning. The first is a string fault on a 2 MWp rooftop with a 98% availability guarantee, already at 98.4% for the month. The second is a dead weather sensor flagged critical by the vendor. The sensor alarm looks worse in the queue; the string fault is the one losing money and edging toward a penalty, so it goes first. The sensor can wait for the next planned visit." },
-  { type: "paragraph", text: "You can run this in a spreadsheet for a dozen sites. Past that, keeping tariffs, contract terms and forecasts current for every site by hand stops being realistic, and the ranking quietly drifts back to oldest first." },
+  { type: "heading", text: "Worked example: the derating beats the shutdown" },
+  { type: "paragraph", text: "These are made-up round numbers, for illustration only. Both sites expect 4 kWh per kWp today, neither is close to a penalty, and both faults need a one-day visit." },
+  { type: "table", headers: ["", "Fault A", "Fault B"], rows: [
+    ["Site", "2 MWp commercial plant", "200 kWp rooftop"],
+    ["Fault", "Output 15% below expected", "One of four equal inverters is off"],
+    ["Vendor label", "Warning", "Critical"],
+    ["Expected energy per day", "8,000 kWh", "800 kWh"],
+    ["Energy lost per day", "1,200 kWh", "200 kWh"],
+    ["Value per kWh", "€0.10", "€0.15"],
+    [[{ b: "Lost per day" }], [{ b: "€120" }], [{ b: "€30" }]],
+  ] },
+  { type: "paragraph", text: "Fault B looks worse in the alarm queue. Fault A costs four times as much, so the crew goes there first. If B turns out to need only a 15-minute remote reset, do that before anyone leaves the office; the division by time to fix gives you the same answer." },
+  { type: "heading", text: "Six steps from alarm to repair" },
+  { type: "list", ordered: true, items: [
+    [{ b: "Filter the noise." }, " Take out short communication drops and expected alerts during planned maintenance."],
+    [{ b: "Group by cause." }, " A grid outage trips every inverter on a site. That's one fault with one owner."],
+    [{ b: "Measure the energy gap." }, " Compare actual output with what irradiance says the site should make. A ", { a: "loss waterfall", href: "/blog/why-is-solar-performance-ratio-dropping-loss-waterfall" }, " separates equipment faults from curtailment and soiling."],
+    [{ b: "Put a price on it." }, " Apply the site's PPA rate or tariff, then add any penalty the fault could trigger."],
+    [{ b: "Check remotely, then dispatch." }, " Send the evidence with the ticket: which device, since when, how much energy is at stake and what was already tried."],
+    [{ b: "Verify the recovery." }, " Close the ticket once output is back at its expected level over a full sunny day."],
+  ] },
+  { type: "heading", text: "Four habits that hide expensive losses" },
+  { type: "list", items: [
+    [{ b: "Sorting by vendor severity." }, " Each brand defines \"critical\" its own way, so the labels can't be compared across a mixed fleet."],
+    [{ b: "Working by region or alphabet." }, " It feels tidy, and a high-value outage waits its turn. Set the route by value first, then add smaller jobs the crew will drive past."],
+    [{ b: "Treating a cleared alarm as a fixed fault." }, " Inverters can restart by themselves after a trip. If the same code returns every afternoon, the cause is still there."],
+    [{ b: "Keeping it all in a spreadsheet." }, " That works for a dozen sites. Past that, tariffs, contract terms and forecasts go out of date, and the ranking drifts back to oldest first."],
+  ] },
   { type: "heading", text: "Where AI helps" },
-  { type: "paragraph", text: "This is a good job for software, because the work is repetitive and the inputs already exist in your monitoring, contract and tariff data. An AI agent can check yesterday's performance across every site before the team logs on, estimate energy and money at risk for each fault, and hand the team a ranked list with the evidence attached." },
+  { type: "paragraph", text: "The work is repetitive, and the inputs already sit in your monitoring, contract and tariff data. An AI agent can check yesterday's performance across every site before the team logs on, estimate the energy and money at risk, and hand over a ranked list with the evidence attached." },
   { type: "paragraph", text: "Three rules keep it trustworthy:" },
   { type: "list", items: [
     "Every number in the ranking links to the data behind it, so anyone can check it.",
     "The agent proposes; your team decides what gets fixed and when.",
-    "When data is missing or a contract term is unclear, the agent says so instead of guessing.",
+    "When data is missing or a contract term is unclear, the agent says so.",
   ] },
-  { type: "rich", parts: ["That's the job we built Ray, AMMP's AI coworker, to do. Ray checks every site each morning, ranks issues by operational and commercial impact, opens tickets with the evidence, and works in Microsoft Teams, Slack or AMMP OS. Ray can run on AMMP OS or on top of the monitoring stack you already use. More at ", { a: "www.ammp.io/ray", href: "/ray" }, "."] },
+  { type: "rich", parts: ["That's the job we built ", { a: "Ray", href: "/ray" }, ", AMMP's AI coworker, to do. He checks every site each morning, ranks issues by operational and commercial impact, opens tickets with the evidence, and works in Microsoft Teams, Slack or AMMP OS. He doesn't control hardware. Ray can run on AMMP OS or on top of an existing monitoring stack such as Meteocontrol or Power Factors."] },
   { type: "rich", parts: ["Choosing a tool for this? See ", { a: "solar O&M software compared", href: "/compare/best-solar-om-platforms" }, "."] },
   closing,
+];
+
+export const alarmsHowTo = {
+  name: "How to rank solar faults by lost revenue",
+  steps: ["Filter the noise.", "Group by cause.", "Measure the energy gap.", "Put a price on it.", "Check remotely, then dispatch.", "Verify the recovery."],
+};
+
+export const alarmsFaq: FaqItem[] = [
+  { q: "How do you calculate the revenue lost to a solar fault?", a: "Multiply the energy lost per day by the site's PPA rate or avoided tariff. A site that expects 8,000 kWh a day and runs 15% low loses 1,200 kWh. At €0.10 per kWh, that's €120 a day." },
+  { q: "Should a critical inverter alarm always come first?", a: "No, with one exception: anything that could be a safety risk goes to the front whatever it costs. For everything else, a warning on a large site can cost more per day than a critical alarm on a small one." },
+  { q: "When is a spreadsheet enough?", a: "For about a dozen sites with stable tariffs. Beyond that, keeping tariffs, contract terms and forecasts current by hand stops being realistic." },
 ];
 
 export const reportsBody: BlogBlock[] = [

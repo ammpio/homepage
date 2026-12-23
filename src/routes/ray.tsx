@@ -67,7 +67,7 @@ function Page() {
             <p className="text-base font-semibold sm:text-lg">Priority = (energy at risk × value per kWh + contract penalty) ÷ time to fix</p>
           </div>
           <p className="mt-4 text-base text-muted-foreground">A small fault on a site with a strict availability guarantee can outrank a bigger one that is quick to fix. You see the reasoning behind every ranking, and people keep the decision.</p>
-          <LivePostLink slug="rank-solar-alarms-by-revenue-risk" label="How to rank solar alarms by revenue risk" className="mt-6" />
+          <LivePostLink slug="rank-solar-alarms-by-revenue-risk" label="How to rank solar faults and alarms by lost revenue" className="mt-6" />
           <div><LivePostLink slug="reduce-solar-monitoring-alarm-noise" label="How to cut alarm noise in solar monitoring" className="mt-3" /></div>
         </div>
       </Band>

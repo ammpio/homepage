@@ -5,6 +5,7 @@ import { availableLanguages } from "@/i18n/available";
 import { HTML_LANG, localizePath } from "@/i18n/locale";
 import type { Language } from "@/i18n/translations";
 import { publishedPosts } from "@/data/blog-posts";
+import { POST_UPDATED } from "@/data/authors";
 
 const BASE_URL = "https://www.ammp.io";
 
@@ -20,7 +21,10 @@ export const Route = createFileRoute("/sitemap.xml")({
           for (const post of publishedPosts()) {
             const location = router.buildLocation({ to: "/blog/$slug", params: { slug: post.slug }, search: () => ({}), hash: "" });
             const path = sitemapPathForLocation(router, location, routeId);
-            if (path) entries.push({ path });
+            if (path) entries.push({
+              path,
+              ...(post.slug === "rank-solar-alarms-by-revenue-risk" ? { lastmod: POST_UPDATED[post.slug] ?? post.date } : {}),
+            });
           }
         }
         const docsRouteId = "/product_/documentation/$slug";

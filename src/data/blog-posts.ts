@@ -1,5 +1,5 @@
 import { multiBrandGuideBody } from "./blog-guide-multibrand";
-import { checklistBody, alarmsBody, reportsBody, covers } from "./blog-scheduled";
+import { checklistBody, alarmsBody, alarmsHowTo, alarmsFaq, reportsBody, covers } from "./blog-scheduled";
 import { billingBody, guaranteesBody, toolsBody, covers2 } from "./blog-scheduled-2";
 import { loadSheddingBody, covers3 } from "./blog-scheduled-3";
 import { underperfBody, underperfFaq, prBody, prFaq, inverterBody, inverterFaq, aiBody, aiFaq, covers4 } from "./blog-scheduled-4";
@@ -22,14 +22,16 @@ export type BlogCategory = "Customers" | "Product" | "Insights" | "Press" | "Awa
 
 export type ChatLine = { from: "ray" | "user"; name: string; text: string; sources?: string[] };
 
+export type BlogInline = string | RichPart[];
+
 export type BlogBlock =
   | { type: "heading"; text: string }
   /** H3 inside a section. */
   | { type: "subheading"; text: string }
   | { type: "paragraph"; text: string }
   /** `ordered` renders a numbered list. */
-  | { type: "list"; items: string[]; ordered?: boolean }
-  | { type: "table"; headers: string[]; rows: string[][] }
+  | { type: "list"; items: BlogInline[]; ordered?: boolean }
+  | { type: "table"; headers: string[]; rows: BlogInline[][] }
   | { type: "quote"; text: string; author?: string }
   | { type: "video" }
   | { type: "chat"; channel: string; caption?: string; lines: ChatLine[] }
@@ -39,6 +41,14 @@ export type BlogBlock =
 
 /** Inline text run: plain, bold, or link (internal path or mailto). */
 export type RichPart = string | { b: string } | { a: string; href: string };
+
+export function richPartsText(parts: RichPart[]): string {
+  return parts.map((p) => (typeof p === "string" ? p : "b" in p ? p.b : p.a)).join("");
+}
+
+function inlineText(value: BlogInline): string {
+  return typeof value === "string" ? value : richPartsText(value);
+}
 
 export type BlogPost = {
   slug: string;
@@ -71,8 +81,8 @@ export function computeReadTime(body: BlogBlock[]): string {
   const text = body
     .map((b) => {
       if (b.type === "heading" || b.type === "subheading" || b.type === "paragraph" || b.type === "quote") return b.text;
-      if (b.type === "list") return b.items.join(" ");
-      if (b.type === "table") return [b.headers, ...b.rows].flat().join(" ");
+      if (b.type === "list") return b.items.map(inlineText).join(" ");
+      if (b.type === "table") return [...b.headers, ...b.rows.flat().map(inlineText)].join(" ");
       if (b.type === "rich") return b.parts.map((p) => (typeof p === "string" ? p : "b" in p ? p.b : p.a)).join("");
       if (b.type === "chat") return b.lines.map((l) => l.text).join(" ");
       return "";
@@ -660,8 +670,10 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "rank-solar-alarms-by-revenue-risk",
-    title: "How to rank solar alarms by revenue risk",
-    excerpt: "A simple method for O&M and asset teams, and where AI takes over the daily work.",
+    title: "How to rank solar faults and alarms by lost revenue",
+    excerpt: "A formula, a worked example and six steps for O&M and asset teams, and where AI takes over the daily work.",
+    howTo: alarmsHowTo,
+    faq: alarmsFaq,
     category: "Insights",
     date: "2026-10-28",
     publishAt: "2026-10-28T00:00:00Z",

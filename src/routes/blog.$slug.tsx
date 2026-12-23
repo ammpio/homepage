@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Band, Prose } from "@/components/site/sections";
 import { PageCta } from "@/components/site/SiteShell";
 import { HeroVideo } from "@/components/site/RaySections";
-import { publishedPosts, getBlogPost, type BlogBlock, type RichPart } from "@/data/blog-posts";
+import { publishedPosts, getBlogPost, type BlogBlock, type BlogInline, type RichPart } from "@/data/blog-posts";
 import { postAuthor, POST_UPDATED, formatDate } from "@/data/authors";
 import { faqPageJsonLd } from "@/data/faq";
 import { howToJsonLd } from "@/lib/howto";
@@ -93,17 +93,21 @@ function ChatSnippet({ block }: { block: Extract<BlogBlock, { type: "chat" }> })
   );
 }
 
+function RichInline({ parts }: { parts: RichPart[] }) {
+  return <>{parts.map((p, i) => {
+    if (typeof p === "string") return <span key={i}>{p}</span>;
+    if ("b" in p) return <strong key={i}>{p.b}</strong>;
+    if (p.href.startsWith("/")) return <Link key={i} to={p.href as "/ray"}>{p.a}</Link>;
+    return <a key={i} href={p.href}>{p.a}</a>;
+  })}</>;
+}
+
+function Inline({ value }: { value: BlogInline }) {
+  return typeof value === "string" ? value : <RichInline parts={value} />;
+}
+
 function Rich({ parts }: { parts: RichPart[] }) {
-  return (
-    <p>
-      {parts.map((p, i) => {
-        if (typeof p === "string") return <span key={i}>{p}</span>;
-        if ("b" in p) return <strong key={i}>{p.b}</strong>;
-        if (p.href.startsWith("/")) return <Link key={i} to={p.href as "/ray"}>{p.a}</Link>;
-        return <a key={i} href={p.href}>{p.a}</a>;
-      })}
-    </p>
-  );
+  return <p><RichInline parts={parts} /></p>;
 }
 
 function ArticleNotFound() {
@@ -159,8 +163,8 @@ function ArticlePage() {
             if (block.type === "heading") return <h2 key={i}>{block.text}</h2>;
             if (block.type === "subheading") return <h3 key={i}>{block.text}</h3>;
             if (block.type === "rich") return <Rich key={i} parts={block.parts} />;
-            if (block.type === "list" && block.ordered) return <ol key={i} className="space-y-2 [&_li]:!list-decimal">{block.items.map((item) => <li key={item}>{item}</li>)}</ol>;
-            if (block.type === "list") return <ul key={i} className="space-y-2">{block.items.map((item) => <li key={item}>{item}</li>)}</ul>;
+            if (block.type === "list" && block.ordered) return <ol key={i} className="space-y-2 [&_li]:!list-decimal">{block.items.map((item, j) => <li key={j}><Inline value={item} /></li>)}</ol>;
+            if (block.type === "list") return <ul key={i} className="space-y-2">{block.items.map((item, j) => <li key={j}><Inline value={item} /></li>)}</ul>;
             if (block.type === "table") return (
               <div key={i} className="not-prose overflow-x-auto rounded-xl border border-border bg-card">
                 <table className="w-full min-w-[40rem] border-collapse text-left text-sm leading-6">
@@ -168,11 +172,11 @@ function ArticlePage() {
                     <tr>{block.headers.map((h) => <th key={h} scope="col" className="border-b border-border px-4 py-3 font-medium text-foreground">{h}</th>)}</tr>
                   </thead>
                   <tbody>
-                    {block.rows.map((row) => (
-                      <tr key={row[0]} className="border-b border-border/60 align-top last:border-b-0">
+                    {block.rows.map((row, r) => (
+                      <tr key={r} className="border-b border-border/60 align-top last:border-b-0">
                         {row.map((cell, c) => c === 0
-                          ? <th key={cell} scope="row" className="px-4 py-3 font-medium text-foreground">{cell}</th>
-                          : <td key={cell} className="px-4 py-3">{cell}</td>)}
+                          ? <th key={c} scope="row" className="px-4 py-3 font-medium text-foreground"><Inline value={cell} /></th>
+                          : <td key={c} className="px-4 py-3"><Inline value={cell} /></td>)}
                       </tr>
                     ))}
                   </tbody>

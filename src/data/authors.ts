@@ -68,7 +68,7 @@ export const POST_UPDATED: Record<string, string> = {
   "calculate-performance-ratio-solar-portfolio": "2026-12-21",
   "solar-monitoring-africa-nigeria-kenya-south-africa": "2026-12-01",
   "benchmark-solar-portfolio-p50-energy-yield-reports": "2026-11-24",
-  "rank-solar-alarms-by-revenue-risk": "2026-10-28",
+  "rank-solar-alarms-by-revenue-risk": "2026-12-23",
   "solar-investor-reports-with-ai": "2026-10-28",
   "automated-ppa-billing-solar": "2026-10-28",
   "track-solar-ppa-performance-guarantees": "2026-10-28",

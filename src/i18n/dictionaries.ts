@@ -23,8 +23,10 @@ import { batch13Translations } from "./batch13-translations";
 import { batch15Translations } from "./batch15-translations";
 import { batch14Translations } from "./batch14-translations";
 import { batch16Translations } from "./batch16-translations";
+import { batch17Translations } from "./batch17-translations";
 
 export const sources = [
+  batch17Translations,
   batch16Translations,
   batch14Translations,
   docsTranslations,

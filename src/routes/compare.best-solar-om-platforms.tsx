@@ -52,7 +52,7 @@ function Page() {
           <span className="text-muted-foreground"> · </span>
           <Link to="/use-cases/om-providers" className="font-medium underline underline-offset-4">AMMP for O&M providers</Link>
           <span className="text-muted-foreground"> · </span>
-          <Link to="/blog/$slug" params={{ slug: "rank-solar-alarms-by-revenue-risk" }} className="font-medium underline underline-offset-4">How to rank solar alarms by revenue risk</Link>
+          <Link to="/blog/$slug" params={{ slug: "rank-solar-alarms-by-revenue-risk" }} className="font-medium underline underline-offset-4">How to rank solar faults and alarms by lost revenue</Link>
           <span className="text-muted-foreground"> · </span>
           <Link to="/blog/$slug" params={{ slug: "track-sla-availability-client-solar-plants-om" }} className="font-medium underline underline-offset-4">How to track SLA and availability for your clients' solar plants</Link>
         </p>
