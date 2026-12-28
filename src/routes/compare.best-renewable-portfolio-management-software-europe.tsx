@@ -5,6 +5,7 @@ import { AlternativesList } from "@/components/site/AlternativesList";
 import { EUROPE_CRITERIA, EUROPE_FAQ, EUROPE_OPTIONS } from "@/data/batch8";
 import { AUTHORS } from "@/data/authors";
 import { pageHead } from "@/lib/page-head";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 const link = "font-medium underline underline-offset-4";
 
@@ -21,18 +22,19 @@ export const Route = createFileRoute("/compare/best-renewable-portfolio-manageme
 });
 
 function Page() {
+  const { language } = useLanguage();
   return (
     <>
       <PageHero
         eyebrow="Platform comparison"
-        title="Best renewable energy portfolio management software in Europe"
+        title={language === "es" ? "Software de energías renovables: gestión de portafolios en Europa" : "Best renewable energy portfolio management software in Europe"}
         intro="Six criteria for choosing portfolio management software for a European renewable portfolio, and a fair look at the options. AMMP is one of them, not the only good one."
         primary={{ label: "Talk to our team", to: "/contact" }}
         secondary={{ label: "Explore the product", to: "/product" }}
       />
       <p className="site-container -mt-4 pb-4 text-center text-sm text-muted-foreground">By {AUTHORS.andreas.name}, {AUTHORS.andreas.jobTitle}</p>
       <Band tone="grey">
-        <SectionHeading title="Six criteria for portfolio management software" />
+        <SectionHeading title="Six criteria for portfolio management software" intro="Renewable portfolio management software brings monitoring, KPIs, reporting and contract tracking for many sites into one place. These six criteria help you compare the options." />
         <FeatureGrid columns={3} features={EUROPE_CRITERIA} />
       </Band>
       <Band>

@@ -81,6 +81,12 @@ describe("translated slugs", () => {
     expect(localizePath("/blog/brazil-solar-epc-om-monitoring-platforms", "pt")).toBe("/pt/blog/plataformas-monitoramento-solar-epc-om-brasil");
     expect(splitLocale("/es/blog/plataformas-monitoreo-solar-epc-om-brasil")).toEqual({ lang: "es", path: "/blog/brazil-solar-epc-om-monitoring-platforms" });
   });
+  it("maps the lender-reporting post to its Portuguese and Spanish slugs and back", () => {
+    expect(localizePath("/blog/lender-reporting-ci-solar-east-africa", "pt")).toBe("/pt/blog/relatorios-financiadores-solar-ci-africa-oriental");
+    expect(localizePath("/blog/lender-reporting-ci-solar-east-africa", "es")).toBe("/es/blog/reportes-financiadores-solar-ci-africa-oriental");
+    expect(splitLocale("/pt/blog/relatorios-financiadores-solar-ci-africa-oriental")).toEqual({ lang: "pt", path: "/blog/lender-reporting-ci-solar-east-africa" });
+    expect(splitLocale("/es/blog/reportes-financiadores-solar-ci-africa-oriental")).toEqual({ lang: "es", path: "/blog/lender-reporting-ci-solar-east-africa" });
+  });
   it("maps the alarm-noise post to its Portuguese and Spanish slugs and back", () => {
     expect(localizePath("/blog/reduce-solar-monitoring-alarm-noise", "pt")).toBe("/pt/blog/reduzir-ruido-alarmes-monitoramento-solar");
     expect(localizePath("/blog/reduce-solar-monitoring-alarm-noise", "es")).toBe("/es/blog/reducir-ruido-alarmas-monitoreo-solar");

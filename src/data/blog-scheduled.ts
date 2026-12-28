@@ -5,7 +5,7 @@ import alarmsCover from "@/assets/blog-alarms-cover.jpg.asset.json";
 import reportsCover from "@/assets/blog-reports-cover.jpg.asset.json";
 import { assetUrl } from "@/lib/assets";
 
-const closing: BlogBlock = { type: "rich", parts: ["Questions about your own portfolio? Write to ", { a: "sales@ammp.io", href: "mailto:sales@ammp.io" }, "."] };
+export const closing: BlogBlock = { type: "rich", parts: ["Questions about your own portfolio? Write to ", { a: "sales@ammp.io", href: "mailto:sales@ammp.io" }, "."] };
 
 export const checklistBody: BlogBlock[] = [
   { type: "paragraph", text: "Most renewable energy portfolios don't start multi-brand. They become it. One EPC installs Huawei, the next installs SMA, a battery project brings in Victron, and three years later the operations team logs into four vendor portals every morning, each with its own KPIs and its own alarms." },

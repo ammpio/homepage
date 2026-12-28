@@ -51,6 +51,7 @@ function Page() {
         <div className="mt-8 flex flex-wrap justify-center gap-6">
           <Link to="/solutions/ppa-billing" className="inline-flex items-center gap-1 text-sm font-medium hover:underline">PPA billing and savings verification <ArrowRight className="size-4" /></Link>
           <LivePostLink slug="solar-eaas-monitoring-billing-nigeria-kenya" label="Monitoring and billing for solar energy-as-a-service" />
+          <LivePostLink slug="lender-reporting-ci-solar-east-africa" label="Lender reporting for C&I solar in East Africa" />
         </div>
       </Band>
       <Band tone="grey">

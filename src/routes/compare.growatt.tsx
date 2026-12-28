@@ -1,18 +1,24 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { BarChart3, Building, Layers, RefreshCw } from "lucide-react";
-import { Band, PageHero, SectionHeading, FeatureGrid, CompareTable } from "@/components/site/sections";
+import { Band, PageHero, SectionHeading, FeatureGrid, CompareTable, Faq } from "@/components/site/sections";
 import { PageCta } from "@/components/site/SiteShell";
+import { pageHead } from "@/lib/page-head";
+import type { FaqItem } from "@/data/faq";
+
+const GROWATT_FAQ: FaqItem[] = [
+  { q: "Can I monitor Growatt inverters in AMMP?", a: "Yes. Growatt is one of the brands AMMP connects to, alongside Huawei, SMA, Sungrow and others, by cloud API or the AMMP Edge datalogger." },
+  { q: "When is ShineServer enough?", a: "When every site you run uses Growatt equipment and you only need Growatt's own portal. AMMP is built for portfolios with more than one brand." },
+  { q: "Where do I log in to ShineServer?", a: "ShineServer is run by Growatt, so log in on Growatt's own website or app. AMMP is a separate platform." },
+];
 
 export const Route = createFileRoute("/compare/growatt")({
   staticData: { sitemap: true },
-  head: () => ({ meta: [
-    { title: "AMMP vs Growatt ShineServer — AMMP" },
-    { name: "description", content: "Break free from vendor lock-in. Compare Growatt's ShineServer with AMMP's open, multi-vendor platform." },
-    { property: "og:title", content: "AMMP vs Growatt ShineServer — AMMP" },
-    { property: "og:description", content: "Break free from vendor lock-in. Compare Growatt's ShineServer with AMMP's open, multi-vendor platform." },
-    { property: "og:type", content: "website" },
-    { name: "twitter:card", content: "summary_large_image" },
-  ] }),
+  head: () => pageHead({
+    path: "/compare/growatt",
+    title: "Growatt ShineServer alternative for mixed-brand sites | AMMP",
+    description: "Using Growatt ShineServer? Compare it with AMMP, which shows Growatt inverters next to Huawei, SMA, Sungrow and other brands, with one set of alerts and reports.",
+    faq: GROWATT_FAQ,
+  }),
   component: Page,
 });
 
@@ -52,7 +58,7 @@ function Page() {
       <PageHero
         eyebrow="Platform comparison"
         title="AMMP vs Growatt ShineServer"
-        intro="Break free from vendor lock-in. Compare Growatt's ShineServer with AMMP's open, multi-vendor platform."
+        intro="ShineServer is Growatt's own portal for Growatt equipment. AMMP shows Growatt inverters next to your other brands, with one set of alerts, KPIs and reports."
         primary={{ label: "Book a demo", to: "/demo" }}
         primaryVariant="pink"
         secondary={{ label: "Talk to sales", to: "/contact" }}
@@ -71,6 +77,10 @@ function Page() {
       <Band tone="grey">
         <SectionHeading eyebrow="Why AMMP" title="Why choose AMMP?" center />
         <FeatureGrid columns={4} features={differentiators} />
+      </Band>
+      <Band tone="white">
+        <SectionHeading title="Questions about ShineServer and AMMP" />
+        <Faq items={GROWATT_FAQ} />
       </Band>
       <PageCta />
     </>

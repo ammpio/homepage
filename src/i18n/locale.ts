@@ -21,6 +21,10 @@ const SLUG_ALIASES: Record<string, Partial<Record<Exclude<Language, "en">, strin
     es: "/blog/plataformas-monitoreo-solar-epc-om-brasil",
     pt: "/blog/plataformas-monitoramento-solar-epc-om-brasil",
   },
+  "/blog/lender-reporting-ci-solar-east-africa": {
+    es: "/blog/reportes-financiadores-solar-ci-africa-oriental",
+    pt: "/blog/relatorios-financiadores-solar-ci-africa-oriental",
+  },
   "/blog/reduce-solar-monitoring-alarm-noise": {
     es: "/blog/reducir-ruido-alarmas-monitoreo-solar",
     pt: "/blog/reduzir-ruido-alarmes-monitoramento-solar",
