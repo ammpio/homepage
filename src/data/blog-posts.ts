@@ -17,7 +17,7 @@ import { alarmNoiseBody, ALARM_NOISE_FAQ, ALARM_NOISE_SLUG, ALARM_NOISE_TITLE, A
 import { addAiBody, ADD_AI_FAQ, ADD_AI_SLUG, ADD_AI_TITLE, ADD_AI_EXCERPT } from "./blog-scheduled-14";
 import { prWaterfallBody, PR_WATERFALL_FAQ, PR_WATERFALL_SLUG, PR_WATERFALL_TITLE, PR_WATERFALL_EXCERPT } from "./blog-scheduled-13";
 import { slaGuideBody, SLA_GUIDE_FAQ, SLA_GUIDE_SLUG, SLA_GUIDE_TITLE, SLA_GUIDE_EXCERPT } from "./blog-scheduled-12";
-import { lenderBody, LENDER_FAQ, LENDER_SLUG, LENDER_TITLE, LENDER_EXCERPT } from "./blog-scheduled-18";
+import { lenderBody, LENDER_FAQ, LENDER_SLUG, LENDER_TITLE, LENDER_EXCERPT, LENDER_COVER } from "./blog-scheduled-18";
 import type { FaqItem } from "./faq";
 export type BlogCategory = "Customers" | "Product" | "Insights" | "Press" | "Awards";
 
@@ -141,7 +141,7 @@ export const blogPosts: BlogPost[] = [
     readTime: computeReadTime(lenderBody),
     body: lenderBody,
     faq: LENDER_FAQ,
-    cover: covers.reports,
+    cover: LENDER_COVER,
     related: [
       { to: "/solutions/investor-reporting", title: "Investor reporting", text: "Scheduled reports with the same KPIs for every site." },
       { to: "/kenya", title: "AMMP in Kenya", text: "Commercial solar and battery monitoring in Kenya." },

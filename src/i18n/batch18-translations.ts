@@ -1,6 +1,7 @@
 // 28 December 2026: lender-reporting post (East Africa), Growatt ShineServer page head, intro and FAQ, and the Europe comparison intro paragraph.
 export const batch18Translations: Record<"es" | "pt", Record<string, string>> = {
   "es": {
+    "A lender report with seven rows, a dotted line linking one row to its source note, and a pink approval check mark": "Un reporte para financiadores con siete filas, una línea punteada que une una fila con su nota de origen y una marca de aprobación rosa",
     "Lender reporting for C&I solar in East Africa: what to put in the monthly report": "Reportes para financiadores de solar C&I en África Oriental: qué incluir en el reporte mensual",
     "Seven sections for a monthly lender report, how to handle weak connectivity and estimated data, and how to stop rebuilding it by hand.": "Siete secciones para un reporte mensual a financiadores, cómo tratar la conectividad débil y los datos estimados, y cómo dejar de rehacerlo a mano.",
     "Lender reporting for C&I solar in East Africa": "Reportes para financiadores de solar C&I en África Oriental",
@@ -74,6 +75,7 @@ export const batch18Translations: Record<"es" | "pt", Record<string, string>> = 
     "Renewable portfolio management software brings monitoring, KPIs, reporting and contract tracking for many sites into one place. These six criteria help you compare the options.": "El software de gestión de energía renovable reúne en un solo lugar el monitoreo, los KPI, los reportes y el seguimiento de contratos de muchas plantas. Estos seis criterios te ayudan a comparar las opciones.",
   },
   "pt": {
+    "A lender report with seven rows, a dotted line linking one row to its source note, and a pink approval check mark": "Um relatório para financiadores com sete linhas, uma linha pontilhada ligando uma linha à sua nota de origem e um símbolo de aprovação rosa",
     "Lender reporting for C&I solar in East Africa: what to put in the monthly report": "Relatórios para financiadores de solar C&I na África Oriental: o que incluir no relatório mensal",
     "Seven sections for a monthly lender report, how to handle weak connectivity and estimated data, and how to stop rebuilding it by hand.": "Sete seções para um relatório mensal a financiadores, como lidar com conectividade fraca e dados estimados, e como parar de refazê-lo à mão.",
     "Lender reporting for C&I solar in East Africa": "Relatórios para financiadores de solar C&I na África Oriental",

@@ -3,11 +3,18 @@
 import type { BlogBlock } from "./blog-posts";
 import type { FaqItem } from "./faq";
 import { closing } from "./blog-scheduled";
+import { assetUrl } from "@/lib/assets";
+import lenderCover from "@/assets/blog-lender-cover.jpg.asset.json";
 
 export const LENDER_SLUG = "lender-reporting-ci-solar-east-africa";
 export const LENDER_TITLE = "Lender reporting for C&I solar in East Africa: what to put in the monthly report";
 export const LENDER_EXCERPT = "Seven sections for a monthly lender report, how to handle weak connectivity and estimated data, and how to stop rebuilding it by hand.";
 export const LENDER_LINK_LABEL = "Lender reporting for C&I solar in East Africa";
+
+export const LENDER_COVER = {
+  src: assetUrl(lenderCover),
+  alt: "A lender report with seven rows, a dotted line linking one row to its source note, and a pink approval check mark",
+};
 
 export const lenderBody: BlogBlock[] = [
   {"type": "paragraph", "text": "A monthly lender report for a commercial and industrial (C&I) solar portfolio should show generation against budget, availability, performance ratio, energy losses by cause, billing and savings, data quality, and open issues with a plan. Keep the same sections, the same KPIs and the same order every month, for every site."},

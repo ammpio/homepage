@@ -137,6 +137,20 @@ describe.skipIf(!BASE)("28 December pages, server-rendered", () => {
     });
   }
 
+  it("new post uses its own cover on the page, share image, Article schema and blog listing", async () => {
+    const cover = /blog-lender-cover\.jpg/;
+    const other = /blog-reports-cover\.jpg/;
+    for (const path of [`/blog/${SLUG}`, "/es/blog/reportes-financiadores-solar-ci-africa-oriental", "/pt/blog/relatorios-financiadores-solar-ci-africa-oriental"]) {
+      const { html } = await get(path);
+      expect(/<meta property="og:image" content="([^"]*)"/.exec(html)?.[1]).toMatch(cover);
+      expect(/"image":"([^"]*)"/.exec(html)?.[1]).toMatch(cover);
+      expect(html).toMatch(/<img[^>]*blog-lender-cover\.jpg/);
+      expect(html).not.toMatch(other);
+    }
+    for (const path of ["/blog", "/es/blog", "/pt/blog"]) expect((await get(path)).html).toMatch(/<img[^>]*blog-lender-cover\.jpg/);
+    expect(post.cover?.alt).toBe("A lender report with seven rows, a dotted line linking one row to its source note, and a pink approval check mark");
+    for (const lang of ["es", "pt"] as const) expect(lookup(lang, post.cover!.alt)).toBeTruthy();
+  });
   it("sitemap and English llms files list the new post", async () => {
     const sitemap = (await get("/sitemap.xml")).html;
     for (const v of versions) expect(sitemap).toContain(`<loc>https://www.ammp.io${v.path}</loc>`);
