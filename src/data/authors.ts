@@ -82,7 +82,7 @@ export const POST_UPDATED: Record<string, string> = {
   "monitoring-solution-selection-guide": "2026-10-22",
 };
 
-export const PAGE_UPDATED = { product: "2026-10-22", pricing: "2026-10-22", faq: "2026-12-07", compare: "2026-12-16", guides: "2026-12-21", southAfrica: "2026-12-21", solarz: "2026-12-21" } as const;
+export const PAGE_UPDATED = { product: "2026-10-22", pricing: "2026-10-22", faq: "2026-12-07", compare: "2026-12-16", guides: "2026-12-21", southAfrica: "2026-12-21", solarz: "2026-12-21", commercial: "2026-12-29", asset: "2026-12-29", powerFactors: "2026-12-29" } as const;
 
 const DATE_LOCALE: Record<Language, string> = { en: "en-GB", es: "es-ES", pt: "pt-BR" };
 

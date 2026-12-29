@@ -1,10 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Bot, Repeat } from "lucide-react";
 import { Band, PageHero, SectionHeading, FeatureGrid, Faq } from "@/components/site/sections";
-import { PF_US_FAQ } from "@/data/batch9";
 import { PageCta } from "@/components/site/SiteShell";
 import { AlternativesList } from "@/components/site/AlternativesList";
-import { AMMP, ALSOENERGY, BAZEFIELD, METEOCONTROL, QOS, SELECTION_CRITERIA, UNIVERS } from "@/data/alternatives";
+import { SELECTION_CRITERIA } from "@/data/alternatives";
+import { PF_FAQ, PF_GLANCE_HEADERS, PF_GLANCE_TITLE, PF_OPTIONS, PF_STAY, PF_SWITCH } from "@/data/batch19";
+import { CompareTable, PlainList } from "@/components/site/CompareTable";
+import { LastUpdated } from "@/components/site/LastUpdated";
+import { PAGE_UPDATED } from "@/data/authors";
 import { pageHead } from "@/lib/page-head";
 
 export const Route = createFileRoute("/compare/power-factors-alternatives")({
@@ -13,7 +16,8 @@ export const Route = createFileRoute("/compare/power-factors-alternatives")({
     path: "/compare/power-factors-alternatives",
     title: "Power Factors alternatives, and adding AI alongside it",
     description: "Power Factors alternatives for renewable portfolios, and how to add AI alongside Power Factors: run Ray on top, or switch to AMMP OS Platform.",
-    faq: PF_US_FAQ,
+    modified: PAGE_UPDATED.powerFactors,
+    faq: PF_FAQ,
   }),
   component: Page,
 });
@@ -42,21 +46,41 @@ function Page() {
         </div>
       </Band>
       <Band>
+        <SectionHeading title={PF_GLANCE_TITLE} />
+        <CompareTable
+          label={PF_GLANCE_TITLE}
+          headers={PF_GLANCE_HEADERS}
+          rows={PF_OPTIONS.map((p) => [p.to ? { label: p.name, to: p.to } : p.name, p.description, p.fits])}
+        />
+      </Band>
+      <Band tone="grey">
         <SectionHeading title="What to look for" />
         <FeatureGrid columns={3} features={SELECTION_CRITERIA} />
       </Band>
-      <Band tone="grey">
+      <Band>
         <SectionHeading title="The options" />
-        <AlternativesList items={[AMMP, METEOCONTROL, ALSOENERGY, QOS, BAZEFIELD, UNIVERS]} />
+        <AlternativesList items={PF_OPTIONS} />
+      </Band>
+      <Band tone="grey">
+        <SectionHeading title="Stay or switch?" />
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
+          {[PF_STAY, PF_SWITCH].map((group) => (
+            <div key={group.title} className="glass-soft rounded-2xl p-6">
+              <h3 className="text-lg font-semibold">{group.title}</h3>
+              <PlainList items={group.items} />
+            </div>
+          ))}
+        </div>
       </Band>
       <Band>
         <div className="mx-auto max-w-3xl">
           <SectionHeading title="For US distributed solar portfolios" />
           <p className="mt-6 text-base leading-7 text-muted-foreground">US distributed solar portfolios often run many small sites with mixed inverter brands. The same two options apply: keep Power Factors and add AMMP AI (Ray) on top, or move monitoring and operations to AMMP OS Platform. AlsoEnergy PowerTrack offers monitoring and reporting for solar and storage portfolios with a widely deployed, standardized feature set.</p>
           <Link to="/us" className="mt-6 inline-flex items-center gap-1 text-sm font-medium hover:underline">AMMP in the US <ArrowRight className="size-4" /></Link>
-          <Faq items={PF_US_FAQ} />
+          <Faq items={PF_FAQ} />
         </div>
       </Band>
+      <LastUpdated date={PAGE_UPDATED.powerFactors} />
       <PageCta />
     </>
   );

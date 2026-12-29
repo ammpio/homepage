@@ -5,6 +5,8 @@ import { formatDate, POST_UPDATED } from "@/data/authors";
 import { isLocalizedBlogSlug } from "./available";
 import { localizePath } from "./locale";
 import { loadDictionaries, lookup } from "./translate";
+import { MULTI_BRAND_PLATFORMS } from "@/data/alternatives";
+import { ASSET_DEMO_QUESTIONS, ASSET_TYPES_HEADERS, ASSET_TYPES_ROWS, COMMERCIAL_CHOOSE_STEPS, COMMERCIAL_GLANCE_HEADERS, PF_GLANCE_HEADERS, PF_OPTIONS, PF_STAY, PF_SWITCH } from "@/data/batch19";
 
 const BASE = process.env["SSR_BASE_URL"];
 const posts = publishedPosts().filter((post) => isLocalizedBlogSlug(post.slug));
@@ -74,6 +76,80 @@ describe.skipIf(!BASE)("localized blog list, table and byline SSR", () => {
           expectTime(html, updated, formatDate(updated, lang));
         }
         if (!post.displayDate) expectTime(html, post.date, formatDate(post.date, lang));
+      }, 120_000);
+    }
+  }
+});
+
+// 29 December 2026: the same check for the tables and lists added to three comparison pages and one documentation page.
+// `cells` must each be a whole rendered <th>/<td>/<li>; `parts` are pieces of one (a bold lead-in, or a documentation text fragment).
+const lead = (items: { lead: string; text: string }[]) => items.flatMap((item) => [item.lead, item.text]);
+const DOC_SECTION_START = 'id="connecting-any-api-to-excel-with-power-query"';
+const PAGES: { path: string; cells: string[]; parts: string[]; within?: [string, string] }[] = [
+  {
+    path: "/compare/best-commercial-solar-monitoring-platforms",
+    cells: [...COMMERCIAL_GLANCE_HEADERS, ...MULTI_BRAND_PLATFORMS.flatMap((p) => [p.name, p.multiBrand ?? "", p.fits])],
+    parts: lead(COMMERCIAL_CHOOSE_STEPS),
+  },
+  {
+    path: "/compare/best-solar-asset-management-software",
+    cells: [...ASSET_TYPES_HEADERS, ...ASSET_TYPES_ROWS.flat()],
+    parts: lead(ASSET_DEMO_QUESTIONS),
+  },
+  {
+    path: "/compare/power-factors-alternatives",
+    cells: [...PF_GLANCE_HEADERS, ...PF_OPTIONS.flatMap((p) => [p.name, p.description, p.fits]), ...PF_STAY.items, ...PF_SWITCH.items],
+    parts: [],
+  },
+  {
+    path: "/product/documentation/excel-and-google-sheets",
+    cells: ["In the Power Query Editor, convert the result to a table and expand the columns you need."],
+    parts: [
+      "In Excel, go to", "Data → Get Data → From Other Sources → From Web", "Advanced", "and enter the API address.", "HTTP request header parameters",
+      ", add the header name your API asks for, and your key as the value.", "Click", "OK", ". If Excel asks how to sign in, choose", "Anonymous",
+      ", because the key is already in the header.", "Close & Load", "to put the data on a sheet.", "To update it, click", "Data → Refresh All",
+      ". For automatic updates, open the query's", "Properties", "and set a refresh interval.",
+    ],
+    within: [DOC_SECTION_START, 'id="google-sheets"'],
+  },
+];
+
+describe.skipIf(!BASE)("localized comparison and documentation tables and lists SSR (29 December pages)", () => {
+  for (const page of PAGES) {
+    for (const lang of ["es", "pt"] as const) {
+      it(`${localizePath(page.path, lang)} translates every new table cell, list item and bold lead-in`, async () => {
+        const response = await get(localizePath(page.path, lang));
+        expect(response.status).toBe(200);
+        let html = response.html.replace(/<script[\s\S]*?<\/script>/g, "");
+        if (page.within) {
+          const start = html.indexOf(page.within[0]);
+          const end = html.indexOf(page.within[1], start);
+          expect(start).toBeGreaterThan(-1);
+          expect(end).toBeGreaterThan(start);
+          html = html.slice(start, end);
+        }
+        const rendered = listAndTableCellText(html);
+        const english: string[] = [];
+        const missing: string[] = [];
+        let checked = 0;
+        for (const source of new Set(page.cells.filter(Boolean))) {
+          const translated = lookup(lang, source);
+          if (translated === undefined || translated === source) continue;
+          checked += 1;
+          if (rendered.includes(elementText(source))) english.push(source);
+          if (!rendered.includes(elementText(translated))) missing.push(source);
+        }
+        for (const source of new Set(page.parts)) {
+          const translated = lookup(lang, source);
+          if (translated === undefined || translated === source) continue;
+          checked += 1;
+          // Short fragments ("OK", "Click") can sit inside other words, so the English check only runs on longer ones.
+          if (source.length > 12 && rendered.some((text) => text.includes(elementText(source)))) english.push(source);
+          if (!rendered.some((text) => text.includes(elementText(translated).replace(/^[.,]\s*/, "")))) missing.push(source);
+        }
+        expect(checked).toBeGreaterThan(5);
+        expect(english, "English source strings left in rendered table cells or list items").toEqual([]);
+        expect(missing, "Translated table cells or list items absent from the server HTML").toEqual([]);
       }, 120_000);
     }
   }

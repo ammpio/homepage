@@ -93,6 +93,9 @@ export const MULTI_BRAND_FAQ = [
 // /compare/best-commercial-solar-monitoring-platforms: the vendor question first, then the multi-brand one.
 export const COMMERCIAL_FAQ = [
   { q: "Which vendor offers the best monitoring for C&I solar installations?", a: "It depends on the portfolio. For a single inverter brand, that manufacturer's portal may be enough. For commercial and industrial portfolios on several brands, compare vendors on six points: brand coverage, KPIs calculated the same way for every brand, alerting, scheduled reporting, SLA and contract tracking, and data access. AMMP is one option: it has 30+ integrations and runs on 10,000+ sites in 30+ countries." },
+  { q: "What should I look for in a commercial solar monitoring vendor?", a: "Coverage of every brand you run, KPIs calculated the same way for all of them, alerts you can tune per site, scheduled reports, contract tracking and open access to your data. Ask for proof on your own sites before you sign." },
+  { q: "How do you monitor solar self-consumption in a commercial building?", a: "Compare metered solar production with metered grid import and export. The share of solar energy used on site is your self-consumption. Monitoring shows the figure; shifting loads or batteries to raise it is the job of an energy management system." },
+  { q: "Is the inverter manufacturer's portal enough?", a: "It can be, if every site runs that one brand and you only need its data. With several brands, you'd need one portal per brand, each with its own KPIs and alarms." },
   ...MULTI_BRAND_FAQ,
 ];
 

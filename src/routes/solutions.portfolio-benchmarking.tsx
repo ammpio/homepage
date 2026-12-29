@@ -34,6 +34,7 @@ function Page() {
         <div className="mt-8 flex flex-wrap gap-6">
           <Link to="/product/documentation/$slug" params={{ slug: "kpi-calculations" }} className="inline-flex items-center gap-1 text-sm font-medium hover:underline">How AMMP calculates KPIs <ArrowRight className="size-4" /></Link>
           <LivePostLink slug="calculate-performance-ratio-solar-portfolio" label="Read: how to calculate performance ratio across a portfolio" />
+          <Link to="/compare/best-solar-asset-management-software" className="inline-flex items-center gap-1 text-sm font-medium hover:underline">Solar asset management software compared <ArrowRight className="size-4" /></Link>
         </div>
       </Band>
       <Band>

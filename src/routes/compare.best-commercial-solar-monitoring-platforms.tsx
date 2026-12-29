@@ -8,16 +8,32 @@ import { MoreComparisons, ComparePointer } from "@/components/site/CompareLinks"
 import { LastUpdated } from "@/components/site/LastUpdated";
 import { PAGE_UPDATED } from "@/data/authors";
 import { COMPARE_HEADS } from "@/data/compare-heads";
+import { CompareTable, LeadList } from "@/components/site/CompareTable";
+import { COMMERCIAL_WHAT_IS, COMMERCIAL_GLANCE_TITLE, COMMERCIAL_GLANCE_HEADERS, COMMERCIAL_CHOOSE_TITLE, COMMERCIAL_CHOOSE_STEPS } from "@/data/batch19";
+import { SITE } from "@/data/ammp-facts";
 
 export const Route = createFileRoute("/compare/best-commercial-solar-monitoring-platforms")({
   staticData: { sitemap: true },
-  head: () => pageHead({
-    path: "/compare/best-commercial-solar-monitoring-platforms",
-    title: COMPARE_HEADS.commercial.title,
-    description: COMPARE_HEADS.commercial.description,
-    modified: PAGE_UPDATED.compare,
-    faq: COMMERCIAL_FAQ,
-  }),
+  head: () => {
+    const head = pageHead({
+      path: "/compare/best-commercial-solar-monitoring-platforms",
+      title: COMPARE_HEADS.commercial.title,
+      description: COMPARE_HEADS.commercial.description,
+      modified: PAGE_UPDATED.commercial,
+      faq: COMMERCIAL_FAQ,
+    });
+    // The platforms in the "at a glance" table: name and position, with a url only for our own pages. No ratings.
+    head.scripts.push({
+      type: "application/ld+json",
+      children: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        name: COMMERCIAL_GLANCE_TITLE,
+        itemListElement: MULTI_BRAND_PLATFORMS.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, ...(p.to ? { url: `${SITE}${p.to}` } : {}) })),
+      }),
+    });
+    return head;
+  },
   component: Page,
 });
 
@@ -32,14 +48,29 @@ function Page() {
         primary={{ label: "Talk to our team", to: "/contact" }}
         secondary={{ label: "AMMP vs manufacturer portals", to: "/compare/vendor-portals" }}
       />
+      <Band>
+        <SectionHeading title={COMMERCIAL_WHAT_IS.title} intro={COMMERCIAL_WHAT_IS.text} />
+      </Band>
       <Band tone="grey">
         <SectionHeading title="Six criteria for multi-brand portfolios" />
         <FeatureGrid columns={3} features={SELECTION_CRITERIA} />
       </Band>
       <Band>
+        <SectionHeading title={COMMERCIAL_GLANCE_TITLE} />
+        <CompareTable
+          label={COMMERCIAL_GLANCE_TITLE}
+          headers={COMMERCIAL_GLANCE_HEADERS}
+          rows={MULTI_BRAND_PLATFORMS.map((p) => [p.to ? { label: p.name, to: p.to } : p.name, p.multiBrand ?? "", p.fits])}
+        />
+      </Band>
+      <Band tone="grey">
         <SectionHeading title="The platforms" />
         <AlternativesList items={[AMMP, METEOCONTROL, POWER_FACTORS, ALSOENERGY, QOS, PV_OPERATION, VENDOR_PORTALS]} />
         <ComparePointer lead="Comparing portfolio-wide platforms? See" to="/compare/best-solar-asset-management-software" label="best solar asset management software" />
+      </Band>
+      <Band>
+        <SectionHeading title={COMMERCIAL_CHOOSE_TITLE} />
+        <LeadList items={COMMERCIAL_CHOOSE_STEPS} />
       </Band>
       <Band tone="grey">
         <SectionHeading title="Monitoring Huawei, SMA and Sungrow in one portal" intro="Every inverter manufacturer has its own portal: Huawei has FusionSolar, SMA has Sunny Portal and Sungrow has iSolarCloud. A fleet that grew brand by brand ends up with one login per brand, different data formats and reports put together by hand." />
@@ -55,12 +86,6 @@ function Page() {
             </div>
           ))}
         </div>
-        <h3 className="mt-12 text-xl font-medium">How each platform handles data from several brands</h3>
-        <ul className="mt-4 space-y-3">
-          {MULTI_BRAND_PLATFORMS.map((p) => (
-            <li key={p.name} className="text-sm leading-6"><span className="font-medium">{p.name}: </span><span className="text-muted-foreground">{p.multiBrand}</span></li>
-          ))}
-        </ul>
         <p className="mt-8 text-sm leading-6">
           <Link to="/integrations" className="font-medium underline underline-offset-4">See all integrations</Link>
           <span className="text-muted-foreground"> · </span>
@@ -72,7 +97,7 @@ function Page() {
         <Faq items={COMMERCIAL_FAQ} />
       </Band>
       <MoreComparisons current="/compare/best-commercial-solar-monitoring-platforms" tone="grey" />
-      <LastUpdated date={PAGE_UPDATED.compare} />
+      <LastUpdated date={PAGE_UPDATED.commercial} />
       <PageCta />
     </>
   );

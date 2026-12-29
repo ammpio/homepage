@@ -7,6 +7,8 @@ import { pageHead } from "@/lib/page-head";
 import { LastUpdated } from "@/components/site/LastUpdated";
 import { PAGE_UPDATED } from "@/data/authors";
 import { COMPARE_HEADS } from "@/data/compare-heads";
+import { CompareTable, LeadList } from "@/components/site/CompareTable";
+import { ASSET_WHAT_IS, ASSET_TYPES_TITLE, ASSET_TYPES_HEADERS, ASSET_TYPES_ROWS, ASSET_TYPES_NOTE, ASSET_DEMO_TITLE, ASSET_DEMO_QUESTIONS } from "@/data/batch19";
 
 const link = "font-medium underline underline-offset-4";
 
@@ -16,7 +18,7 @@ export const Route = createFileRoute("/compare/best-solar-asset-management-softw
     path: "/compare/best-solar-asset-management-software",
     title: COMPARE_HEADS.asset.title,
     description: COMPARE_HEADS.asset.description,
-    modified: PAGE_UPDATED.compare,
+    modified: PAGE_UPDATED.asset,
     faq: ASSETMGMT_FAQ,
   }),
   component: Page,
@@ -33,6 +35,12 @@ function Page() {
         primary={{ label: "Talk to our team", to: "/contact" }}
         secondary={{ label: "Explore the product", to: "/product" }}
       />
+      <Band>
+        <SectionHeading title={ASSET_WHAT_IS.title} intro={ASSET_WHAT_IS.text} />
+        <h3 className="mt-12 text-xl font-medium">{ASSET_TYPES_TITLE}</h3>
+        <CompareTable label={ASSET_TYPES_TITLE} headers={ASSET_TYPES_HEADERS} rows={ASSET_TYPES_ROWS} />
+        <p className="mt-6 max-w-3xl text-sm leading-6 text-muted-foreground">{ASSET_TYPES_NOTE}</p>
+      </Band>
       <Band tone="grey">
         <SectionHeading title="Eight criteria for solar asset management software" />
         <FeatureGrid columns={4} features={ASSETMGMT_CRITERIA} />
@@ -52,6 +60,10 @@ function Page() {
         </p>
       </Band>
       <Band tone="grey">
+        <SectionHeading title={ASSET_DEMO_TITLE} />
+        <LeadList items={ASSET_DEMO_QUESTIONS} />
+      </Band>
+      <Band>
         <SectionHeading title="How AMMP covers the criteria" />
         <FeatureGrid columns={3} features={ASSETMGMT_AMMP_FIT} />
         <p className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm leading-6">
@@ -63,7 +75,7 @@ function Page() {
           <Link to="/solutions/hybrid-sites" className={link}>Hybrid sites</Link>
         </p>
       </Band>
-      <Band>
+      <Band tone="grey">
         <SectionHeading title="More comparisons" />
         <p className="flex flex-wrap gap-x-6 gap-y-2 text-sm leading-6">
           <Link to="/compare/best-commercial-solar-monitoring-platforms" className={link}>Commercial solar monitoring platforms</Link>
@@ -75,11 +87,11 @@ function Page() {
           <Link to="/compare/best-mini-grid-hybrid-monitoring" className={link}>Mini-grid and hybrid monitoring</Link>
         </p>
       </Band>
-      <Band tone="grey">
+      <Band>
         <SectionHeading title="Frequently asked questions" />
         <Faq items={ASSETMGMT_FAQ} />
       </Band>
-      <LastUpdated date={PAGE_UPDATED.compare} />
+      <LastUpdated date={PAGE_UPDATED.asset} />
       <PageCta />
     </>
   );

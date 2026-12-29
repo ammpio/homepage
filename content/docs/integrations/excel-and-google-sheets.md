@@ -3,7 +3,7 @@ title: Connect Excel and Google Sheets to the Data API
 description: Pull AMMP data into Excel with AMMP's Power Query templates, or into Google Sheets with the SyncWith add-on.
 category: Integrations
 order: 30
-updated: 2026-10-28
+updated: 2026-12-29
 status: current
 ---
 
@@ -42,6 +42,21 @@ There are two ways to connect: start from an AMMP template, or add the AMMP quer
 1. Open your workbook and the AMMP template, and launch the Power Query Editor in both.
 2. Copy all queries from the template and paste them into your workbook's query list.
 3. Continue from step 2 of the template instructions.
+
+### Connecting any API to Excel with Power Query
+
+These steps work for any API that returns JSON and accepts its key in a header. The AMMP Data API needs a token request first, so use the AMMP template above for AMMP data.
+
+1. In Excel, go to **Data → Get Data → From Other Sources → From Web**.
+2. Select **Advanced** and enter the API address.
+3. Under **HTTP request header parameters**, add the header name your API asks for, and your key as the value.
+4. Click **OK**. If Excel asks how to sign in, choose **Anonymous**, because the key is already in the header.
+5. In the Power Query Editor, convert the result to a table and expand the columns you need.
+6. Click **Close & Load** to put the data on a sheet.
+7. To update it, click **Data → Refresh All**. For automatic updates, open the query's **Properties** and set a refresh interval.
+
+> [!TIP]
+> The key is stored in the workbook. Remove it before you share the file.
 
 ## Google Sheets
 
