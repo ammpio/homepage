@@ -52,6 +52,7 @@ function Page() {
           <Link to="/solutions/ppa-billing" className="inline-flex items-center gap-1 text-sm font-medium hover:underline">PPA billing and savings verification <ArrowRight className="size-4" /></Link>
           <LivePostLink slug="solar-eaas-monitoring-billing-nigeria-kenya" label="Monitoring and billing for solar energy-as-a-service" />
           <LivePostLink slug="lender-reporting-ci-solar-east-africa" label="Lender reporting for C&I solar in East Africa" />
+          <LivePostLink slug="solar-battery-monitoring-unreliable-internet" label="Monitoring solar and battery sites with unreliable internet" />
         </div>
       </Band>
       <Band tone="grey">

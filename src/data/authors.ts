@@ -8,6 +8,7 @@ export const AUTHORS: Record<"andreas" | "svet", Author> = {
 };
 
 const POST_AUTHOR: Record<string, keyof typeof AUTHORS> = {
+  "solar-battery-monitoring-unreliable-internet": "andreas",
   "lender-reporting-ci-solar-east-africa": "andreas",
   "reduce-solar-monitoring-alarm-noise": "andreas",
   "add-ai-to-existing-solar-monitoring-without-replacing-platform": "andreas",

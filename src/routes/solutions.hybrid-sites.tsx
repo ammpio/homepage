@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, BatteryCharging, Cpu, Fuel, Network, Sun, WifiOff } from "lucide-react";
 import { Band, PageHero, SectionHeading, FeatureGrid, Faq } from "@/components/site/sections";
 import { PageCta } from "@/components/site/SiteShell";
+import { LivePostLink } from "@/components/site/LivePostLink";
 import { pageHead } from "@/lib/page-head";
 
 const FAQ = [
@@ -47,6 +48,9 @@ function Page() {
           { icon: Cpu, title: "AMMP Edge for non-API equipment", text: "The AMMP Edge datalogger reads equipment that has no cloud connection of its own." },
           { icon: WifiOff, title: "Unreliable connectivity", text: "Built from experience running hybrid sites across Africa, where connections drop and data arrives late." },
         ]} />
+        <p className="mt-8 max-w-3xl text-base leading-7 text-muted-foreground">
+          Sites with weak internet? <LivePostLink slug="solar-battery-monitoring-unreliable-internet" label="Read how to keep monitoring data complete." />
+        </p>
         <p className="mt-8 max-w-3xl text-base leading-7 text-muted-foreground">
           Daystar Power runs its solar, battery and genset hybrid sites on AMMP.{" "}
           <Link to="/case-studies" className="font-medium text-foreground hover:underline">Read the Daystar Power case study</Link>.

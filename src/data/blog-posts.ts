@@ -18,6 +18,7 @@ import { addAiBody, ADD_AI_FAQ, ADD_AI_SLUG, ADD_AI_TITLE, ADD_AI_EXCERPT } from
 import { prWaterfallBody, PR_WATERFALL_FAQ, PR_WATERFALL_SLUG, PR_WATERFALL_TITLE, PR_WATERFALL_EXCERPT } from "./blog-scheduled-13";
 import { slaGuideBody, SLA_GUIDE_FAQ, SLA_GUIDE_SLUG, SLA_GUIDE_TITLE, SLA_GUIDE_EXCERPT } from "./blog-scheduled-12";
 import { lenderBody, LENDER_FAQ, LENDER_SLUG, LENDER_TITLE, LENDER_EXCERPT, LENDER_COVER } from "./blog-scheduled-18";
+import { unreliableInternetBody, UNRELIABLE_FAQ, UNRELIABLE_SLUG, UNRELIABLE_TITLE, UNRELIABLE_SEO_TITLE, UNRELIABLE_EXCERPT, UNRELIABLE_COVER } from "./blog-scheduled-20";
 import type { FaqItem } from "./faq";
 export type BlogCategory = "Customers" | "Product" | "Insights" | "Press" | "Awards";
 
@@ -132,6 +133,18 @@ const meetRayBody: BlogBlock[] = [
 ];
 
 export const blogPosts: BlogPost[] = [
+  {
+    slug: UNRELIABLE_SLUG,
+    title: UNRELIABLE_TITLE,
+    seoTitle: UNRELIABLE_SEO_TITLE,
+    excerpt: UNRELIABLE_EXCERPT,
+    category: "Insights",
+    date: "2026-12-29",
+    readTime: computeReadTime(unreliableInternetBody),
+    body: unreliableInternetBody,
+    faq: UNRELIABLE_FAQ,
+    cover: UNRELIABLE_COVER,
+  },
   {
     slug: LENDER_SLUG,
     title: LENDER_TITLE,

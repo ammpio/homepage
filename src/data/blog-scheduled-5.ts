@@ -84,6 +84,7 @@ export const africaBody: BlogBlock[] = [
     "Does it combine cloud APIs with an on-site datalogger, so each site uses whatever connection works there?",
     "Are communication failures raised as alerts, so a silent site isn't mistaken for a healthy one?",
   ] },
+  { type: "postLink", label: "Read how to keep data complete on sites with unreliable internet.", slug: "solar-battery-monitoring-unreliable-internet" },
   { type: "rich", parts: [
     "Running commercial sites in Kenya? See ",
     { a: "AMMP in Kenya", href: "/kenya" },

@@ -25,6 +25,10 @@ const SLUG_ALIASES: Record<string, Partial<Record<Exclude<Language, "en">, strin
     es: "/blog/reportes-financiadores-solar-ci-africa-oriental",
     pt: "/blog/relatorios-financiadores-solar-ci-africa-oriental",
   },
+  "/blog/solar-battery-monitoring-unreliable-internet": {
+    es: "/blog/monitoreo-solar-baterias-internet-inestable",
+    pt: "/blog/monitoramento-solar-baterias-internet-instavel",
+  },
   "/blog/reduce-solar-monitoring-alarm-noise": {
     es: "/blog/reducir-ruido-alarmas-monitoreo-solar",
     pt: "/blog/reduzir-ruido-alarmes-monitoramento-solar",
